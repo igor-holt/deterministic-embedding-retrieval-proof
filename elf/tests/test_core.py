@@ -139,6 +139,43 @@ class ManifestTests(unittest.TestCase):
                 self.assert_rejected(wire(record()).replace(b'"CRYSTALLINE"', token),
                                      "non_finite_number")
 
+    def test_numeric_rejection_is_independent_of_interpreter_digit_limit(self) -> None:
+        token = b"1" * 5000
+        base = wire(record()).rstrip(b"\n")[:-1]
+        numeric_notes = base + b',"notes":' + token + b'}\n'
+        cases = (
+            (numeric_notes, "field_type", "notes", 1),
+            (base + b',"notes":-' + token + b'}\n', "field_type", "notes", 1),
+            (token + b"\n", "not_object", None, 1),
+            (base + b',"extra":' + token + b'}\n', "unknown_field", None, 1),
+            (b'{"notes":' + token + b'}\n', "missing_field", "schema", 1),
+            (base + b',"notes":' + token + b',"notes":"x"}\n',
+             "duplicate_key", None, 1),
+            (numeric_notes[:-1] + b" {}\n", "invalid_json", None, 1),
+            (base + b',"notes":0' + token + b'}\n', "invalid_json", None, 1),
+            (base + b',"notes":1e' + token + b'}\n', "field_type", "notes", 1),
+            (wire(record("FIRST")) + numeric_notes, "field_type", "notes", 2),
+        )
+        authored = wire(record(notes=token.decode("ascii")))
+        baseline = load_manifest(authored)
+        canonical, plan = baseline.canonical_bytes, plan_bytes(baseline)
+        original = sys.get_int_max_str_digits()
+        try:
+            for limit in (640, 4300, 0):
+                sys.set_int_max_str_digits(limit)
+                for raw, code, field, line in cases:
+                    with self.subTest(limit=limit, code=code, field=field, line=line):
+                        error = self.assert_rejected(raw, code)
+                        self.assertEqual(error.field, field)
+                        self.assertEqual(error.line, line)
+                # Numeric-looking authored strings remain exact valid data.
+                parsed = load_manifest(authored)
+                self.assertEqual(parsed.fragments[0].notes, token.decode("ascii"))
+                self.assertEqual(parsed.canonical_bytes, canonical)
+                self.assertEqual(plan_bytes(parsed), plan)
+        finally:
+            sys.set_int_max_str_digits(original)
+
     def test_rejects_missing_unknown_and_wrong_type_fields(self) -> None:
         for field in ("schema", "module_id", "vector_type", "status", "directive"):
             missing = record()

@@ -34,6 +34,25 @@ def encode(value: object, *, ascii: bool = False) -> bytes:
     return (json.dumps(value, ensure_ascii=ascii, separators=(",", ":")) + "\n").encode()
 
 
+def numeric_rejection_cases() -> list[tuple[str, bytes]]:
+    """Exercise whole-record rejection before Python's configurable int conversion."""
+    token = b"1" * 5000
+    prefix = encode(base()).rstrip(b"\n")[:-1]
+    numeric_notes = prefix + b',"notes":' + token + b'}\n'
+    return [
+        ("long-numeric-notes", numeric_notes),
+        ("long-numeric-negative", prefix + b',"notes":-' + token + b'}\n'),
+        ("long-numeric-nonobject", token + b"\n"),
+        ("long-numeric-unknown-field", prefix + b',"extra":' + token + b'}\n'),
+        ("long-numeric-missing-schema", b'{"notes":' + token + b'}\n'),
+        ("long-numeric-duplicate-key", prefix + b',"notes":' + token + b',"notes":"x"}\n'),
+        ("long-numeric-malformed-tail", numeric_notes[:-1] + b" {}\n"),
+        ("long-numeric-leading-zero", prefix + b',"notes":0' + token + b'}\n'),
+        ("long-numeric-exponent", prefix + b',"notes":1e' + token + b'}\n'),
+        ("long-numeric-late-record", encode(base(module_id="FIRST")) + numeric_notes),
+    ]
+
+
 def cases() -> list[tuple[str, bytes]]:
     result = [("existing-golden", (ROOT / "examples/conformance.jsonl").read_bytes())]
     samples = [
@@ -93,6 +112,7 @@ def cases() -> list[tuple[str, bytes]]:
         result.append((name, raw))
     for raw in (b"null", b"true", b"false", b"[]", b"{}", b'"text"', b"0", b"-1.2e3", b"NaN", b"Infinity", b"-Infinity"):
         result.append(("top-level-" + raw.decode(), raw))
+    result.extend(numeric_rejection_cases())
     return result
 
 

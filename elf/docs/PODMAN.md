@@ -25,6 +25,16 @@ journal. See [the receiver deployment contract](PODMAN_RECEIVER.md).
   runner's mount profile. Concurrent host modification is outside the adapter's
   trust boundary; the core validates the complete bounded snapshot it reads.
 
+The native `info` probe authorizes only the literal JSON booleans
+`host.security.rootless: true` and `host.serviceIsRemote: false`. Numeric,
+string or null flag values are never coerced. Unrelated valid numeric tokens
+are syntax-checked but have no arithmetic meaning in this probe; their
+magnitudes are ignored without becoming default capability flags. This makes
+admission independent of Python's global decimal-digit conversion limit.
+Malformed JSON and nonstandard NaN/Infinity constants reject through the
+runner's structured error path. Subprocess failures remain separate failures;
+this local parser policy does not establish that Podman actually ran.
+
 The base must already provide `python3` in `/usr/local/bin`, `/usr/bin`, or `/bin`;
 the `Containerfile` performs no package
 installation or `RUN` operation. Its image argument has no default. The recipe

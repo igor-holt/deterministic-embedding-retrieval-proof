@@ -1,0 +1,42 @@
+{
+  "result": "PASS",
+  "cases": [
+    {
+      "case": "complete",
+      "complete_deterministic_evidence_bytes": 5149,
+      "sha256": "1b50aa5239edac64a52e8051ad2b6c617e09e6f7481ee4538ff87a2fa32f72ab",
+      "equal": true,
+      "outcomes": {
+        "blocked": 0,
+        "done": 3
+      },
+      "within_instance_complete_receipt_equal": true
+    },
+    {
+      "case": "metadata-blocked",
+      "complete_deterministic_evidence_bytes": 5249,
+      "sha256": "562d6e29c189b8ce2ababf56b4e6b974ca411ea5052164406f1a5130cc5850c2",
+      "equal": true,
+      "outcomes": {
+        "blocked": 1,
+        "done": 2
+      },
+      "within_instance_complete_receipt_equal": true
+    }
+  ],
+  "adapter_identity_equal": true,
+  "source_reports": [
+    {
+      "path": "python312-typed-synthetic.stdout",
+      "bytes": 17620,
+      "sha256": "998bbbf368c3ff423804c4ba3e425b3879aa99e5f2ae4aeae4415072668118cd"
+    },
+    {
+      "path": "python313-typed-synthetic.stdout",
+      "bytes": 17617,
+      "sha256": "22fa27750c04882cfbe8cc04aadc713a8d331eea38f4c2a7566a9369089cf2c1"
+    }
+  ],
+  "operational_instance_metadata_not_claimed_deterministic": true,
+  "full_use_case_publication_ready": false
+}

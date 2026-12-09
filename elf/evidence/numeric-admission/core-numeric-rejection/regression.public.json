@@ -1,0 +1,99 @@
+{
+  "cases": [
+    {
+      "expectation_met": true,
+      "expected_returncode": 1,
+      "log": {
+        "bytes": 11094,
+        "path": "baseline-python312-regression.public.log",
+        "sha256": "965df7164efeecab087bc8e04b43c14c97566c751eff015efa53a45a04baa85c"
+      },
+      "original_log_binding": {
+        "bytes": 12774,
+        "path": "baseline-python312-regression.log",
+        "sha256": "87b35c901ea538ddbe348c5b5a833596532635ed17e590e357f5137244af01c6"
+      },
+      "projection": {
+        "all_other_bytes_preserved": true,
+        "exact_worktree_prefix_removals": 28,
+        "unchanged_original": false
+      },
+      "returncode": 1,
+      "runtime": "python312",
+      "source": "baseline"
+    },
+    {
+      "expectation_met": true,
+      "expected_returncode": 0,
+      "log": {
+        "bytes": 98,
+        "path": "candidate-python312-regression.log",
+        "sha256": "d0bbd3fb4fcf80c9cbf5ce59bf4ce44bb927e9e40a6269d0b33dc8c4a94c4755"
+      },
+      "original_log_binding": {
+        "bytes": 98,
+        "path": "candidate-python312-regression.log",
+        "sha256": "d0bbd3fb4fcf80c9cbf5ce59bf4ce44bb927e9e40a6269d0b33dc8c4a94c4755"
+      },
+      "projection": {
+        "all_other_bytes_preserved": true,
+        "exact_worktree_prefix_removals": 0,
+        "unchanged_original": true
+      },
+      "returncode": 0,
+      "runtime": "python312",
+      "source": "candidate"
+    },
+    {
+      "expectation_met": true,
+      "expected_returncode": 1,
+      "log": {
+        "bytes": 11178,
+        "path": "baseline-python313-regression.public.log",
+        "sha256": "dea5ff44934fcd9baf9aa7c216faf6cf6a81f2ae6823662836eb4814d2154e05"
+      },
+      "original_log_binding": {
+        "bytes": 12858,
+        "path": "baseline-python313-regression.log",
+        "sha256": "255fc0c19d9246513eb58e5a55b6ff1411309ca7f5aa0024444a432177c153ce"
+      },
+      "projection": {
+        "all_other_bytes_preserved": true,
+        "exact_worktree_prefix_removals": 28,
+        "unchanged_original": false
+      },
+      "returncode": 1,
+      "runtime": "python313",
+      "source": "baseline"
+    },
+    {
+      "expectation_met": true,
+      "expected_returncode": 0,
+      "log": {
+        "bytes": 98,
+        "path": "candidate-python313-regression.log",
+        "sha256": "9f75add94930d82f86f40553d972627172fa9fcad2415eaa9947d6de3d460011"
+      },
+      "original_log_binding": {
+        "bytes": 98,
+        "path": "candidate-python313-regression.log",
+        "sha256": "9f75add94930d82f86f40553d972627172fa9fcad2415eaa9947d6de3d460011"
+      },
+      "projection": {
+        "all_other_bytes_preserved": true,
+        "exact_worktree_prefix_removals": 0,
+        "unchanged_original": true
+      },
+      "returncode": 0,
+      "runtime": "python313",
+      "source": "candidate"
+    }
+  ],
+  "original_receipt_bytes": 1519,
+  "original_receipt_sha256": "64f7dc45171a48075da86e0ab4ec64e0df65e89406315739e453bd36777ebf5e",
+  "projection_profile": "ELF-PUBLIC-REGRESSION-LOG-PROJECTION-1",
+  "projection_scope": "Only the exact private absolute worktree prefix was removed from traceback test-file paths, leaving repository-relative elf/tests/test_core.py. Every other log byte is unchanged. Candidate logs required no projection. Original receipts and logs were not modified; original byte counts and hashes are retained separately.",
+  "removed_prefix_sha256": "e37b352b8eccd9cc676189767ea756813333a4e096e5768c0a76cd39e8dfd4ec",
+  "result": "PASS",
+  "scope": "One new targeted unittest on both runtimes against original and candidate code; no full suite run."
+}

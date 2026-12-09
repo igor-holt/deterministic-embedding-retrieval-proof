@@ -1,0 +1,209 @@
+{
+  "artifact_bytes": 145590804,
+  "artifact_count": 32,
+  "artifact_inventory": [
+    {
+      "bytes": 10540499,
+      "path": "coverage.private.json",
+      "sha256": "6666e5750c66c149f8fec4e5a8dc6e4921ba3d861f75ad60f927b68e13cb06b2"
+    },
+    {
+      "bytes": 5732,
+      "path": "index.json",
+      "sha256": "47efc1d88f4bc65489163fc8e4e254a172b6136343833ab3efbb929268c78c94"
+    },
+    {
+      "bytes": 1807784,
+      "path": "part-00001.manifest.jsonl",
+      "sha256": "c15fad35548a7784591e4b0d6542be79f602dcb0bec40a1df01907e27d1fc4d4"
+    },
+    {
+      "bytes": 2377974,
+      "path": "part-00001.plan.json",
+      "sha256": "ad95eda5f9156e85c3182445cb14dde4eda593085c58f445993f8ff9d1010da6"
+    },
+    {
+      "bytes": 10105180,
+      "path": "part-00001.snapshot.json",
+      "sha256": "5c4cd1fbfa1c8b03aca5bab17d9c04cbf692dc25142aed23199ae5399ec59fb7"
+    },
+    {
+      "bytes": 1808134,
+      "path": "part-00002.manifest.jsonl",
+      "sha256": "978082bb608c53ae7f159db33a55a27b3bf68b0efc587ebb1339b601bd8a0ce1"
+    },
+    {
+      "bytes": 2378324,
+      "path": "part-00002.plan.json",
+      "sha256": "c9d776b23fb11236db18b3c45dc2bfa8d5d51dc70850d762c20649c2d536701c"
+    },
+    {
+      "bytes": 8271999,
+      "path": "part-00002.snapshot.json",
+      "sha256": "539234614c9b3db100f9ef3ec814da159d43a58ace7f8e1cc15fececba7bbd20"
+    },
+    {
+      "bytes": 1807988,
+      "path": "part-00003.manifest.jsonl",
+      "sha256": "514c14265cb5e6a301e375326bf04dbe13d63ceb992d478ad6b77a4972083e68"
+    },
+    {
+      "bytes": 2378178,
+      "path": "part-00003.plan.json",
+      "sha256": "7fd3749755de6e059f8060be0d0b71649a76bfb8e758c12c8c2fd7597d7c5dac"
+    },
+    {
+      "bytes": 8256246,
+      "path": "part-00003.snapshot.json",
+      "sha256": "7c962076c83da6268ff406b8927131216baadb5e26bd8d23b6581c827619e86c"
+    },
+    {
+      "bytes": 1805754,
+      "path": "part-00004.manifest.jsonl",
+      "sha256": "b32ed9a5b47d43457e695b0022439341bd359160bd5bd0e2d746cf3e44683953"
+    },
+    {
+      "bytes": 2375944,
+      "path": "part-00004.plan.json",
+      "sha256": "82b7b3bbe0566fcd888913167f5233529d5bf28caff3440403193a80dd8ed79c"
+    },
+    {
+      "bytes": 8933929,
+      "path": "part-00004.snapshot.json",
+      "sha256": "7a7a4f79abd3aac699db91bbfc3c9e58543ed9d1bc0c1e2921f0210f847b7a2c"
+    },
+    {
+      "bytes": 1802906,
+      "path": "part-00005.manifest.jsonl",
+      "sha256": "ea8485d9a4bf45dbfe976bd12b62e46b791d53239db40811bee6006ae60fef5e"
+    },
+    {
+      "bytes": 2373096,
+      "path": "part-00005.plan.json",
+      "sha256": "13ee969c6a37871f56bbc8b1e57292e4c849580a9e4090782308b9388c7a6927"
+    },
+    {
+      "bytes": 10511006,
+      "path": "part-00005.snapshot.json",
+      "sha256": "77610333b4bd940f06a32d1ac74b4e55d7dbc3cf71c9c2d93eec55bf6a8a30e9"
+    },
+    {
+      "bytes": 1807320,
+      "path": "part-00006.manifest.jsonl",
+      "sha256": "974af0f8c957a5b3c2aeee88381f4f6b097de519d12d9d4e2ffe9afc9eca19b9"
+    },
+    {
+      "bytes": 2377510,
+      "path": "part-00006.plan.json",
+      "sha256": "e014be8458b39cbf39e51e678f099e1b98edf63ad19ad7d05b834e4f85bf78cc"
+    },
+    {
+      "bytes": 9210030,
+      "path": "part-00006.snapshot.json",
+      "sha256": "b9cae5591d8dea194d7bc001e28427376399499026cd3866c261b43f8dd2347a"
+    },
+    {
+      "bytes": 1807854,
+      "path": "part-00007.manifest.jsonl",
+      "sha256": "25297e8c43f6dea4b941c7a5c9c59a19559e5001579799f416d96d8402c041ca"
+    },
+    {
+      "bytes": 2378044,
+      "path": "part-00007.plan.json",
+      "sha256": "009283b08557518b5162a904fe353aab8703b93e8eb1b128486c229c5c4b7c7e"
+    },
+    {
+      "bytes": 7819613,
+      "path": "part-00007.snapshot.json",
+      "sha256": "2fec73edbf902cf486cc40801b465f83daa32bcf36469a2476352ccf15861dbd"
+    },
+    {
+      "bytes": 1807644,
+      "path": "part-00008.manifest.jsonl",
+      "sha256": "c52713062b94514e218a88fe7b7af999c27e85cb1f93f2d4611674f97bcdc1d2"
+    },
+    {
+      "bytes": 2377834,
+      "path": "part-00008.plan.json",
+      "sha256": "34c6e5979455b7ecd45c481b367c9062192e784a85ffe6c15fcaaa529a375d69"
+    },
+    {
+      "bytes": 8181788,
+      "path": "part-00008.snapshot.json",
+      "sha256": "cf29b74fcb4d902755d86e3ae7ccb9ce5c24640492ec234048d2f853db1a0660"
+    },
+    {
+      "bytes": 1806228,
+      "path": "part-00009.manifest.jsonl",
+      "sha256": "205fc546eaf2ab499ea4f14d4eaa7b7347de058c02a404c86a0f5bdc40bdb095"
+    },
+    {
+      "bytes": 2376418,
+      "path": "part-00009.plan.json",
+      "sha256": "40e24502613747dc7576b9bbd8a981d09179b645d5031793a5d80f98a7b2e442"
+    },
+    {
+      "bytes": 9756527,
+      "path": "part-00009.snapshot.json",
+      "sha256": "f84a43af69017069da303e8add55f5e3e58ecc9b075a5f71b2ce6e6d6d812480"
+    },
+    {
+      "bytes": 1273980,
+      "path": "part-00010.manifest.jsonl",
+      "sha256": "87f9df9b8a2df0eac8030bf3528568b5c8ba20e8ea893acf7061365b6bf9d8cd"
+    },
+    {
+      "bytes": 1676574,
+      "path": "part-00010.plan.json",
+      "sha256": "508752859ed9d47533b534985e209236e5336d910adaea4aa21d60795f8e6969"
+    },
+    {
+      "bytes": 13392767,
+      "path": "part-00010.snapshot.json",
+      "sha256": "bd04addf21a7eceacf19744fb734c25aaad4bfbab6ab1ff51e4186b590a4e8ba"
+    }
+  ],
+  "base_revision": "87e4ef62f476d592e45c735892ba29f9b0ce3732",
+  "builds": 1,
+  "canonical_source_sha256": "187347e4908657b46429f6511eb24ce2c0aa99dc04c422091dc2589f95aef15e",
+  "complete_generated_artifacts_equal_historical_bytes": true,
+  "entire_workspace_coverage_verified": false,
+  "full_use_case_publication_ready": false,
+  "hash_seed": "0",
+  "historical_artifacts_and_source_unchanged": true,
+  "implementation_files": [
+    {
+      "bytes": 14981,
+      "path": "elf_protocol/core.py",
+      "sha256": "48401bfdc08026cc9b9eb3bd79db7907c95a42b92ea3e4466d0c4941dd963b17"
+    },
+    {
+      "bytes": 18630,
+      "path": "elf_protocol/notion_snapshot.py",
+      "sha256": "0416d4dbd7bff246ce0581ee33269cc26a8b29969c1f519f28a3a5be7c772321"
+    },
+    {
+      "bytes": 16832,
+      "path": "elf_protocol/notion_capture_set.py",
+      "sha256": "56d6dffb49a4c01508bafedfc34a3b345ebf24fa1e7d81f1342e3d3cafa49101"
+    }
+  ],
+  "input": {
+    "bytes": 75273744,
+    "checkpoint": "raw008",
+    "entities": 19414,
+    "observed_expected_ids": 60805,
+    "sha256": "37e4cd978da8070ad11efab8e918e651ff4ed7255cdc2daa19604afc71536718"
+  },
+  "int_max_str_digits": 640,
+  "missing_observed_expected_entities": 41391,
+  "part_count": 10,
+  "profile": "ELF-NUMERIC-INTAKE-CAPTURE-COMPATIBILITY-1",
+  "result": "PASS",
+  "runtime": {
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "system": "Linux"
+  },
+  "scope": "One new-source transformation and complete byte comparison against the immutable raw008 output set. No timing benchmark, new acquisition, typed receiver, model inference, Podman or source-prose execution."
+}

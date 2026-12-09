@@ -444,6 +444,18 @@ def receiver_command(image: str, profile: str, operation: str, memory_mib: int, 
     return command + [image, *cli]
 
 
+_PROBE_NUMBER = object()
+
+
+def _probe_number(_token: str) -> object:
+    """Ignore unrelated numeric magnitudes without creating a capability flag."""
+    return _PROBE_NUMBER
+
+
+def _probe_nonstandard_constant(_token: str) -> None:
+    raise ValueError("Podman info must use standard JSON numeric syntax")
+
+
 def rootless_podman(environment: dict[str, str]) -> str:
     executable = shutil.which("podman", path=environment.get("PATH"))
     if executable is None:
@@ -461,11 +473,16 @@ def rootless_podman(environment: dict[str, str]) -> str:
     if probe.returncode != 0:
         raise RunnerError("Podman info failed; local rootless execution could not be confirmed")
     try:
-        details = json.loads(probe.stdout)
+        # Only the selected literal booleans authorize execution. Native info
+        # may contain unrelated numbers; their conversion is neither needed
+        # nor allowed to depend on the interpreter's global decimal-digit cap.
+        details = json.loads(probe.stdout, parse_int=_probe_number,
+                             parse_float=_probe_number,
+                             parse_constant=_probe_nonstandard_constant)
         host = details["host"]
         is_rootless = host["security"]["rootless"] is True
         is_local = host["serviceIsRemote"] is False
-    except (json.JSONDecodeError, KeyError, TypeError) as error:
+    except (ValueError, KeyError, TypeError) as error:
         raise RunnerError("Podman info did not supply verifiable rootless/local flags") from error
     if not is_rootless or not is_local:
         raise RunnerError("execution requires local rootless Podman; rootful and remote engines are refused")

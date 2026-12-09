@@ -1,0 +1,1 @@
+{"canonical_or_plan_mismatches": 0, "cases": 297, "corpus_sha256": "7bf3f59c527558d048c6444a0a0f4297fae773355acc8d8e358f76bc85df8c69", "diagnostic_mismatches": 0, "ok": true, "plan_corpus_sha256": "df814e1f910fb455760dda2cdb49fdc99a73ae1e02b4b6ad62b183033c59b877", "rejected": 183, "valid": 114}

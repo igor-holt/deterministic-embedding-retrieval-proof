@@ -23,6 +23,15 @@ This repository is the benchmark integration home. It is not represented as the 
 
 The core does not dispatch agents or execute source prose. A hash proves byte identity, not author authentication, semantic adequacy, or reproducible model output. The only owner-defined fragment lifecycle state is `CRYSTALLINE`; proposed statuses and open owner decisions remain unresolved.
 
+The current numeric-admission update removes Python integer-digit-setting
+dependencies from manifest rejection and native Podman-info parsing. Its
+combined suite passes **309 tests with zero skips per runtime**, and the
+independent Go comparison passes all **297 exact canonical/plan/diagnostic
+cases per runtime**. A new-core comparison preserves every byte of the saved
+19,414-entity capture set. Accepted manifest bytes and authored order are
+unchanged; receiver source identities change because the core's installed
+bytes change. See [the complete evidence and journal compatibility boundary](docs/NUMERIC_ADMISSION.md).
+
 ## Run
 
 From this directory:
@@ -156,6 +165,7 @@ This extension does not upgrade historical two-pass model artifacts to the plann
 ## Documentation
 
 - [Core conformance profiles](docs/CONFORMANCE.md)
+- [Numeric admission, evidence and source-identity compatibility](docs/NUMERIC_ADMISSION.md)
 - [Notion source bindings and coverage](docs/NOTION_USE_CASE.md)
 - [Pinned fresh inference and its claim boundary](docs/FRESH_INFERENCE.md)
 - [Local receiver bindings and durable recovery](docs/RECEIVER_RECOVERY.md)

@@ -25,6 +25,8 @@ These profiles make the draft specification implementable without silently settl
 
 The directive grammar checks structure. It cannot prove grammatical imperativity, adequate context, correct target identity, or executable meaning. `schema`, `directive`, and `status` are required independently of any linguistic interpretation.
 
+JSON numbers are syntax-checked without conversion because this profile admits only string fields. Numeric values remain non-string tokens until the existing object, field and duplicate-key checks reject the whole record. This preserves diagnostic precedence and makes numeric rejection independent of CPython's process-wide decimal-digit limit. Malformed numeric syntax and nonstandard NaN/Infinity constants remain invalid. Numeric-looking strings are preserved exactly; accepted canonical and plan bytes do not change.
+
 Limits are configurable through an explicit `Limits` value in the API. Booleans, nonintegers, zero, and negative limits are refused. They are implementation resource policies, not inserted record fields. The standard CLI uses the documented defaults.
 
 The JSON Schema file is a structural companion for authoring tools. It cannot enforce JSONL framing, detect duplicate keys already discarded by another parser, enforce cross-record uniqueness, or replace the scalar/whitespace checks in the intake implementation. Full acceptance requires `load_manifest`.

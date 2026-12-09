@@ -1,0 +1,32 @@
+{
+  "candidate_patch_extended": false,
+  "global_digit_limit_restored": true,
+  "input_bytes": 5073,
+  "input_sha256": "eddbf75780bb96571cc5f8fa520fadf3958c1a0f0638a2a2e6fe1272e9de2865",
+  "path": "elf/scripts/podman.py",
+  "real_subprocesses": 0,
+  "recommendation": "Handle the trusted native probe JSON numeric policy explicitly in a separate bounded change; do not silently amend protocol intake semantics or infer real Podman support.",
+  "result": "ADDITIONAL_CONFIRMED_SINK_SEPARATE_FROM_PATCH",
+  "results": [
+    {
+      "admitted_rootless_probe": false,
+      "digit_limit": 640,
+      "exception": "ValueError",
+      "mocked_probe_calls": 1
+    },
+    {
+      "admitted_rootless_probe": false,
+      "digit_limit": 4300,
+      "exception": "ValueError",
+      "mocked_probe_calls": 1
+    },
+    {
+      "admitted_rootless_probe": true,
+      "digit_limit": 0,
+      "exception": null,
+      "mocked_probe_calls": 1
+    }
+  ],
+  "scope": "Synthetic mocked rootless-Podman JSON probe only; no actual subprocess, Podman, container, source or network calls. Pinned four-file candidate is unchanged.",
+  "source_sha256": "eac3609434b4294e9fd1c0654f3a454055e13abb7e41da31792b9a0c08b5d3ef"
+}

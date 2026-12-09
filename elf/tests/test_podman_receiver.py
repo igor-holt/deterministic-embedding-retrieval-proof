@@ -484,6 +484,76 @@ class PodmanArtifactAndPackagingTests(unittest.TestCase):
                 with mock.patch.object(p.subprocess, "run", return_value=result):
                     with self.assertRaises(p.RunnerError): p.rootless_podman({})
 
+    def test_rootless_probe_ignores_unrelated_numbers_without_conversion(self):
+        token = "1" * 5000
+        prefix = '{"host":{"security":{"rootless":true},"serviceIsRemote":false},"unused":'
+        original = sys.get_int_max_str_digits()
+        try:
+            for limit in (640, 4300, 0):
+                sys.set_int_max_str_digits(limit)
+                for number in (token, "-" + token, "1e" + token, "1.25"):
+                    with self.subTest(limit=limit, number_prefix=number[:8]):
+                        result = subprocess.CompletedProcess([], 0, prefix + number + "}", "")
+                        with mock.patch.object(p.shutil, "which", return_value="/fake/podman"), \
+                             mock.patch.object(p.os, "geteuid", return_value=1000), \
+                             mock.patch.object(p.subprocess, "run", return_value=result) as probe:
+                            self.assertEqual(p.rootless_podman({}), "/fake/podman")
+                            probe.assert_called_once()
+                            self.assertEqual(probe.call_args.args[0],
+                                             ["/fake/podman", "--remote=false", "info", "--format=json"])
+        finally:
+            sys.set_int_max_str_digits(original)
+
+    def test_rootless_probe_numeric_policy_rejects_invalid_flags_and_json(self):
+        def flags(rootless="true", remote="false"):
+            return ('{"host":{"security":{"rootless":' + rootless
+                    + '},"serviceIsRemote":' + remote + '}}')
+
+        token = "1" * 5000
+        cases = [("rootful", flags("false")), ("remote", flags(remote="true")),
+                 ("numeric_rootless", flags("1")), ("numeric_remote", flags(remote="0")),
+                 ("long_numeric_flag", flags(token)), ("float_flag", flags("1.0")),
+                 ("string_flag", flags('"true"')), ("null_flag", flags("null")),
+                 ("malformed_tail", flags() + " {}"), ("missing_close", flags()[:-1]),
+                 ("nonobject_host", '{"host":[]}')]
+        for name, number in (("nan", "NaN"), ("infinity", "Infinity"),
+                             ("negative_infinity", "-Infinity"),
+                             ("leading_zero", "0" + token)):
+            cases.append((name, flags()[:-1] + ',"unused":' + number + '}'))
+        original = sys.get_int_max_str_digits()
+        try:
+            for limit in (640, 4300, 0):
+                sys.set_int_max_str_digits(limit)
+                for name, raw in cases:
+                    with self.subTest(limit=limit, case=name):
+                        result = subprocess.CompletedProcess([], 0, raw, "")
+                        with mock.patch.object(p.shutil, "which", return_value="/fake/podman"), \
+                             mock.patch.object(p.os, "geteuid", return_value=1000), \
+                             mock.patch.object(p.subprocess, "run", return_value=result) as probe:
+                            with self.assertRaises(p.RunnerError):
+                                p.rootless_podman({})
+                            probe.assert_called_once()
+        finally:
+            sys.set_int_max_str_digits(original)
+
+    def test_rootless_probe_numeric_parser_does_not_mask_engine_failures(self):
+        for error in (OSError("synthetic probe failure"),
+                      subprocess.TimeoutExpired(["synthetic"], 15)):
+            with self.subTest(error=type(error).__name__), \
+                 mock.patch.object(p.shutil, "which", return_value="/fake/podman"), \
+                 mock.patch.object(p.os, "geteuid", return_value=1000), \
+                 mock.patch.object(p.subprocess, "run", side_effect=error) as probe:
+                with self.assertRaisesRegex(p.RunnerError, "could not inspect local rootless Podman"):
+                    p.rootless_podman({})
+                probe.assert_called_once()
+        result = subprocess.CompletedProcess([], 7, "malformed irrelevant stdout", "probe failed")
+        with mock.patch.object(p.shutil, "which", return_value="/fake/podman"), \
+             mock.patch.object(p.os, "geteuid", return_value=1000), \
+             mock.patch.object(p.subprocess, "run", return_value=result) as probe:
+            with self.assertRaisesRegex(p.RunnerError, "Podman info failed"):
+                p.rootless_podman({})
+            probe.assert_called_once()
+
     def test_container_recipe_and_context_allow_only_the_required_scripts(self):
         content = (ROOT / "Containerfile").read_text()
         self.assertIn("COPY --chown=65532:65532 scripts/elf_receiver.py scripts/elf_notion_receiver.py /opt/elf/scripts/", content)

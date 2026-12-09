@@ -1,0 +1,89 @@
+{
+  "actual_podman_execution_verified": false,
+  "base_revision": "87e4ef62f476d592e45c735892ba29f9b0ce3732",
+  "baseline_reproduction_receipt": {
+    "path": "../core-numeric-rejection/numeric-sink-assessment.json",
+    "sha256": "f839175ee72ae8702e1329172e2d4f23b4beadba136e9bd2488cc348ee898351"
+  },
+  "candidate_source_state": "pinned separate uncommitted worktree",
+  "core_candidate_files_unchanged": true,
+  "files": [
+    {
+      "base_bytes": 6434,
+      "base_sha256": "ecf67072be52df9496a00294da57a24fb002cdf8bbe95378f4de8de952ad2e1f",
+      "bytes": 7095,
+      "path": "elf/docs/PODMAN.md",
+      "sha256": "46efccc100abfb3cc90185bc93056540dbadbb8ba16a50fc15474f7d68596646"
+    },
+    {
+      "base_bytes": 28109,
+      "base_sha256": "eac3609434b4294e9fd1c0654f3a454055e13abb7e41da31792b9a0c08b5d3ef",
+      "bytes": 28794,
+      "path": "elf/scripts/podman.py",
+      "sha256": "94d00ec0bd9dcaa741a79303d5216b18b67ff730f203e9181e87f36c44c293a7"
+    },
+    {
+      "base_bytes": 30494,
+      "base_sha256": "2c5f9fb4aac8c22106e9836520f735b42d21efa129805c18fa2814e11ba63318",
+      "bytes": 34843,
+      "path": "elf/tests/test_podman_receiver.py",
+      "sha256": "a85908e108603467298c63c8d110eb65d83030eaff8bb81077fa696fc668800d"
+    }
+  ],
+  "full_suite_rerun_by_subagent": false,
+  "installed_receiver_source_inventories_changed_by_this_patch": false,
+  "original_public_checkout_unchanged": true,
+  "patch": {
+    "bytes": 8368,
+    "path": "candidate.patch",
+    "sha256": "6659ca86b455bea1fcd5e1a110b14b07f3fb27b0b149ce4b7700cb9859f25512"
+  },
+  "policy": {
+    "existing_duplicate_key_behavior_preserved": true,
+    "limits_changed": false,
+    "malformed_json_structured_rejection": true,
+    "nonstandard_constants_rejected": true,
+    "numeric_string_and_null_flags_rejected": true,
+    "selected_flags_require_literal_booleans": true,
+    "subprocess_failure_handling_preserved": true,
+    "unrelated_integer_and_float_tokens_not_converted": true,
+    "unrelated_numbers_not_capability_defaults": true
+  },
+  "real_subprocess_or_podman_calls_from_tested_probe": 0,
+  "result": "PASS_FOCUSED_MOCKS_ONLY",
+  "schema": "ELF-PODMAN-INFO-NUMERIC-CANDIDATE-1",
+  "targeted_runs": [
+    {
+      "log": {
+        "bytes": 101,
+        "path": "python312-targeted.log",
+        "sha256": "8eae2b9341a0dcb125032f79cad90f202e4eb531cdb3380fe7f24c8dd0b7dda6"
+      },
+      "mocked_cases_per_method": [
+        12,
+        45,
+        3
+      ],
+      "returncode": 0,
+      "runtime": "python312",
+      "test_methods": 3,
+      "version": "3.12.16"
+    },
+    {
+      "log": {
+        "bytes": 101,
+        "path": "python313-targeted.log",
+        "sha256": "8eae2b9341a0dcb125032f79cad90f202e4eb531cdb3380fe7f24c8dd0b7dda6"
+      },
+      "mocked_cases_per_method": [
+        12,
+        45,
+        3
+      ],
+      "returncode": 0,
+      "runtime": "python313",
+      "test_methods": 3,
+      "version": "3.13.5"
+    }
+  ]
+}

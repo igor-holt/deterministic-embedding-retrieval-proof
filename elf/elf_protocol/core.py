@@ -155,6 +155,20 @@ def _reject_constant(_value: str) -> None:
     )
 
 
+_NUMBER_TOKEN = object()
+
+
+def _number_token(_value: str) -> object:
+    """Retain numeric type rejection without converting an unsupported value.
+
+    ELF-STRICT-1 has no numeric fields. Let the JSON decoder check token syntax
+    and the existing record validator choose the diagnostic. Converting an
+    integer here would make that diagnostic depend on Python's global decimal
+    digit limit; converting a float is unnecessary for the same reason.
+    """
+    return _NUMBER_TOKEN
+
+
 def _reject_nested_structures(text: str) -> None:
     """Bound decoder nesting to one without interpreting quoted string data.
 
@@ -298,6 +312,7 @@ def load_manifest(raw: bytes, limits: Limits = DEFAULT_LIMITS) -> Manifest:
             _reject_nested_structures(text)
             record = json.loads(
                 text, object_pairs_hook=_unique_object,
+                parse_int=_number_token, parse_float=_number_token,
                 parse_constant=_reject_constant,
             )
         except _DecodeRejection as exc:
