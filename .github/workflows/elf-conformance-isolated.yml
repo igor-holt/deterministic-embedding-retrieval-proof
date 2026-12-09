@@ -40,6 +40,8 @@ jobs:
     env:
       PYTHONDONTWRITEBYTECODE: '1'
       PYTHONUTF8: '1'
+      AGENT_TOOLSDIRECTORY: '/tmp/opencode/elf-runner-work/_tool'
+      RUNNER_TEMP: '/tmp/opencode/elf-runner-work/_temp'
     steps:
       - name: Guard — only the reviewed SHA may be verified
         working-directory: ${{ github.workspace }}
