@@ -1,0 +1,125 @@
+name: ELF conformance (macOS self-hosted verification)
+
+# Manual-only verification path for the self-hosted macOS runner.
+#
+# There is NO push and NO pull_request trigger here: nothing on this
+# repository can start this workflow except a maintainer with write access
+# invoking workflow_dispatch, so no untrusted commit can reach the runner
+# through this file. The public pull_request path stays on hosted runners
+# (elf-conformance.yml, unmodified).
+#
+# Runner contract (registration, not this file):
+#   - The runner is registered --ephemeral, so it takes exactly one job and
+#     de-registers itself (disposable by construction).
+#   - It carries the labels used below.
+#   - Prefer a disposable host; if a personal Mac is used, the mitigations in
+#     this file (manual-only trigger, SHA allowlist, pinned checkout,
+#     read-only permissions, ephemeral runner) are load-bearing.
+#
+# Why this file exists instead of reusing elf-conformance.yml:
+#   actions/setup-python v5 hardcodes AGENT_TOOLSDIRECTORY=/Users/runner/
+#   hostedtoolcache on macOS (src/setup-python.ts:80-86), so it cannot install
+#   anything on a self-hosted Mac (mkdir /Users/runner -> EACCES, and there is
+#   no root here to create it). This host already carries CPython 3.13.5 and
+#   3.12.16 -- the interpreters the ELF capture was validated with -- so the
+#   Python legs run those directly. actions/setup-go v6 is used unchanged for
+#   the Go leg, with RUNNER_TOOL_CACHE pointed at a writable directory inside
+#   the runner work area.
+#
+# The Go toolchain is additionally pinned by checksum below:
+#   go1.27.5.darwin-amd64.tar.gz
+#   sha256 830cfc7aa9cac957f03908131bee2a0e0e5d5b22f1596e2b5dcdd8740e1ee597
+#   (official go.dev release manifest, fetched 2026-12-09)
+
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: 'Reviewed commit SHA to verify'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: elf
+
+concurrency:
+  group: elf-macos-selfhost-${{ github.event.inputs.sha }}
+  cancel-in-progress: false
+
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  # Writable tool cache for setup-go on a self-hosted Mac.
+  RUNNER_TOOL_CACHE: ${{ github.workspace }}/../_tool
+  AGENT_TOOLSDIRECTORY: ${{ github.workspace }}/../_tool
+
+jobs:
+  verify:
+    runs-on: [self-hosted, macOS, elf-macos-selfhost]
+    timeout-minutes: 40
+    steps:
+      - name: Guard — only the reviewed SHA may be verified
+        # This step runs before checkout, so it must not inherit the workflow
+        # default of working-directory: elf (the directory does not exist yet).
+        working-directory: ${{ github.workspace }}
+        run: |
+          ALLOWED="82d12a90e8156f70f1fa1b902ceba8f3d7f2c688"
+          REQUESTED="${{ github.event.inputs.sha }}"
+          if [ "$REQUESTED" != "$ALLOWED" ]; then
+            echo "refusing: requested SHA $REQUESTED is not the reviewed SHA $ALLOWED"
+            exit 1
+          fi
+          echo "verified request for the reviewed SHA"
+
+      - name: Check out exactly the reviewed SHA
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, resolved 2026-12-09
+        with:
+          ref: 82d12a90e8156f70f1fa1b902ceba8f3d7f2c688
+          persist-credentials: false
+
+      - name: Record host and tested runtime
+        run: |
+          sw_vers 2>/dev/null || true
+          uname -m
+          python3.13 -c "import platform,sys; print(sys.version); print(platform.platform()); print(platform.machine())"
+          git rev-parse HEAD
+
+      - name: Record optional HF adapter coverage
+        run: python3.13 -c "import importlib.util; print('Optional HF numeric adapter NumPy available:', importlib.util.find_spec('numpy') is not None); print('Numerical HF tests explicitly skip when NumPy is absent; core tests require only the standard library.')"
+
+      - name: Run core, snapshot, replay, receiver and optional adapter tests
+        run: python3.13 -B -m unittest discover -s tests -v
+
+      - name: Verify fixed canonical bytes and plan
+        run: python3.13 -B scripts/check_golden.py
+
+      - name: Replay synthetic corpus with isolated timing measurements
+        run: python3.13 -B scripts/benchmark_replay.py --trials 30 --warmup 2
+
+      - name: Replay complete synthetic Notion capture and mutation control
+        run: python3.13 -B scripts/benchmark_notion.py examples/notion-synthetic.snapshot.json
+
+      - name: Select pinned Go toolchain
+        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6, resolved 2026-12-09
+        with:
+          go-version: '1.27.5'
+          check-latest: false
+          cache: false
+
+      - name: Record Go toolchain
+        run: go version
+
+      - name: Run Go conformance tests
+        working-directory: elf/go
+        run: go test -count=1 -v ./...
+
+      - name: Build independent CLI
+        working-directory: elf/go
+        run: go build -trimpath -buildvcs=false -o ../elf-go.exe ./cmd/elf
+
+      - name: Verify Python and Go parity
+        run: python3.12 -B scripts/check_go_parity.py ./elf-go.exe
