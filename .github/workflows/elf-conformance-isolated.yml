@@ -13,6 +13,12 @@ name: ELF conformance (isolated manual verification)
 #   - Prefer a disposable host; if a personal Mac is used, the mitigations in
 #     this file (manual-only trigger, SHA allowlist, pinned checkout,
 #     read-only permissions, ephemeral runner) are load-bearing.
+#
+# Self-hosted note: this file deliberately avoids actions/setup-python and
+# actions/setup-go. On a self-hosted runner their tool cache defaults to the
+# hosted convention (/Users/runner), which does not exist here. The
+# interpreter is the host-verified CPython 3.13 and the Go toolchain is the
+# pinned 1.27.5 archive, both put on PATH inside the job.
 
 on:
   workflow_dispatch:
@@ -40,8 +46,11 @@ jobs:
     env:
       PYTHONDONTWRITEBYTECODE: '1'
       PYTHONUTF8: '1'
-      AGENT_TOOLSDIRECTORY: '/tmp/opencode/elf-runner-work/_tool'
-      RUNNER_TEMP: '/tmp/opencode/elf-runner-work/_temp'
+      GOTOOLCHAIN: local
+      GOPROXY: 'off'
+      GOSUMDB: 'off'
+      GOENV: 'off'
+      GOTELEMETRY: 'off'
     steps:
       - name: Guard — only the reviewed SHA may be verified
         working-directory: ${{ github.workspace }}
@@ -60,10 +69,13 @@ jobs:
           ref: 82d12a90e8156f70f1fa1b902ceba8f3d7f2c688
           persist-credentials: false
 
-      - name: Select verification interpreter
-        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5, resolved 2026-12-09
-        with:
-          python-version: '3.13'
+      - name: Select verification interpreter (host-verified CPython 3.13)
+        run: |
+          PYBIN="/Users/igor/.local/bin/python3.13"
+          "$PYBIN" -V
+          mkdir -p /tmp/opencode/elf-runner-work/_bin
+          ln -sf "$PYBIN" /tmp/opencode/elf-runner-work/_bin/python
+          echo "/tmp/opencode/elf-runner-work/_bin" >> "$GITHUB_PATH"
 
       - name: Record host and tested runtime
         run: |
@@ -87,12 +99,21 @@ jobs:
       - name: Replay complete synthetic Notion capture and mutation control
         run: python -B scripts/benchmark_notion.py examples/notion-synthetic.snapshot.json
 
-      - name: Select pinned Go toolchain
-        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6, resolved 2026-12-09
-        with:
-          go-version: '1.27.5'
-          check-latest: false
-          cache: false
+      - name: Select pinned Go toolchain (1.27.5, darwin-amd64)
+        run: |
+          GO_VER="1.27.5"
+          ARCH="$(uname -m)"
+          if [ "$ARCH" != "x86_64" ]; then echo "unexpected arch $ARCH"; exit 1; fi
+          TARBALL="go${GO_VER}.darwin-amd64.tar.gz"
+          DEST="/tmp/opencode/elf-runner-work/_go"
+          if [ ! -x "$DEST/go/bin/go" ]; then
+            curl -sSL --max-time 300 -o "/tmp/opencode/elf-runner-work/$TARBALL" "https://go.dev/dl/$TARBALL"
+            rm -rf "$DEST"
+            mkdir -p "$DEST"
+            tar -C "$DEST" -xzf "/tmp/opencode/elf-runner-work/$TARBALL"
+          fi
+          "$DEST/go/bin/go" version
+          echo "$DEST/go/bin" >> "$GITHUB_PATH"
 
       - name: Record Go toolchain
         run: go version
