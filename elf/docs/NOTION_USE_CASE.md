@@ -64,3 +64,7 @@ The public fixture contains three synthetic entities and no private workspace so
 The guaranteed transformation is a deterministic function of a frozen accepted snapshot under the tested implementation. Live Notion content can change during acquisition; the connector may omit data or serialize it differently. A content hash establishes byte identity, not author authentication, semantic adequacy, ACL preservation, or reproducibility of model-generated work.
 
 Fresh model inference, cross-hardware inference, and any production receiver are separate gates. The Gemini synthetic benchmark is not evidence of live API determinism. The archived-vector benchmark demonstrates archived input identity and newly computed retrieval over those inputs.
+
+## Captures larger than one snapshot
+
+Use the separately named capture-source and capture-set profiles in [NOTION_CAPTURE_SETS.md](NOTION_CAPTURE_SETS.md). They retain the per-snapshot resource limits, preserve observed block entities, validate every part before writing, and bind the complete artifact inventory. The whole-set benchmark is scripts/benchmark_notion_set.py.

@@ -69,3 +69,7 @@ This extension does not upgrade historical two-pass model artifacts to the plann
 - [Independent Go implementation](go/README.md)
 
 `CODEOWNERS` attributes the integration to `@igor-holt`. No new license grant or private-corpus redistribution permission is added by this extension; the repository's existing notice remains as published.
+
+## Captures larger than one snapshot
+
+Use the separately named capture-source and capture-set profiles in [NOTION_CAPTURE_SETS.md](docs/NOTION_CAPTURE_SETS.md). They retain the per-snapshot resource limits, preserve observed block entities, validate every part before writing, and bind the complete artifact inventory. The whole-set benchmark is scripts/benchmark_notion_set.py.

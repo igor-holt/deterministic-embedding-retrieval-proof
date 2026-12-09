@@ -1,0 +1,80 @@
+{
+  "base_commit": "476f39e33780c64a3dd3caebfa915df41faf4e3b",
+  "entire_workspace_coverage_verified": false,
+  "filesystem_boundary": "Operator-supplied root and ancestors must be trusted and stable; no hostile ancestor or concurrent replacement confinement claim.",
+  "final_publication_ready": false,
+  "implementation_files": [
+    {
+      "path": "elf_protocol/core.py",
+      "sha256": "c6dcab7b12907689de4e838dd701b6ceff772f6d9a59e44346e0a4dff1fdab38"
+    },
+    {
+      "path": "elf_protocol/notion_snapshot.py",
+      "sha256": "6a843f2389d97af9085185740865973ab7d0ec0e02a3c1bd17ad2681178cf518"
+    },
+    {
+      "path": "elf_protocol/notion_capture_set.py",
+      "sha256": "608f2652eb7abef418752c009912b71573c384a846b03e8c640a06c95407530f"
+    },
+    {
+      "path": "scripts/benchmark_notion_set.py",
+      "sha256": "cd35dee3617aff4b95acfb30081a6bbc65b8953e04924183825d1bcd3708df24"
+    },
+    {
+      "path": "tests/test_notion_capture_set.py",
+      "sha256": "a5be283d87a3f5d2d36c874676f48c76268335360b6736a1b5e202dc01e5974c"
+    },
+    {
+      "path": "tests/test_benchmark_notion_set.py",
+      "sha256": "39d47aa7b792f45545ef63cca1b43d4f0df46f7cdd1590d182fbe070047ae810"
+    },
+    {
+      "path": "examples/notion-synthetic.capture-source.json",
+      "sha256": "2e8bfb9449cae2607a2a756a2cd352c008c3430653b1b2cafd0860d9e9dfbaa6"
+    }
+  ],
+  "podman_execution_verified": false,
+  "recorded_date": "2026-12-09",
+  "remote_ci": "Not executed; prior run was blocked before job startup by account billing restriction.",
+  "schema": "ELF-CAPTURE-SET-LOCAL-VERIFICATION-1",
+  "synthetic_replay": {
+    "cross_runtime_evidence_equal": true,
+    "entities": 3,
+    "evidence_sha256": "c474a5d741ce99ad0b17316f4244b87f8ecca9314bcc9bcb5605398ddabde59d",
+    "fresh_process_hash_seeds_per_runtime": [
+      "0",
+      "1"
+    ],
+    "full_artifact_bytes_equal": true,
+    "measured_repetitions_per_runtime": 30,
+    "mutation_control": "PASS",
+    "warmups_per_runtime": 2
+  },
+  "test_scope": [
+    "10,001 accepted source entities split within original per-part limits",
+    "global duplicate-ID rejection",
+    "late-invalid records produce no directory or prefix output",
+    "global cross-part reference coverage",
+    "complete artifact-inventory and byte verification",
+    "body mutation invalidates the prior manifest",
+    "final-component symlink rejection and untrusted-index traversal rejection"
+  ],
+  "tests": [
+    {
+      "log_sha256": "09de8f085daa83f9b448bcb73feb85b2678de4f2cc42d9ad82397c6de5c6192b",
+      "passed": 153,
+      "python": "3.12.16",
+      "result": "PASS",
+      "skipped": 0,
+      "tests_run": 153
+    },
+    {
+      "log_sha256": "2391b4013f5e9d97d2e398bdcccf5d57b1201e275c37fc72aacc8d67b1e422ff",
+      "passed": 153,
+      "python": "3.13.5",
+      "result": "PASS",
+      "skipped": 0,
+      "tests_run": 153
+    }
+  ]
+}

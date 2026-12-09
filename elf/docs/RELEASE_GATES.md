@@ -35,3 +35,7 @@ The root CI workflow runs the core compatibility matrix and independent Go parit
 The existing repository describes its two-pass embedding result as preliminary. New retrieval calculations do not upgrade it to the planned 10,000 fresh model repetitions. Existing script and archive provenance remains attached to its original commit and HF revision; this extension does not overwrite those artifacts or reinterpret old PASS labels.
 
 An external source's `Passed` property is source data, not evidence that this verifier performed its safety or quality assessment. Unknowns and owner decisions remain explicit.
+
+## Captures larger than one snapshot
+
+Use the separately named capture-source and capture-set profiles in [NOTION_CAPTURE_SETS.md](NOTION_CAPTURE_SETS.md). They retain the per-snapshot resource limits, preserve observed block entities, validate every part before writing, and bind the complete artifact inventory. The whole-set benchmark is scripts/benchmark_notion_set.py.

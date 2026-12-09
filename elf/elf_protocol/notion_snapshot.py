@@ -27,7 +27,7 @@ MAX_SNAPSHOT_BYTES = 64 * 1024 * 1024
 MAX_ENTITIES = 10_000
 MAX_CONTENT_BYTES = 4 * 1024 * 1024
 _VISIBILITY = {"private", "shared_limited", "teamspace", "workspace", "public"}
-_KINDS = {"page", "database", "data_source", "view"}
+_KINDS = {"page", "database", "data_source", "view", "block"}
 _SCOPE_KINDS = {"synthetic_fixture", "connector_observed_subset", "declared_export"}
 
 
