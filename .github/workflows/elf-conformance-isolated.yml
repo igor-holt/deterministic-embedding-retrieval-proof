@@ -58,6 +58,11 @@ jobs:
           ref: 82d12a90e8156f70f1fa1b902ceba8f3d7f2c688
           persist-credentials: false
 
+      - name: Select verification interpreter
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5, resolved 2026-12-09
+        with:
+          python-version: '3.13'
+
       - name: Record host and tested runtime
         run: |
           sw_vers 2>/dev/null || true
