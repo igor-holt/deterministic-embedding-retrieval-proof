@@ -18,6 +18,7 @@ This repository is the benchmark integration home. It is not represented as the 
 | HF archive verifier | Pinned file hashes, bounded pickle-free NPZ decoding, exact saved-vector equality and fresh retrieval/permutation checks |
 | Fresh inference verifier | Immutable pinned engine/model/corpus inputs, local-only model resolution, exact row-order restoration and full vector-byte comparison |
 | Local receiver and recovery | Whole-context byte bindings, explicit trusted adapter identities, Linux locks/fsync and an independent committed-state anchor |
+| Typed Notion receiver | Complete source/generated-artifact preflight, fixed per-entity verification outcomes and exact-result durable reconciliation |
 
 The core does not dispatch agents or execute source prose. A hash proves byte identity, not author authentication, semantic adequacy, or reproducible model output. The only owner-defined fragment lifecycle state is `CRYSTALLINE`; proposed statuses and open owner decisions remain unresolved.
 
@@ -77,12 +78,42 @@ there is no general exactly-once or OS-confinement claim. See the complete
 [receiver and recovery profile](docs/RECEIVER_RECOVERY.md), including runnable
 synthetic examples, failure states and bounds.
 
-The complete integrated suite, including 52 receiver and recovery tests, passes
-229 tests with zero skips on each of native CPython 3.12.16 and 3.13.5. The
+The generic receiver checkpoint at `d21c7eef4494c88f48dbab2e57de0249dc318758`,
+including 52 receiver and recovery tests, passed 229 tests with zero skips on
+each of native CPython 3.12.16 and 3.13.5. The
 synthetic offline example produces identical deterministic evidence across
 both runtimes; completed resume returns the original complete receipt without
 repeated callbacks. See `evidence/receiver-recovery-verification.json` for the
 exact source, test and receipt bindings.
+
+## Typed Notion verification
+
+The separate `scripts/elf_notion_receiver.py` CLI executes the existing generated
+**ELF Notion snapshot verifier** target through the durable journal. It validates
+the complete immutable snapshot, exact generated manifest/full plan and every
+ordered entity/source/code binding before journal creation or callbacks. Its
+fixed typed outcomes preserve the existing capture-report blockers and unknowns.
+
+Completed resume repeats no callbacks. Explicit reconciliation must equal the
+exact recomputed typed outcome; a supplied `done` cannot override missing
+metadata. The typed wrapper also rejects contradictory results stored through
+generic reconciliation before it dispatches more work. Validation and dispatch
+share the same session operation lock.
+
+This profile handles one bounded snapshot or explicit part per journal. It
+retains the 16 MiB input, 8 MiB manifest and other generic limits. It does not
+silently repartition sources or create a transaction across multiple journals.
+Full workspace coverage and publication readiness remain false. See the
+[typed contract and runnable example](docs/NOTION_RECEIVER.md) and
+`evidence/notion-receiver-verification.json` for current executed evidence.
+
+The current suite passed **267 tests with zero skips** on each of CPython
+3.12.16 and 3.13.5, including 38 new typed preparation, journal and CLI controls.
+The complete and metadata-blocked synthetic cases each produce identical full
+deterministic receipt objects across those runtimes with different hash seeds
+and integer-digit settings. Inspect and completed resume preserve complete
+receipt bytes and journal/anchor bytes within each instance. Reproduce these
+two public cases with `python3 -B scripts/check_notion_receiver.py`.
 
 ## Evidence and release boundary
 
@@ -100,6 +131,7 @@ This extension does not upgrade historical two-pass model artifacts to the plann
 - [Notion source bindings and coverage](docs/NOTION_USE_CASE.md)
 - [Pinned fresh inference and its claim boundary](docs/FRESH_INFERENCE.md)
 - [Local receiver bindings and durable recovery](docs/RECEIVER_RECOVERY.md)
+- [Typed Notion receiver and exact-result reconciliation](docs/NOTION_RECEIVER.md)
 - [Release gates and claim boundaries](docs/RELEASE_GATES.md)
 - [Podman-only packaging](docs/PODMAN.md)
 - [Independent Go implementation](go/README.md)

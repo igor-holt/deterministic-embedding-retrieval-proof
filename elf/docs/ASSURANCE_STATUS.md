@@ -1,5 +1,11 @@
 # ELF assurance checkpoint — December 9, 2026
 
+This document records the generic receiver checkpoint published at
+`d21c7eef4494c88f48dbab2e57de0249dc318758`. The subsequently added typed Notion
+receiver has its own [contract](NOTION_RECEIVER.md) and
+[execution evidence](../evidence/notion-receiver-verification.json). The
+historical counts and identities below retain their original scope.
+
 The local receiver and recovery profiles are implemented and verified. The
 whole-workspace Notion case study remains incomplete. This document describes
 executed evidence and its scope; it does not amend draft ELF v0.1.0 or the five
