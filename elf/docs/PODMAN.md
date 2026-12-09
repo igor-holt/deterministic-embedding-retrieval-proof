@@ -1,0 +1,94 @@
+# Offline Podman packaging
+
+The container adapter packages the standard-library `elf_protocol` CLI. The
+protocol core has no networking or command execution. The runner's `plan`
+command validates and describes a manifest; it does not execute its directives.
+
+## Preconditions
+
+- Use local **rootless Podman on Linux**, with subordinate UID/GID mappings and
+  working cgroup resource controls. The runner requires Podman's reported
+  `host.security.rootless: true` and `host.serviceIsRemote: false` before execution.
+- Stage a trusted Python 3.11+ base image and any built ELF image through the
+  deployment's **approved hardened egress proxy** before invoking the adapter.
+  Both build and run use `--pull=never`; this runner does not fetch images, set
+  up proxies, log in to registries, or configure network bridges.
+- Select the base using a fully qualified `registry/path@sha256:` reference
+  with 64 lowercase hex digits. Select the ELF runtime by that form or an
+  explicit `sha256:` local image ID. Mutable tags and abbreviated IDs fail.
+- Keep the manifest in a trusted, stable local directory. It must be an ordinary
+  file; symlinks, directories, devices, and pipes fail. Spaces are supported.
+  Commas, colons, quotes, backslashes, and control characters are rejected by this
+  runner's mount profile. Concurrent host modification is outside the adapter's
+  trust boundary; the core validates the complete bounded snapshot it reads.
+
+The base must already provide `python3` in `/usr/local/bin`, `/usr/bin`, or `/bin`;
+the `Containerfile` performs no package
+installation or `RUN` operation. Its image argument has no default. Only
+`elf_protocol/` is copied into the image, with UID/GID `65532:65532`.
+
+## Build and inspect
+
+Set `ELF_BASE_IMAGE` to the exact approved, locally staged base reference. Then
+inspect the argument list before building:
+
+```sh
+python3 scripts/podman.py build --base-image "$ELF_BASE_IMAGE" --dry-run
+python3 scripts/podman.py build --base-image "$ELF_BASE_IMAGE"
+```
+
+The build uses the repository root resolved from the runner's own location,
+independent of the caller's current working directory. Record the resulting
+full image ID from Podman and set `ELF_RUNTIME_IMAGE` to `sha256:` plus that ID,
+or to an approved immutable registry digest already staged locally.
+
+```sh
+python3 scripts/podman.py plan --image "$ELF_RUNTIME_IMAGE" \
+  --manifest ./examples/conformance.jsonl --dry-run
+python3 scripts/podman.py plan --image "$ELF_RUNTIME_IMAGE" \
+  --manifest ./examples/conformance.jsonl
+```
+
+Replace the example path with the actual manifest path. Dry-run only prints
+JSON containing the argument list and `rootless_checked: false`; it does not
+probe Podman or claim that the image exists. Actual execution fails clearly if
+Podman is unavailable or rootless mode cannot be established.
+
+## Execution boundary
+
+The helper launches an argument list with `subprocess.run`, without a shell.
+The runtime uses an isolated network namespace with no network, disables proxy
+environment forwarding, drops all capabilities, enables no-new-privileges, and
+sets CPU, memory, and process limits to **1 CPU, 256 MiB, and 64 PIDs**. The
+filesystem is read-only, including default temporary filesystems. Image-declared
+volumes and automatic default mounts are disabled, and default container
+environment variables are cleared. Only the
+named manifest is bind mounted, read-only, at `/input/manifest.jsonl`. No host
+credentials, agent sockets, source tree, or output directory is mounted.
+
+The caller's UID/GID is mapped to container UID/GID `65532:65532`; the helper
+does not change host file ownership or permissions. On SELinux systems the
+staging file must already have an appropriate label. The helper neither
+relabels files nor disables SELinux. Unsupported host controls remain an error;
+the helper does not remove hardening flags to make a run succeed.
+
+Use the core's host CLI for the other commands (`validate`, `canonicalize`,
+`verify`). The image entry point also supports those commands, but this narrow
+host adapter deliberately provides only the read-only `plan` operation.
+
+## Evidence and remaining gates
+
+Python syntax, argument generation, and rejection paths were checked in the
+implementation environment. **Container build and execution were not verified:
+Podman was unavailable there.** No image digest, container execution receipt,
+proxy deployment, Drive integration, or `/nexus_bridge` / `/autokogi` integration
+is claimed. A pinned image identifies content; it does not by itself prove
+trusted provenance or a reproducible image build. The production acceptance
+gate is an actual rootless run on an approved host, including resource controls,
+file accessibility, and equality with the host CLI's canonical plan output.
+
+Primary option references:
+
+- [Podman run](https://docs.podman.io/en/latest/markdown/podman-run.1.html)
+- [Podman build](https://docs.podman.io/en/latest/markdown/podman-build.1.html)
+- [Podman info](https://docs.podman.io/en/latest/markdown/podman-info.1.html)

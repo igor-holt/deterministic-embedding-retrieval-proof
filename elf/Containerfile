@@ -1,0 +1,12 @@
+# Supply an already staged, fully qualified image@sha256 digest through the runner.
+# No default is intentional: an absent base image must make the build fail.
+ARG ELF_PYTHON_IMAGE
+FROM ${ELF_PYTHON_IMAGE}
+
+WORKDIR /opt/elf
+COPY --chown=65532:65532 elf_protocol/ /opt/elf/elf_protocol/
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+USER 65532:65532
+ENTRYPOINT ["python3", "-m", "elf_protocol"]
+CMD ["--help"]

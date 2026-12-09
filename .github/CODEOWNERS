@@ -1,0 +1,4 @@
+# Ownership of the new ELF benchmark integration.
+/elf/ @igor-holt
+/.github/workflows/elf-conformance.yml @igor-holt
+/.github/CODEOWNERS @igor-holt

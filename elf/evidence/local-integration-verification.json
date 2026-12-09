@@ -1,0 +1,35 @@
+{
+  "fixed_golden": "PASS",
+  "fresh_model_inference": "NOT_RUN",
+  "full_notion_use_case_release": "BLOCKED_PENDING_COVERAGE_AND_IMPLEMENTATION_EVIDENCE",
+  "go_race": "PASS: Go1.27.5 linux/amd64",
+  "notion_benchmark_coverage": "Synthetic public fixture; private corpus evidence retained separately",
+  "observed_date": "2026-12-09",
+  "optional_archive_runtime": {
+    "numpy": "2.3.5",
+    "python": "3.12.16"
+  },
+  "platform": {
+    "machine": "x86_64",
+    "release": "6.18.64",
+    "system": "Linux"
+  },
+  "podman": "NOT_AVAILABLE",
+  "python_tests": [
+    {
+      "passed": 120,
+      "skipped": 0,
+      "tests_run": 120,
+      "version": "3.12.16"
+    },
+    {
+      "passed": 120,
+      "skipped": 0,
+      "tests_run": 120,
+      "version": "3.13.5"
+    }
+  ],
+  "remote_ci": "NOT_YET_RUN",
+  "schema": "ELF-INTEGRATION-LOCAL-VERIFICATION-1",
+  "scope": "Local integration code and synthetic conformance only; no private corpus content in public package."
+}

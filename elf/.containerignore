@@ -1,0 +1,7 @@
+**
+!Containerfile
+!elf_protocol
+!elf_protocol/**
+**/__pycache__
+**/*.pyc
+**/*.pyo
