@@ -1,0 +1,79 @@
+{
+  "entire_workspace_coverage_verified": false,
+  "go_binary_sha256": "bc647c80daede61453cca5a58b2ed8dac8e5d02c5346731c76b00b71586281ce",
+  "go_source_files": [
+    {
+      "path": "canonical.go",
+      "sha256": "f4a12d35cbcacb7fc808d380a74c7b99b096a524bf038e1b8efc602230b15873"
+    },
+    {
+      "path": "cmd/elf/main.go",
+      "sha256": "2c56b25ef07ba79f00f0c2da54d9fdfeeac4b6c39e06da0deef2426e1c0ca8a7"
+    },
+    {
+      "path": "cmd/elf/main_test.go",
+      "sha256": "d9e7b2dd3d3fbc9dfe98a69fa0bd3aa3c42a36e7a25417058a57f29bb1cc4d01"
+    },
+    {
+      "path": "elf.go",
+      "sha256": "aace7b6074eab0a5560f71ccf9418cee95087ecfaf3fb5b689b18c6cba158ab8"
+    },
+    {
+      "path": "elf_test.go",
+      "sha256": "fb2bac516f00a9ae46730650dd530d1ce7df254adea524d339d2b3a3179034a5"
+    },
+    {
+      "path": "json_parse.go",
+      "sha256": "15edc75db7367e996a1f90f70ecd9e2243958db41b11987ae063de169e0746e8"
+    }
+  ],
+  "go_version": "go version go1.27.5 linux/amd64",
+  "index_sha256": "c95393c1ed5c3b0a92b967e7025b4e640feaaa208f638b3d09c6c1481cd26130",
+  "parts": [
+    {
+      "canonical_bytes_equal": true,
+      "fragments": 2000,
+      "manifest_sha256": "a9c8f445b3a536d6316096b3f567b0d6a9e6931ed81ed77a3f7e2de35f8d2f69",
+      "part": "part-00001",
+      "plan_bytes_equal": true,
+      "plan_sha256": "626c23c2a15504f5a49dd3d55f6915a46ca30ac23ff52e0faedd0c073f17c758"
+    },
+    {
+      "canonical_bytes_equal": true,
+      "fragments": 2000,
+      "manifest_sha256": "c9ea32bf4ff27fdcb63f9f45df0e183fe309f1bd5ae7946ba6da2f6e5c5f0fab",
+      "part": "part-00002",
+      "plan_bytes_equal": true,
+      "plan_sha256": "7b9bcf16645c49600ded836d6509d1460167e1bd5712eaac1fd70ce3b598d760"
+    },
+    {
+      "canonical_bytes_equal": true,
+      "fragments": 2000,
+      "manifest_sha256": "0f6c9a0a05d0c8c8705c92b44ef5afbe420e47f0137610e6383cac843a22fbd2",
+      "part": "part-00003",
+      "plan_bytes_equal": true,
+      "plan_sha256": "5d78897d8819a2dea3bc1ca56337c9aff7303005b096a6e555cbca0fcc149f07"
+    },
+    {
+      "canonical_bytes_equal": true,
+      "fragments": 2000,
+      "manifest_sha256": "7abb6de00e91a361f2f0f6ba8ae62a99a4b5bfe8488b79276dd8bbc4371fc8eb",
+      "part": "part-00004",
+      "plan_bytes_equal": true,
+      "plan_sha256": "fcde57b1a01a4015528c0eaa8b95ae0ffcabde8522de34f95c821e738c0362a3"
+    },
+    {
+      "canonical_bytes_equal": true,
+      "fragments": 141,
+      "manifest_sha256": "0916039e6e85b98b210b60b5703c2206e48357f940f3ad8017e393f2179bcc32",
+      "part": "part-00005",
+      "plan_bytes_equal": true,
+      "plan_sha256": "a5f1d4b0914019346361dbb7ccbb39ecc684868c6fc7099a0d99db3a064b26f6"
+    }
+  ],
+  "python_version": "3.12.16",
+  "schema": "ELF-NOTION-SET-CROSS-LANGUAGE-1",
+  "scope": "Canonical ESF records and complete non-executing plans from each frozen capture part; capture-set construction is Python only",
+  "source_commit": "1eb3ec20fae4a58455ae5a0da0b01acba15d5ecc",
+  "source_sha256": "c5df78c43af28590a8653e967b35fc2ea3c93571bdc406a4832ce79ca53edd6d"
+}

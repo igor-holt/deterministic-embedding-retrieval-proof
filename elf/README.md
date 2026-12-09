@@ -17,6 +17,7 @@ This repository is the benchmark integration home. It is not represented as the 
 | Replay benchmark | Golden/adversarial/Unicode/1,000-fragment workloads, repeated trials and new-process hash-seed checks |
 | HF archive verifier | Pinned file hashes, bounded pickle-free NPZ decoding, exact saved-vector equality and fresh retrieval/permutation checks |
 | Fresh inference verifier | Immutable pinned engine/model/corpus inputs, local-only model resolution, exact row-order restoration and full vector-byte comparison |
+| Local receiver and recovery | Whole-context byte bindings, explicit trusted adapter identities, Linux locks/fsync and an independent committed-state anchor |
 
 The core does not dispatch agents or execute source prose. A hash proves byte identity, not author authentication, semantic adequacy, or reproducible model output. The only owner-defined fragment lifecycle state is `CRYSTALLINE`; proposed statuses and open owner decisions remain unresolved.
 
@@ -59,9 +60,33 @@ The separate `scripts/verify_fresh_embeddings.py` runner executes the pinned int
 
 Two complete Linux runs passed: CPython 3.12.16 / NumPy 2.3.5 with batch 32 in forward order, and CPython 3.13.5 / NumPy 2.2.4 with batch 16 in reverse order. Both reproduced all 693 × 384 int16 vector values and complete vector bytes. Their full deterministic evidence objects match. The application-level local resolver is not OS network isolation or a completed Podman deployment gate.
 
+## Local receiver and recovery
+
+`scripts/elf_receiver.py` provides explicit binding, preflight, create, resume,
+inspect and reconciliation operations. The included adapter serves only the
+exact `ELF Offline Artifact Verifier` target and compares explicitly bound
+artifact bytes. All manifest, plan, external-input and implementation bindings
+must validate before any callback. A pending intent blocks further dispatch;
+reconciliation records an explicit terminal resolution without retrying it.
+
+The local Linux journal uses permanent filesystem locks, a per-session operation
+lock, `fsync`, and a separately retained committed-length/count/head anchor.
+Completed resume makes zero repeated callbacks. Coordinated rollback of every
+trusted state component cannot be detected without external monotonic state;
+there is no general exactly-once or OS-confinement claim. See the complete
+[receiver and recovery profile](docs/RECEIVER_RECOVERY.md), including runnable
+synthetic examples, failure states and bounds.
+
+The complete integrated suite, including 52 receiver and recovery tests, passes
+229 tests with zero skips on each of native CPython 3.12.16 and 3.13.5. The
+synthetic offline example produces identical deterministic evidence across
+both runtimes; completed resume returns the original complete receipt without
+repeated callbacks. See `evidence/receiver-recovery-verification.json` for the
+exact source, test and receipt bindings.
+
 ## Evidence and release boundary
 
-Local executed evidence is recorded under `evidence/`; runtime and trial counts accompany each result. The current integrated suite passes 177 tests with zero skips on each of native CPython 3.12.16 and 3.13.5. See `fresh-reuse-verification.json`, the `fresh-inference-python-*` receipts and `capture-reuse-comparison.json`. Earlier receipts remain historical results at their pinned code identities. Timings and environment metadata are separate from deterministic evidence. The compatibility workflow must be assessed from actual job results at the tested commit.
+Local executed evidence is recorded under `evidence/`; runtime and trial counts accompany each result. The preceding fresh-inference and capture-reuse integration passed 177 tests per runtime at its recorded code identity; see `fresh-reuse-verification.json`, the `fresh-inference-python-*` receipts and `capture-reuse-comparison.json`. Earlier receipts remain historical results at their pinned code identities. Timings and environment metadata are separate from deterministic evidence. The compatibility workflow must be assessed from actual job results at the tested commit.
 
 The capture-set builder now constructs one validated manifest and one bounded plan per part. Complete artifacts match the previous implementation for single-part, two-part, 10,001-entity synthetic and private frozen 3,177-entity sources. Caller-supplied artifacts still undergo complete-byte verification. The measured performance comparison is host-specific and does not introduce a timing assertion.
 
@@ -74,6 +99,7 @@ This extension does not upgrade historical two-pass model artifacts to the plann
 - [Core conformance profiles](docs/CONFORMANCE.md)
 - [Notion source bindings and coverage](docs/NOTION_USE_CASE.md)
 - [Pinned fresh inference and its claim boundary](docs/FRESH_INFERENCE.md)
+- [Local receiver bindings and durable recovery](docs/RECEIVER_RECOVERY.md)
 - [Release gates and claim boundaries](docs/RELEASE_GATES.md)
 - [Podman-only packaging](docs/PODMAN.md)
 - [Independent Go implementation](go/README.md)

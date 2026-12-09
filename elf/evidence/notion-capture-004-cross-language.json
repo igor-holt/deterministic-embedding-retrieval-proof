@@ -1,0 +1,96 @@
+{
+  "entire_workspace_coverage_verified": false,
+  "go_binary_reused_from_checkpoint": "003; unchanged exact binary and Go source hashes verified before execution",
+  "go_binary_sha256": "bc647c80daede61453cca5a58b2ed8dac8e5d02c5346731c76b00b71586281ce",
+  "go_source_files": [
+    {
+      "path": "canonical.go",
+      "sha256": "f4a12d35cbcacb7fc808d380a74c7b99b096a524bf038e1b8efc602230b15873"
+    },
+    {
+      "path": "cmd/elf/main.go",
+      "sha256": "2c56b25ef07ba79f00f0c2da54d9fdfeeac4b6c39e06da0deef2426e1c0ca8a7"
+    },
+    {
+      "path": "cmd/elf/main_test.go",
+      "sha256": "d9e7b2dd3d3fbc9dfe98a69fa0bd3aa3c42a36e7a25417058a57f29bb1cc4d01"
+    },
+    {
+      "path": "elf.go",
+      "sha256": "aace7b6074eab0a5560f71ccf9418cee95087ecfaf3fb5b689b18c6cba158ab8"
+    },
+    {
+      "path": "elf_test.go",
+      "sha256": "fb2bac516f00a9ae46730650dd530d1ce7df254adea524d339d2b3a3179034a5"
+    },
+    {
+      "path": "json_parse.go",
+      "sha256": "15edc75db7367e996a1f90f70ecd9e2243958db41b11987ae063de169e0746e8"
+    }
+  ],
+  "go_version": "go version go1.27.5 linux/amd64",
+  "index_sha256": "eee56d11d3b21c1e2096cd8896899ff524fef89e0fb0ce3c654293cad3a860d5",
+  "parts": [
+    {
+      "canonical_bytes_equal": true,
+      "fragments": 2000,
+      "manifest_sha256": "dbc05e824ad77c8966cdca95dc8d844ac4aa50ba7f248557f93a43eabd5a63c8",
+      "part": "part-00001",
+      "plan_bytes_equal": true,
+      "plan_sha256": "b1636e2edabd13e9a5bbb42115fa592936dd6af3bcd66d7132d7d028e697ad82"
+    },
+    {
+      "canonical_bytes_equal": true,
+      "fragments": 2000,
+      "manifest_sha256": "2dca40bcc70762c105af69bada9fe73bb04cf2487c3ddd1f4e7f268ae8d7c10f",
+      "part": "part-00002",
+      "plan_bytes_equal": true,
+      "plan_sha256": "9ff1b3940dd00a9a4efdca35eb739344769c61b9b286b515360e342f21aecd0c"
+    },
+    {
+      "canonical_bytes_equal": true,
+      "fragments": 2000,
+      "manifest_sha256": "63d19cfc601551f2de3ddd560ae7f62a8cdd0ac415fdc69ae6aa9c65b18e0899",
+      "part": "part-00003",
+      "plan_bytes_equal": true,
+      "plan_sha256": "e702df980b63e7338a59240042e726f58f0d9eb73e22e0d00310b7234daadcff"
+    },
+    {
+      "canonical_bytes_equal": true,
+      "fragments": 2000,
+      "manifest_sha256": "c4bd51f93341e4226c9a48c1c0ccb59cc0f1f4bf7bf3194b71b8df1ddd584506",
+      "part": "part-00004",
+      "plan_bytes_equal": true,
+      "plan_sha256": "52c329a9210eb0dac6e48866670c587850ced245e8dc939e2754f02e7bbfdab2"
+    },
+    {
+      "canonical_bytes_equal": true,
+      "fragments": 2000,
+      "manifest_sha256": "4f7ebfb2a207ebe71d5a3a1cb651086740e6598251a9cec58f3274817a8ab9d5",
+      "part": "part-00005",
+      "plan_bytes_equal": true,
+      "plan_sha256": "7c906cadcdea380f73e77a10b5b80ae50b6cfbfb4abb079a34856bd54f11bafd"
+    },
+    {
+      "canonical_bytes_equal": true,
+      "fragments": 2000,
+      "manifest_sha256": "72e94c5df156d35a4bdde948dbac5464ec8f079b13133f9bbafc6a8de22fdd47",
+      "part": "part-00006",
+      "plan_bytes_equal": true,
+      "plan_sha256": "e48ed119bf2d4da4c7598e336b467a2f8533dc94215091a2ee1c6ae7e6e014cc"
+    },
+    {
+      "canonical_bytes_equal": true,
+      "fragments": 185,
+      "manifest_sha256": "33bbc5d2ce62bf44d559697f7f59624a44266937ba8c47ff5a85ccca8cb5640b",
+      "part": "part-00007",
+      "plan_bytes_equal": true,
+      "plan_sha256": "f76eed34cde50cc3beaa72361918276eb98f4191e20891676b89caf7277ab6db"
+    }
+  ],
+  "python_version": "3.12.16",
+  "schema": "ELF-NOTION-SET-CROSS-LANGUAGE-1",
+  "scope": "Canonical ESF records and complete non-executing plans from each frozen capture part; capture-set construction is Python only",
+  "source_commit": "1eb3ec20fae4a58455ae5a0da0b01acba15d5ecc",
+  "source_sha256": "63c3ea1cd601d010f54c4cb2148c354e9c622eb3d075366dcd6dd979ec8667c5"
+}
