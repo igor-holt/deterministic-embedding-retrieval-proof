@@ -1,8 +1,11 @@
 # Offline Podman packaging
 
-The container adapter packages the standard-library `elf_protocol` CLI. The
-protocol core has no networking or command execution. The runner's `plan`
-command validates and describes a manifest; it does not execute its directives.
+The container recipe packages the standard-library `elf_protocol` CLI and the
+two fixed receiver CLIs. The protocol core has no networking or command
+execution. The runner's `plan` command validates and describes a manifest; it
+does not execute its directives. The separate `receiver` routes verify either
+explicit artifact bytes or a typed Notion snapshot through the unchanged local
+journal. See [the receiver deployment contract](PODMAN_RECEIVER.md).
 
 ## Preconditions
 
@@ -24,8 +27,13 @@ command validates and describes a manifest; it does not execute its directives.
 
 The base must already provide `python3` in `/usr/local/bin`, `/usr/bin`, or `/bin`;
 the `Containerfile` performs no package
-installation or `RUN` operation. Its image argument has no default. Only
-`elf_protocol/` is copied into the image, with UID/GID `65532:65532`.
+installation or `RUN` operation. Its image argument has no default. The recipe
+copies `elf_protocol/`, `scripts/elf_receiver.py` and
+`scripts/elf_notion_receiver.py` under `/opt/elf`, with UID/GID `65532:65532`.
+Both scripts are required to reproduce the existing installed-source identities;
+copying the package alone cannot identify or invoke those receivers. Other
+scripts, captures, tests and evidence are excluded from these copies. The default
+entry point remains the core CLI.
 
 ## Build and inspect
 
@@ -59,12 +67,19 @@ Podman is unavailable or rootless mode cannot be established.
 The helper launches an argument list with `subprocess.run`, without a shell.
 The runtime uses an isolated network namespace with no network, disables proxy
 environment forwarding, drops all capabilities, enables no-new-privileges, and
-sets CPU, memory, and process limits to **1 CPU, 256 MiB, and 64 PIDs**. The
+sets CPU, memory, and process limits. The planner retains **1 CPU, 256 MiB,
+and 64 PIDs**. Receiver operations retain 1 CPU and 64 PIDs but require an
+explicit `--memory-mib` choice from 256 through 2048; no receiver capacity is
+certified by that range. Automatic restart, image healthchecks and the container
+log driver are disabled. The
 filesystem is read-only, including default temporary filesystems. Image-declared
 volumes and automatic default mounts are disabled, and default container
 environment variables are cleared. Only the
-named manifest is bind mounted, read-only, at `/input/manifest.jsonl`. No host
-credentials, agent sockets, source tree, or output directory is mounted.
+named manifest is bind mounted for `plan`, read-only, at
+`/input/manifest.jsonl`. Receiver routes mount each explicit input file
+read-only; state operations additionally require two narrow writable parents.
+No host credentials, agent sockets, source tree, or general output directory is
+mounted. Operator-captured stdout/stderr remains subject to its source privacy.
 
 The caller's UID/GID is mapped to container UID/GID `65532:65532`; the helper
 does not change host file ownership or permissions. On SELinux systems the
@@ -72,15 +87,19 @@ staging file must already have an appropriate label. The helper neither
 relabels files nor disables SELinux. Unsupported host controls remain an error;
 the helper does not remove hardening flags to make a run succeed.
 
-Use the core's host CLI for the other commands (`validate`, `canonicalize`,
-`verify`). The image entry point also supports those commands, but this narrow
-host adapter deliberately provides only the read-only `plan` operation.
+Use the core's host CLI for the other core commands (`validate`, `canonicalize`,
+`verify`). The image entry point also supports those commands. The host adapter
+allows only `build`, `plan`, and the fixed receiver operations documented in
+[PODMAN_RECEIVER.md](PODMAN_RECEIVER.md); it accepts no arbitrary command,
+adapter, entry point, extra mount, environment injection or network mode.
 
 ## Evidence and remaining gates
 
-Python syntax, argument generation, and rejection paths were checked in the
-implementation environment. **Container build and execution were not verified:
-Podman was unavailable there.** No image digest, container execution receipt,
+Native argument/admission, failure-state preservation and staged-file-layout
+checks are recorded in `evidence/podman-receiver-verification.json`. They include
+the complete Python suites on both recorded runtimes and preserve the previous
+evidence unchanged. **No Podman engine was invoked for this extension. Container
+build, execution and resource enforcement remain unverified.** No image digest, container execution receipt,
 proxy deployment, Drive integration, or `/nexus_bridge` / `/autokogi` integration
 is claimed. A pinned image identifies content; it does not by itself prove
 trusted provenance or a reproducible image build. The production acceptance

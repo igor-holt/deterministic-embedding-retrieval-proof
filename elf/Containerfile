@@ -5,6 +5,7 @@ FROM ${ELF_PYTHON_IMAGE}
 
 WORKDIR /opt/elf
 COPY --chown=65532:65532 elf_protocol/ /opt/elf/elf_protocol/
+COPY --chown=65532:65532 scripts/elf_receiver.py scripts/elf_notion_receiver.py /opt/elf/scripts/
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
 USER 65532:65532

@@ -19,6 +19,7 @@ This repository is the benchmark integration home. It is not represented as the 
 | Fresh inference verifier | Immutable pinned engine/model/corpus inputs, local-only model resolution, exact row-order restoration and full vector-byte comparison |
 | Local receiver and recovery | Whole-context byte bindings, explicit trusted adapter identities, Linux locks/fsync and an independent committed-state anchor |
 | Typed Notion receiver | Complete source/generated-artifact preflight, fixed per-entity verification outcomes and exact-result durable reconciliation |
+| Podman receiver adapter | Fixed offline CLI routes, complete host admission, individual read-only inputs and separate private journal/anchor parents; actual container execution remains unverified |
 
 The core does not dispatch agents or execute source prose. A hash proves byte identity, not author authentication, semantic adequacy, or reproducible model output. The only owner-defined fragment lifecycle state is `CRYSTALLINE`; proposed statuses and open owner decisions remain unresolved.
 
@@ -105,15 +106,42 @@ retains the 16 MiB input, 8 MiB manifest and other generic limits. It does not
 silently repartition sources or create a transaction across multiple journals.
 Full workspace coverage and publication readiness remain false. See the
 [typed contract and runnable example](docs/NOTION_RECEIVER.md) and
-`evidence/notion-receiver-verification.json` for current executed evidence.
+`evidence/notion-receiver-verification.json` for the typed checkpoint's executed evidence.
 
-The current suite passed **267 tests with zero skips** on each of CPython
-3.12.16 and 3.13.5, including 38 new typed preparation, journal and CLI controls.
+The typed checkpoint published at
+`84f62226beed752bd8ad148a8a3441f8946e41c6` passed **267 tests with zero skips**
+on each of CPython 3.12.16 and 3.13.5, including 38 typed preparation, journal
+and CLI controls. Its source/documentation bindings and test counts remain
+historical at that revision.
 The complete and metadata-blocked synthetic cases each produce identical full
 deterministic receipt objects across those runtimes with different hash seeds
 and integer-digit settings. Inspect and completed resume preserve complete
 receipt bytes and journal/anchor bytes within each instance. Reproduce these
 two public cases with `python3 -B scripts/check_notion_receiver.py`.
+
+## Podman receiver deployment adapter
+
+The container recipe now includes both unchanged receiver scripts at the exact
+paths used by their source inventories. `scripts/podman.py receiver` accepts
+only the fixed `artifact` and `notion` profiles. It validates the entire bounded
+source context before any engine probe and invokes the unchanged CLI for a
+second preflight. Each input gets its own read-only mount. State operations,
+including inspection, use separate caller-owned private journal and anchor
+parents with an exact inventory and no nested mounts.
+
+The runner preserves local rootless, no-network, no-pull and read-only-root
+controls. Every receiver invocation requires an explicit bounded memory choice;
+the runner does not claim that all legal inputs fit that budget. It forwards
+receiver exits 4 and 5, preserves failure state, and never retries, repairs,
+deletes or reinitializes a journal automatically. Exact-result reconciliation
+requires separate explicit result and evidence files.
+
+The new [deployment contract](docs/PODMAN_RECEIVER.md) documents the allowlist,
+mount and resource restrictions, public-fixture commands and recovery boundary.
+The source-bound aggregate at `evidence/podman-receiver-verification.json`
+records the new native suites and preserves all 49 preceding evidence files.
+Native staged-file checks and mocked engine calls do not establish an actual
+Podman build, container run or cgroup-enforcement result.
 
 ## Evidence and release boundary
 
@@ -134,6 +162,7 @@ This extension does not upgrade historical two-pass model artifacts to the plann
 - [Typed Notion receiver and exact-result reconciliation](docs/NOTION_RECEIVER.md)
 - [Release gates and claim boundaries](docs/RELEASE_GATES.md)
 - [Podman-only packaging](docs/PODMAN.md)
+- [Fixed Podman receiver routes and state mounts](docs/PODMAN_RECEIVER.md)
 - [Independent Go implementation](go/README.md)
 
 `CODEOWNERS` attributes the integration to `@igor-holt`. No new license grant or private-corpus redistribution permission is added by this extension; the repository's existing notice remains as published.
