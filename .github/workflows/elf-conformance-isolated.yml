@@ -42,6 +42,7 @@ jobs:
       PYTHONUTF8: '1'
     steps:
       - name: Guard — only the reviewed SHA may be verified
+        working-directory: ${{ github.workspace }}
         run: |
           ALLOWED="82d12a90e8156f70f1fa1b902ceba8f3d7f2c688"
           REQUESTED="${{ github.event.inputs.sha }}"
