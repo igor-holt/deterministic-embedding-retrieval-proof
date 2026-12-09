@@ -54,7 +54,7 @@ The optional offline runner uses NumPy. Its source contract pins [HF revision 2d
 
 ## Evidence and release boundary
 
-Local executed evidence is recorded under `evidence/`; runtime and trial counts accompany each result. Timings and environment metadata are separate from the deterministic evidence digest. The compatibility workflow must be assessed from actual job results at the tested commit.
+Local executed evidence is recorded under `evidence/`; runtime and trial counts accompany each result. The current resource-hardening receipt records 160 passing tests on each of native CPython 3.12.16 and 3.13.5, including fresh-process decimal-limit checks. Earlier receipts remain historical results at their pinned code identities; see `resource-bounds-verification.json` and the `capture-set-hardened-python-*` reports for the latest adapter checks. Timings and environment metadata are separate from the deterministic evidence digest. The compatibility workflow must be assessed from actual job results at the tested commit.
 
 The Notion adapter cannot infer unseen workspace pages, absent block metadata, or public permissions. Full workspace coverage, uploaded-file coverage, fresh model inference, actual Podman execution, authenticated bridges and final use-case publication have separate acceptance criteria. See [release gates](docs/RELEASE_GATES.md).
 

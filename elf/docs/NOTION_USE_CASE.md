@@ -12,6 +12,8 @@ An entity capture explicitly contains `id`, `url`, `kind`, `title`, `visibility`
 
 The inventory has an explicit scope, expected IDs, completeness assertion, evidence description, and limitations. Duplicate IDs and JSON keys invalidate the snapshot. Invalid UTF-8, lone surrogates, unknown fields, wrong types, and omitted fields fail before a manifest is emitted. Input is bounded to 64 MiB, 10,000 entities, and 4 MiB of content per entity. Generated manifests and plans are also bounded; a plan that its verifier could not accept is rejected before output.
 
+Unknown block counts must be null or integers in 0..9,223,372,036,854,775,807. Both snapshot and capture-source decoders bound decimal integer tokens before conversion; accepted inputs and numeric-range diagnostics are independent of the interpreter's decimal-digit setting. Generated plan serialization counts UTF-8 output bytes and the final LF before extending its buffer, reusing the already validated manifest. The snapshot verifier uses the same bounded reconstruction. Existing accepted canonical bytes are preserved.
+
 ## Deterministic transformation
 
 1. Validate the complete immutable input snapshot.

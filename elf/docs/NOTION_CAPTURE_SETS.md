@@ -20,6 +20,10 @@ These are separate local adapter profiles, not amendments to draft ELF v0.1.0, l
 
 All bounds fail closed. An entity plus its explicit scope must fit one part; it is never split through its content or silently dropped. Large observed inventories do not establish a complete workspace.
 
+The only accepted numeric entity field, unknown_block_count, is null or an integer from 0 through 9,223,372,036,854,775,807. Decimal integer tokens are bounded before conversion in both input profiles, so acceptance does not depend on CPython's process-wide decimal-digit limit. Negative counts, booleans, floats and larger counts are rejected. This is an explicit local adapter bound, not an owner protocol amendment.
+
+The cumulative encoded snapshot size is checked before materializing each part. This includes every repetition of the complete scope, so a one-entity part setting cannot defer a quadratic scope-allocation overflow until after all parts have been built. Manifest, plan, report and index bytes remain subject to the combined output budget. Plan serialization checks UTF-8 byte counts, including the final LF, before extending its output buffer beyond the verifier's limit. The plan mapping, input records and individual escaped-string chunks still consume memory; these are output bounds, not an exact process-memory guarantee.
+
 The observed entity kinds are page, database, data_source, view, and block. The block kind is retained explicitly when returned by the connector. It is never coerced to page; absent block metadata remains null.
 
 ## Deterministic partitioning

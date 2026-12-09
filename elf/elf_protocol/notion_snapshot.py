@@ -17,7 +17,7 @@ import sys
 from typing import Any, Sequence
 
 from . import core as _core
-from .core import ELFError, Limits, SCHEMA, load_manifest, plan_bytes, verify_plan
+from .core import ELFError, Limits, Manifest, SCHEMA, load_manifest
 
 
 SNAPSHOT_SCHEMA = "ELF-NOTION-SNAPSHOT-1"
@@ -26,6 +26,7 @@ SNAPSHOT_DOMAIN = b"ELF-NOTION-SNAPSHOT-1\x00"
 MAX_SNAPSHOT_BYTES = 64 * 1024 * 1024
 MAX_ENTITIES = 10_000
 MAX_CONTENT_BYTES = 4 * 1024 * 1024
+MAX_UNKNOWN_BLOCK_COUNT = (1 << 63) - 1
 _VISIBILITY = {"private", "shared_limited", "teamspace", "workspace", "public"}
 _KINDS = {"page", "database", "data_source", "view", "block"}
 _SCOPE_KINDS = {"synthetic_fixture", "connector_observed_subset", "declared_export"}
@@ -56,6 +57,15 @@ def _object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
 
 def _no_number(_value: str) -> None:
     _fail("number", "Floating-point and non-finite values are not in this profile.")
+
+
+def _integer(value: str) -> int:
+    """Bound the decimal token before conversion, independent of interpreter limits."""
+    digits = value[1:] if value.startswith("-") else value
+    ceiling = "9223372036854775807"
+    if len(digits) > len(ceiling) or (len(digits) == len(ceiling) and digits > ceiling):
+        _fail("integer_range", "Integer magnitude exceeds the explicit 63-bit local limit.")
+    return int(value)
 
 
 def _keys(value: Any, expected: set[str]) -> None:
@@ -142,7 +152,7 @@ def load_snapshot(raw: bytes) -> Snapshot:
         _fail("bom", "A UTF-8 BOM is not accepted.")
     try:
         data = json.loads(raw.decode("utf-8", "strict"), object_pairs_hook=_object,
-                          parse_float=_no_number, parse_constant=_no_number)
+                          parse_int=_integer, parse_float=_no_number, parse_constant=_no_number)
     except (UnicodeError, json.JSONDecodeError, RecursionError, ValueError) as exc:
         if isinstance(exc, ELFError):
             raise
@@ -185,8 +195,8 @@ def load_snapshot(raw: bytes) -> Snapshot:
         if item["truncated"] is not None and type(item["truncated"]) is not bool:
             _fail("truncated", "Truncation must be an observed boolean or null.")
         count = item["unknown_block_count"]
-        if count is not None and (type(count) is not int or count < 0):
-            _fail("unknown_blocks", "Unknown block count must be a nonnegative integer or null.")
+        if count is not None and (type(count) is not int or not 0 <= count <= MAX_UNKNOWN_BLOCK_COUNT):
+            _fail("unknown_blocks", "Unknown block count must be an integer from 0 to 2^63-1 or null.")
         children = tuple(sorted(_strings(item["child_ids"])))
         entities.append(Entity(source_id, url, kind, item["title"], visibility,
                                item["revision"], content, item["truncated"], count,
@@ -209,7 +219,7 @@ def load_snapshot(raw: bytes) -> Snapshot:
     return result
 
 
-def manifest_bytes(snapshot: Snapshot) -> bytes:
+def _snapshot_manifest(snapshot: Snapshot) -> Manifest:
     """Create locked byte-verification work; never convert page prose to commands.
 
     These are adapter-authored verification directives, not recovered owner ELF
@@ -233,24 +243,51 @@ def manifest_bytes(snapshot: Snapshot) -> bytes:
     raw = b"".join(records)
     # The adapter explicitly raises the manifest-byte budget for large captures;
     # the core CLI's existing 8 MiB default remains unchanged.
-    return load_manifest(raw, limits=Limits(max_manifest_bytes=MAX_SNAPSHOT_BYTES)).canonical_bytes
+    return load_manifest(raw, limits=Limits(max_manifest_bytes=MAX_SNAPSHOT_BYTES))
+
+
+def manifest_bytes(snapshot: Snapshot) -> bytes:
+    """Return the complete validated verification manifest in canonical bytes."""
+    return _snapshot_manifest(snapshot).canonical_bytes
+
+
+def _bounded_plan_bytes(manifest: Manifest) -> bytes:
+    """Stop before extending the output buffer past the verifier's byte budget.
+
+    The encoder can allocate an individual escaped string chunk, and the plan
+    mapping and accepted output remain in memory. This is an output-buffer bound,
+    not an exact process-memory or filesystem-confinement guarantee.
+    """
+    encoder = json.JSONEncoder(ensure_ascii=False, allow_nan=False, sort_keys=True,
+                               separators=(",", ":"))
+    output = bytearray()
+    for text in encoder.iterencode(_core.make_plan(manifest)):
+        chunk = text.encode("utf-8", "strict")
+        if len(output) + len(chunk) + 1 > _core.MAX_PLAN_BYTES:
+            _fail("plan_too_large", "Generated plan exceeds the verifier's byte limit.")
+        output.extend(chunk)
+    if len(output) + 1 > _core.MAX_PLAN_BYTES:
+        _fail("plan_too_large", "Generated plan exceeds the verifier's byte limit.")
+    output.append(10)
+    return bytes(output)
 
 
 def snapshot_plan_bytes(snapshot: Snapshot) -> bytes:
-    plan = plan_bytes(load_manifest(manifest_bytes(snapshot),
-                                   limits=Limits(max_manifest_bytes=MAX_SNAPSHOT_BYTES)))
-    if len(plan) > _core.MAX_PLAN_BYTES:
-        _fail("plan_too_large", "Generated plan exceeds the verifier's byte limit.")
-    return plan
+    return _bounded_plan_bytes(_snapshot_manifest(snapshot))
 
 
 def verify_snapshot_bundle(snapshot: Snapshot, manifest: bytes, plan: bytes) -> bool:
     """Check the whole manifest and plan, including all provenance bindings."""
-    expected = manifest_bytes(snapshot)
+    parsed = _snapshot_manifest(snapshot)
+    expected = parsed.canonical_bytes
     if not hmac.compare_digest(manifest, expected):
         _fail("manifest_mismatch", "Manifest does not match the complete captured snapshot.")
-    parsed = load_manifest(expected, limits=Limits(max_manifest_bytes=MAX_SNAPSHOT_BYTES))
-    verify_plan(parsed, plan)
+    if type(plan) is not bytes:
+        raise ELFError("input_type", "Plan input must be bytes.")
+    if len(plan) > _core.MAX_PLAN_BYTES:
+        raise ELFError("plan_too_large", "The plan exceeds the plan byte limit.")
+    if not hmac.compare_digest(_bounded_plan_bytes(parsed), plan):
+        raise ELFError("plan_mismatch", "The plan does not match the complete reconstructed plan.")
     return True
 
 

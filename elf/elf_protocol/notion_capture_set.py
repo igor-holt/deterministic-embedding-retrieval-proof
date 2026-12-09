@@ -112,7 +112,8 @@ def build_capture_set(raw: bytes, *, max_part_entities: int = DEFAULT_PART_ENTIT
         _fail("bom", "A UTF-8 BOM is not accepted.")
     try:
         value = json.loads(raw.decode("utf-8", "strict"), object_pairs_hook=n._object,
-                           parse_float=n._no_number, parse_constant=n._no_number)
+                           parse_int=n._integer, parse_float=n._no_number,
+                           parse_constant=n._no_number)
     except (UnicodeError, json.JSONDecodeError, RecursionError, ValueError) as exc:
         if isinstance(exc, ELFError):
             raise
@@ -142,6 +143,20 @@ def build_capture_set(raw: bytes, *, max_part_entities: int = DEFAULT_PART_ENTIT
     parts_list: list[n.Snapshot] = []
     pending: list[dict[str, Any]] = []
     used = overhead
+    snapshot_bytes = 0
+
+    def finish_part(records: list[dict[str, Any]], encoded_size: int) -> None:
+        nonlocal snapshot_bytes
+        # Every part repeats the complete scope. Bound their cumulative bytes
+        # before materializing another part, including max_part_entities=1.
+        if snapshot_bytes + encoded_size > MAX_OUTPUT_BYTES:
+            _fail("output_too_large", "Capture-set artifacts exceed the 512 MiB output limit.")
+        part = n.load_snapshot(n.encode({**frame, "entities": records}))
+        snapshot_bytes += len(part.canonical_bytes)
+        if snapshot_bytes > MAX_OUTPUT_BYTES:
+            _fail("output_too_large", "Capture-set artifacts exceed the 512 MiB output limit.")
+        parts_list.append(part)
+
     for record in normalized:
         try:
             size = len(n.encode(record)) - 1  # Exclude this object's final LF.
@@ -151,12 +166,12 @@ def build_capture_set(raw: bytes, *, max_part_entities: int = DEFAULT_PART_ENTIT
             _fail("entity_too_large", "An entity and its scope cannot fit the declared part budget.")
         additional = size + bool(pending)  # One comma between array elements.
         if pending and (len(pending) == max_part_entities or used + additional > max_part_bytes):
-            parts_list.append(n.load_snapshot(n.encode({**frame, "entities": pending})))
+            finish_part(pending, used)
             pending, used, additional = [], overhead, size
         pending.append(record)
         used += additional
     if pending:
-        parts_list.append(n.load_snapshot(n.encode({**frame, "entities": pending})))
+        finish_part(pending, used)
     parts = tuple(parts_list)
     # All records, including the final part, are validated before artifact creation.
     entities = tuple(entity for part in parts for entity in part.entities)
