@@ -1,6 +1,6 @@
 # ELF deterministic assurance integration
 
-Reviewable implementation and benchmarks for **draft ELF v0.1.0**, record schema **ESF-2026-GEN-V3**. This extension adds strict whole-manifest validation, deterministic canonicalization and non-executing plans, an independent Go implementation, a Notion capture adapter, and pinned Hugging Face archive verification.
+Reviewable implementation and benchmarks for **draft ELF v0.1.0**, record schema **ESF-2026-GEN-V3**. This extension adds strict whole-manifest validation, deterministic canonicalization and non-executing plans, an independent Go implementation, a Notion capture adapter, pinned Hugging Face archive verification, and a pinned fresh integer-inference replay.
 
 This repository is the benchmark integration home. It is not represented as the original ELF reference project's source repository. Existing benchmark artifacts and historical reports remain unchanged.
 
@@ -16,6 +16,7 @@ This repository is the benchmark integration home. It is not represented as the 
 | Notion adapter | Frozen connector-visible content and metadata bound into deterministic verification manifests; explicit coverage and privacy gates |
 | Replay benchmark | Golden/adversarial/Unicode/1,000-fragment workloads, repeated trials and new-process hash-seed checks |
 | HF archive verifier | Pinned file hashes, bounded pickle-free NPZ decoding, exact saved-vector equality and fresh retrieval/permutation checks |
+| Fresh inference verifier | Immutable pinned engine/model/corpus inputs, local-only model resolution, exact row-order restoration and full vector-byte comparison |
 
 The core does not dispatch agents or execute source prose. A hash proves byte identity, not author authentication, semantic adequacy, or reproducible model output. The only owner-defined fragment lifecycle state is `CRYSTALLINE`; proposed statuses and open owner decisions remain unresolved.
 
@@ -52,11 +53,19 @@ python3 -B scripts/verify_hf_archive.py /path/to/pinned-public-npz-files
 
 The optional offline runner uses NumPy. Its source contract pins [HF revision 2de315744e118112187bab768a1859b239c49cf8](https://huggingface.co/datasets/igorholt/deterministic-embedding-retrieval-proof/tree/2de315744e118112187bab768a1859b239c49cf8), four NPZ files, their exact sizes and SHA-256 hashes, model revision and engine commit. It performs 25 retrieval replays and 10 corpus permutations by default. It never downloads files, runs a model, or uses credentials. Numeric unit tests explicitly skip when NumPy is absent.
 
+### Fresh integer inference
+
+The separate `scripts/verify_fresh_embeddings.py` runner executes the pinned integer engine on all 693 public corpus rows. Every engine, table, model, vocabulary, corpus and archive file must match its exact byte count and SHA-256 before engine execution. Inputs are captured into immutable bytes and private local copies; model resolution has no download fallback. See [the input pins, commands and execution boundary](docs/FRESH_INFERENCE.md).
+
+Two complete Linux runs passed: CPython 3.12.16 / NumPy 2.3.5 with batch 32 in forward order, and CPython 3.13.5 / NumPy 2.2.4 with batch 16 in reverse order. Both reproduced all 693 × 384 int16 vector values and complete vector bytes. Their full deterministic evidence objects match. The application-level local resolver is not OS network isolation or a completed Podman deployment gate.
+
 ## Evidence and release boundary
 
-Local executed evidence is recorded under `evidence/`; runtime and trial counts accompany each result. The current resource-hardening receipt records 160 passing tests on each of native CPython 3.12.16 and 3.13.5, including fresh-process decimal-limit checks. Earlier receipts remain historical results at their pinned code identities; see `resource-bounds-verification.json` and the `capture-set-hardened-python-*` reports for the latest adapter checks. Timings and environment metadata are separate from the deterministic evidence digest. The compatibility workflow must be assessed from actual job results at the tested commit.
+Local executed evidence is recorded under `evidence/`; runtime and trial counts accompany each result. The current integrated suite passes 177 tests with zero skips on each of native CPython 3.12.16 and 3.13.5. See `fresh-reuse-verification.json`, the `fresh-inference-python-*` receipts and `capture-reuse-comparison.json`. Earlier receipts remain historical results at their pinned code identities. Timings and environment metadata are separate from deterministic evidence. The compatibility workflow must be assessed from actual job results at the tested commit.
 
-The Notion adapter cannot infer unseen workspace pages, absent block metadata, or public permissions. Full workspace coverage, uploaded-file coverage, fresh model inference, actual Podman execution, authenticated bridges and final use-case publication have separate acceptance criteria. See [release gates](docs/RELEASE_GATES.md).
+The capture-set builder now constructs one validated manifest and one bounded plan per part. Complete artifacts match the previous implementation for single-part, two-part, 10,001-entity synthetic and private frozen 3,177-entity sources. Caller-supplied artifacts still undergo complete-byte verification. The measured performance comparison is host-specific and does not introduce a timing assertion.
+
+The Notion adapter cannot infer unseen workspace pages, absent block metadata, or public permissions. Full workspace coverage, uploaded-file coverage, the declared scope of fresh model inference, actual Podman execution, authenticated bridges and final use-case publication have separate acceptance criteria. See [release gates](docs/RELEASE_GATES.md).
 
 This extension does not upgrade historical two-pass model artifacts to the planned 10,000 fresh-inference result. The separate Gemini archive is explicitly synthetic and is not live API evidence.
 
@@ -64,6 +73,7 @@ This extension does not upgrade historical two-pass model artifacts to the plann
 
 - [Core conformance profiles](docs/CONFORMANCE.md)
 - [Notion source bindings and coverage](docs/NOTION_USE_CASE.md)
+- [Pinned fresh inference and its claim boundary](docs/FRESH_INFERENCE.md)
 - [Release gates and claim boundaries](docs/RELEASE_GATES.md)
 - [Podman-only packaging](docs/PODMAN.md)
 - [Independent Go implementation](go/README.md)

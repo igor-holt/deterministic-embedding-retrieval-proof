@@ -12,7 +12,7 @@ This is a reviewable benchmark extension for draft ELF v0.1.0. A branch or draft
 | Pinned HF archive identity | Exact revision, four file sizes and SHA-256 values, strict bounded NPZ decode | Public revision `2de315744e118112187bab768a1859b239c49cf8` |
 | Retrieval over saved vectors | Recomputed integer dot matrix and float64 cosine, exact tie sets, repeated and permuted replay | Does not re-run model inference |
 | Full Notion corpus | Supported enumerations exhausted, requested rows/files accounted for, explicit capture completeness | Connector discovery must report its actual coverage and remaining queue |
-| Inference reproducibility | Repeated fresh inference with pinned model/tokenizer/toolchain, corpus and environment | Not established by existing archive equality or a synthetic API result |
+| Inference reproducibility | Repeated fresh inference with pinned model/tokenizer/toolchain, corpus and environment | Two full Linux runs reproduce all 693 public integer vectors and identical deterministic evidence; broader model/corpus and 10,000-run claims remain unproved |
 | Deployment | Actual rootless Podman run and authenticated, hardened network adapters | Prepared packaging alone does not pass this gate |
 | Final publication | All declared use-case gates satisfied; public evidence reviewed; unresolved owner decisions preserved | No final release tag or complete-workspace claim until these conditions hold |
 
@@ -26,7 +26,9 @@ python3 -B scripts/benchmark_notion.py examples/notion-synthetic.snapshot.json >
 python3 -B scripts/verify_hf_archive.py /path/to/pinned-public-npz-files > hf-archive-verification.json
 ```
 
-The HF archive runner uses NumPy only as an optional offline dependency. When NumPy is absent, numeric unit tests explicitly skip; the core does not acquire or install it. A skipped numeric test is not a passing numeric test. The recorded actual NumPy runtime belongs in the associated environment evidence.
+The HF archive and pinned fresh-inference runners use NumPy only as an optional offline dependency. When NumPy is absent, numeric unit tests explicitly skip; the core does not acquire or install it. A skipped numeric test is not a passing numeric test. The recorded actual NumPy runtime belongs in the associated environment evidence.
+
+The fresh-inference profile verifies immutable pinned inputs before executing the known integer engine, restores source order, and compares complete output bytes. It was executed on Linux with CPython 3.12.16 / NumPy 2.3.5 and CPython 3.13.5 / NumPy 2.2.4, using different batch sizes and opposite row orders. The full evidence objects match. This covers the fixed 693-row public corpus and these two executed environments; it does not settle arbitrary model output, private Notion inference, generated application artifacts, or deployment. See [FRESH_INFERENCE.md](FRESH_INFERENCE.md).
 
 The root CI workflow runs the core compatibility matrix and independent Go parity. Each recorded result must identify the tested commit and actual job conclusion. A configured workflow or a queued job does not establish success.
 

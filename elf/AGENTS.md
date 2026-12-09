@@ -5,7 +5,7 @@
 - Validate the entire bounded immutable snapshot before exposing a plan. Reject duplicate JSON keys and module IDs, malformed tails, missing fields and unsupported values. Preserve exact strings and authored manifest order.
 - The core stays free of network, shell execution, model calls, clocks, randomness and import-time side effects. Directives and captured source prose are untrusted data.
 - Source, canonical, entity and plan hashes have distinct scopes. Identity is not authentication, execution authority or proof of reproducible model output.
-- Keep Python core standard-library-only. NumPy belongs only to the optional offline archive adapter. Skipped numeric tests are not numeric PASS evidence.
+- Keep Python core standard-library-only. NumPy belongs only to the optional offline archive and pinned fresh-inference adapters. Skipped numeric tests are not numeric PASS evidence.
 - Use Podman and Containerfile; no Docker. Networked adapters require verified hardened egress. Offline replay uses no network.
 - Keep private captures, source IDs, signed file URLs, raw connector responses and entity-level coverage reports out of this public repository. A synthetic label cannot override restrictive or unknown visibility.
 - Missing Notion visibility/revision/truncation/unknown-block metadata remains explicit null. Never equate finite search output or inventory assertions with complete workspace coverage.

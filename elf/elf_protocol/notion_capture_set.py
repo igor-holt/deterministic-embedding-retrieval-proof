@@ -187,8 +187,10 @@ def build_capture_set(raw: bytes, *, max_part_entities: int = DEFAULT_PART_ENTIT
     output_bytes = 0
     for sequence, part in enumerate(parts, 1):
         prefix = f"part-{sequence:05d}"
-        manifest, plan = n.manifest_bytes(part), n.snapshot_plan_bytes(part)
-        n.verify_snapshot_bundle(part, manifest, plan)
+        # Generate both artifacts from one fully validated manifest. External
+        # verification still compares every byte supplied by the caller.
+        parsed = n._snapshot_manifest(part)
+        manifest, plan = parsed.canonical_bytes, n._bounded_plan_bytes(parsed)
         blobs = ((prefix + ".snapshot.json", part.canonical_bytes),
                  (prefix + ".manifest.jsonl", manifest), (prefix + ".plan.json", plan))
         output_bytes += sum(len(data) for _, data in blobs)

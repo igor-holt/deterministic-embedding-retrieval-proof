@@ -32,6 +32,8 @@ The adapter rejects duplicate JSON keys and duplicate entity IDs across the enti
 
 Every part uses the snapshot validator and its original resource limits. All parts, including the last, must validate before any artifacts are returned or written. Each receives its own normal snapshot, generated ESF manifest, and complete non-executing plan. The same original scope is retained in every part.
 
+Generation reuses one validated immutable manifest to produce its canonical bytes and bounded plan once per part. It does not repeatedly reconstruct the same manifest for an internal self-check. Verification of caller-supplied files still rebuilds the expected artifacts and compares every byte. The reuse change preserves pre-change artifact bytes for the recorded one-part, two-part, 10,001-entity synthetic and private 3,177-entity cases; those results and the bounded performance comparison are in `evidence/capture-reuse-comparison.json`.
+
 The index.json file, under **ELF-NOTION-CAPTURE-SET-1**, binds:
 
 - The raw source hash and a separate domain-separated canonical source hash.

@@ -40,6 +40,14 @@ class CaptureSetTests(unittest.TestCase):
                                                      files[prefix + ".plan.json"]))
         self.assertTrue(s.verify_files(self.bundle, files))
 
+    def test_generation_builds_each_validated_manifest_and_plan_once(self):
+        with patch.object(n, "_snapshot_manifest", wraps=n._snapshot_manifest) as manifest, \
+             patch.object(n, "_bounded_plan_bytes", wraps=n._bounded_plan_bytes) as plan:
+            capture = s.build_capture_set(self.raw, max_part_entities=1)
+        self.assertEqual(manifest.call_count, len(capture.parts))
+        self.assertEqual(plan.call_count, len(capture.parts))
+        self.assertEqual(capture.files, self.bundle.files)
+
     def test_input_order_formatting_and_child_set_order_preserve_part_bytes(self):
         value = deepcopy(self.value)
         value["entities"].reverse()

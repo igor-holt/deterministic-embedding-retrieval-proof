@@ -1,0 +1,128 @@
+{
+  "profile": "ELF-FRESH-EMBEDDING-MUTATION-CONTROLS-1",
+  "runner_sha256": "9d25a68a948aec6d87d1eb38d1352b10c87481e781f6090cbe5fe9fd6ff4a78d",
+  "mutations": "one changed bit, unchanged byte count, four real pinned input types",
+  "result": "PASS",
+  "checks": [
+    {
+      "python": "Python 3.12.16",
+      "case": "engine",
+      "exit_code": 2,
+      "stdout_bytes": 0,
+      "diagnostic": {
+        "error": {
+          "code": "hash_mismatch",
+          "file": "exact_embed.py",
+          "message": "Input SHA-256 differs from the pinned artifact."
+        }
+      },
+      "stderr_sha256": "010b073fcde5a49d2a8b357d497d0dfc30fd27c432940bcb856d57755bc94447",
+      "site_packages_disabled": true
+    },
+    {
+      "python": "Python 3.12.16",
+      "case": "vocab",
+      "exit_code": 2,
+      "stdout_bytes": 0,
+      "diagnostic": {
+        "error": {
+          "code": "hash_mismatch",
+          "file": "vocab.txt",
+          "message": "Input SHA-256 differs from the pinned artifact."
+        }
+      },
+      "stderr_sha256": "e0863273b2946267d99ff13f4f7b25239da233a7c8acdc8aa3cd5f24e85cbb08",
+      "site_packages_disabled": true
+    },
+    {
+      "python": "Python 3.12.16",
+      "case": "corpus",
+      "exit_code": 2,
+      "stdout_bytes": 0,
+      "diagnostic": {
+        "error": {
+          "code": "hash_mismatch",
+          "file": "chunk_table_v2.json",
+          "message": "Input SHA-256 differs from the pinned artifact."
+        }
+      },
+      "stderr_sha256": "47e8f6096b41c15d14241fd5b57a5c353ffdb58e84e03dfad0b413c58fc016cb",
+      "site_packages_disabled": true
+    },
+    {
+      "python": "Python 3.12.16",
+      "case": "archive",
+      "exit_code": 2,
+      "stdout_bytes": 0,
+      "diagnostic": {
+        "error": {
+          "code": "hash_mismatch",
+          "file": "embeddings_pass1_v2.npz",
+          "message": "Input SHA-256 differs from the pinned artifact."
+        }
+      },
+      "stderr_sha256": "cdde6d07f860545abfc8657428a35b8f8d78ef72c94d9f9a25c42bef24f0a8e1",
+      "site_packages_disabled": true
+    },
+    {
+      "python": "Python 3.13.5",
+      "case": "engine",
+      "exit_code": 2,
+      "stdout_bytes": 0,
+      "diagnostic": {
+        "error": {
+          "code": "hash_mismatch",
+          "file": "exact_embed.py",
+          "message": "Input SHA-256 differs from the pinned artifact."
+        }
+      },
+      "stderr_sha256": "010b073fcde5a49d2a8b357d497d0dfc30fd27c432940bcb856d57755bc94447",
+      "site_packages_disabled": true
+    },
+    {
+      "python": "Python 3.13.5",
+      "case": "vocab",
+      "exit_code": 2,
+      "stdout_bytes": 0,
+      "diagnostic": {
+        "error": {
+          "code": "hash_mismatch",
+          "file": "vocab.txt",
+          "message": "Input SHA-256 differs from the pinned artifact."
+        }
+      },
+      "stderr_sha256": "e0863273b2946267d99ff13f4f7b25239da233a7c8acdc8aa3cd5f24e85cbb08",
+      "site_packages_disabled": true
+    },
+    {
+      "python": "Python 3.13.5",
+      "case": "corpus",
+      "exit_code": 2,
+      "stdout_bytes": 0,
+      "diagnostic": {
+        "error": {
+          "code": "hash_mismatch",
+          "file": "chunk_table_v2.json",
+          "message": "Input SHA-256 differs from the pinned artifact."
+        }
+      },
+      "stderr_sha256": "47e8f6096b41c15d14241fd5b57a5c353ffdb58e84e03dfad0b413c58fc016cb",
+      "site_packages_disabled": true
+    },
+    {
+      "python": "Python 3.13.5",
+      "case": "archive",
+      "exit_code": 2,
+      "stdout_bytes": 0,
+      "diagnostic": {
+        "error": {
+          "code": "hash_mismatch",
+          "file": "embeddings_pass1_v2.npz",
+          "message": "Input SHA-256 differs from the pinned artifact."
+        }
+      },
+      "stderr_sha256": "cdde6d07f860545abfc8657428a35b8f8d78ef72c94d9f9a25c42bef24f0a8e1",
+      "site_packages_disabled": true
+    }
+  ]
+}
