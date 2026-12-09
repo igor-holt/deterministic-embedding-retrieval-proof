@@ -1,0 +1,106 @@
+name: ELF conformance (isolated manual verification)
+
+# Manual-only verification path. This workflow has NO push and NO
+# pull_request trigger: nothing on this repository can start it except a
+# maintainer with write access invoking workflow_dispatch, so no untrusted
+# commit can reach the runner through this file.
+#
+# Runner contract (registration, not this file):
+#   - The runner must be registered with --ephemeral so it takes exactly one
+#     job and de-registers itself (disposable by construction).
+#   - It must carry the labels used below and run under a dedicated
+#     low-privilege local user, not a personal account.
+#   - Prefer a disposable host; if a personal Mac is used, the mitigations in
+#     this file (manual-only trigger, SHA allowlist, pinned checkout,
+#     read-only permissions, ephemeral runner) are load-bearing.
+
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: 'Reviewed commit SHA to verify'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: elf
+
+concurrency:
+  group: elf-isolated-${{ github.event.inputs.sha }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: [self-hosted, macOS, elf-isolated]
+    timeout-minutes: 40
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - name: Guard — only the reviewed SHA may be verified
+        run: |
+          ALLOWED="82d12a90e8156f70f1fa1b902ceba8f3d7f2c688"
+          REQUESTED="${{ github.event.inputs.sha }}"
+          if [ "$REQUESTED" != "$ALLOWED" ]; then
+            echo "refusing: requested SHA $REQUESTED is not the reviewed SHA $ALLOWED"
+            exit 1
+          fi
+          echo "verified request for the reviewed SHA"
+
+      - name: Check out exactly the reviewed SHA
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, resolved 2026-12-09
+        with:
+          ref: 82d12a90e8156f70f1fa1b902ceba8f3d7f2c688
+          persist-credentials: false
+
+      - name: Record host and tested runtime
+        run: |
+          sw_vers 2>/dev/null || true
+          uname -m
+          python -c "import platform; print(platform.python_version()); print(platform.platform()); print(platform.machine())"
+          git rev-parse HEAD
+
+      - name: Record optional HF adapter coverage
+        run: python -c "import importlib.util; print('Optional HF numeric adapter NumPy available:', importlib.util.find_spec('numpy') is not None)"
+
+      - name: Run core, snapshot, replay, receiver and optional adapter tests
+        run: python -B -m unittest discover -s tests -v
+
+      - name: Verify fixed canonical bytes and plan
+        run: python -B scripts/check_golden.py
+
+      - name: Replay synthetic corpus with isolated timing measurements
+        run: python -B scripts/benchmark_replay.py --trials 30 --warmup 2
+
+      - name: Replay complete synthetic Notion capture and mutation control
+        run: python -B scripts/benchmark_notion.py examples/notion-synthetic.snapshot.json
+
+      - name: Select pinned Go toolchain
+        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6, resolved 2026-12-09
+        with:
+          go-version: '1.27.5'
+          check-latest: false
+          cache: false
+
+      - name: Record Go toolchain
+        run: go version
+
+      - name: Run Go conformance tests
+        working-directory: elf/go
+        run: go test -count=1 -v ./...
+
+      - name: Check concurrent planning with race detector
+        if: runner.os == 'Linux'
+        working-directory: elf/go
+        run: go test -race -count=1 ./...
+
+      - name: Build independent CLI
+        working-directory: elf/go
+        run: go build -trimpath -buildvcs=false -o ../elf-go.exe ./cmd/elf
+
+      - name: Verify Python and Go parity
+        run: python -B scripts/check_go_parity.py ./elf-go.exe
