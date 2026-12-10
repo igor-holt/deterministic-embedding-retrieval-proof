@@ -76,7 +76,7 @@ jobs:
           echo "verified request for the reviewed SHA"
 
       - name: Check out exactly the reviewed SHA
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, resolved 2026-12-09
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, resolved 2026-12-09
         with:
           ref: 82d12a90e8156f70f1fa1b902ceba8f3d7f2c688
           persist-credentials: false
