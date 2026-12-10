@@ -1,0 +1,79 @@
+{
+  "artifact_files_verified": 17,
+  "checkpoint": "003",
+  "complete_evidence_objects_equal": true,
+  "coverage": {
+    "blocker_counts": {
+      "block_coverage_unknown": 8141,
+      "revision_unknown": 648,
+      "truncation_unknown": 8141,
+      "visibility_unknown": 8141
+    },
+    "dangling_child_count": 904,
+    "declared_scope_ready": false,
+    "entire_workspace_coverage_verified": false,
+    "expected_entity_count": 37107,
+    "fragment_outcomes": {
+      "blocked": 8141
+    },
+    "full_use_case_publication_ready": false,
+    "missing_entity_count": 28966,
+    "undeclared_entity_count": 0
+  },
+  "entity_count": 8141,
+  "evidence_digests_independently_recomputed": true,
+  "evidence_sha256": "2ccf0aed3f37c9360ebfb39b52b5282d9ae49445c93872f266d07a4242804a20",
+  "frozen_source_file_bindings_verified": 5,
+  "full_workspace_publication_ready": false,
+  "go_source_files_verified": 6,
+  "implementation_files_verified": 4,
+  "index_sha256": "c95393c1ed5c3b0a92b967e7025b4e640feaaa208f638b3d09c6c1481cd26130",
+  "measurements": [
+    {
+      "median_ns": 3288814437.5,
+      "p95_ns": 3725753273,
+      "python": "3.12.16",
+      "repetitions": 30,
+      "warmups": 2
+    },
+    {
+      "median_ns": 3738197426.5,
+      "p95_ns": 4257378777,
+      "python": "3.13.5",
+      "repetitions": 30,
+      "warmups": 2
+    }
+  ],
+  "part_count": 5,
+  "part_sizes": [
+    2000,
+    2000,
+    2000,
+    2000,
+    141
+  ],
+  "profile": "ELF-PRIVATE-CHECKPOINT-RECEIPT-AUDIT-1",
+  "receipt_files": [
+    {
+      "bytes": 4153,
+      "path": "replay-python312.json",
+      "sha256": "2769b5493a1f6ca1d27319545dacf821e6e50340478d26d190f1c1d29915db95"
+    },
+    {
+      "bytes": 4152,
+      "path": "replay-python313.json",
+      "sha256": "c1fa1ebb15ff8a07f7ca3cc0142ad4cd190b2b27e9de21bdd96a5e35a5111755"
+    },
+    {
+      "bytes": 3029,
+      "path": "cross-language.json",
+      "sha256": "23f3f5ae91b18b95d4dd285161e62fb1808fc31d40c279f4508149cd5a566c27"
+    }
+  ],
+  "result": "PASS",
+  "scope": "Frozen byte replay and canonical/full-plan Go parity; source completeness is unverified",
+  "source_commit": "1eb3ec20fae4a58455ae5a0da0b01acba15d5ecc",
+  "source_prose_executed": false,
+  "source_sha256": "c5df78c43af28590a8653e967b35fc2ea3c93571bdc406a4832ce79ca53edd6d",
+  "timing_interpretation": "Observed shared-host times; no causal runtime comparison or latency guarantee"
+}

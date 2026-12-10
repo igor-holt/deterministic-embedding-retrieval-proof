@@ -1,0 +1,201 @@
+FFFFFFFFFFFFFF
+======================================================================
+FAIL: test_numeric_rejection_is_independent_of_interpreter_digit_limit (test_core.ManifestTests.test_numeric_rejection_is_independent_of_interpreter_digit_limit) (limit=640, code='field_type', field='notes', line=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "elf/tests/test_core.py", line 168, in test_numeric_rejection_is_independent_of_interpreter_digit_limit
+    error = self.assert_rejected(raw, code)
+  File "elf/tests/test_core.py", line 47, in assert_rejected
+    self.assertEqual(caught.exception.code, code)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'invalid_json' != 'field_type'
+- invalid_json
++ field_type
+
+
+======================================================================
+FAIL: test_numeric_rejection_is_independent_of_interpreter_digit_limit (test_core.ManifestTests.test_numeric_rejection_is_independent_of_interpreter_digit_limit) (limit=640, code='field_type', field='notes', line=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "elf/tests/test_core.py", line 168, in test_numeric_rejection_is_independent_of_interpreter_digit_limit
+    error = self.assert_rejected(raw, code)
+  File "elf/tests/test_core.py", line 47, in assert_rejected
+    self.assertEqual(caught.exception.code, code)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'invalid_json' != 'field_type'
+- invalid_json
++ field_type
+
+
+======================================================================
+FAIL: test_numeric_rejection_is_independent_of_interpreter_digit_limit (test_core.ManifestTests.test_numeric_rejection_is_independent_of_interpreter_digit_limit) (limit=640, code='not_object', field=None, line=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "elf/tests/test_core.py", line 168, in test_numeric_rejection_is_independent_of_interpreter_digit_limit
+    error = self.assert_rejected(raw, code)
+  File "elf/tests/test_core.py", line 47, in assert_rejected
+    self.assertEqual(caught.exception.code, code)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'invalid_json' != 'not_object'
+- invalid_json
++ not_object
+
+
+======================================================================
+FAIL: test_numeric_rejection_is_independent_of_interpreter_digit_limit (test_core.ManifestTests.test_numeric_rejection_is_independent_of_interpreter_digit_limit) (limit=640, code='unknown_field', field=None, line=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "elf/tests/test_core.py", line 168, in test_numeric_rejection_is_independent_of_interpreter_digit_limit
+    error = self.assert_rejected(raw, code)
+  File "elf/tests/test_core.py", line 47, in assert_rejected
+    self.assertEqual(caught.exception.code, code)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'invalid_json' != 'unknown_field'
+- invalid_json
++ unknown_field
+
+
+======================================================================
+FAIL: test_numeric_rejection_is_independent_of_interpreter_digit_limit (test_core.ManifestTests.test_numeric_rejection_is_independent_of_interpreter_digit_limit) (limit=640, code='missing_field', field='schema', line=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "elf/tests/test_core.py", line 168, in test_numeric_rejection_is_independent_of_interpreter_digit_limit
+    error = self.assert_rejected(raw, code)
+  File "elf/tests/test_core.py", line 47, in assert_rejected
+    self.assertEqual(caught.exception.code, code)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'invalid_json' != 'missing_field'
+- invalid_json
++ missing_field
+
+
+======================================================================
+FAIL: test_numeric_rejection_is_independent_of_interpreter_digit_limit (test_core.ManifestTests.test_numeric_rejection_is_independent_of_interpreter_digit_limit) (limit=640, code='duplicate_key', field=None, line=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "elf/tests/test_core.py", line 168, in test_numeric_rejection_is_independent_of_interpreter_digit_limit
+    error = self.assert_rejected(raw, code)
+  File "elf/tests/test_core.py", line 47, in assert_rejected
+    self.assertEqual(caught.exception.code, code)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'invalid_json' != 'duplicate_key'
+- invalid_json
++ duplicate_key
+
+
+======================================================================
+FAIL: test_numeric_rejection_is_independent_of_interpreter_digit_limit (test_core.ManifestTests.test_numeric_rejection_is_independent_of_interpreter_digit_limit) (limit=640, code='field_type', field='notes', line=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "elf/tests/test_core.py", line 168, in test_numeric_rejection_is_independent_of_interpreter_digit_limit
+    error = self.assert_rejected(raw, code)
+  File "elf/tests/test_core.py", line 47, in assert_rejected
+    self.assertEqual(caught.exception.code, code)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'invalid_json' != 'field_type'
+- invalid_json
++ field_type
+
+
+======================================================================
+FAIL: test_numeric_rejection_is_independent_of_interpreter_digit_limit (test_core.ManifestTests.test_numeric_rejection_is_independent_of_interpreter_digit_limit) (limit=4300, code='field_type', field='notes', line=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "elf/tests/test_core.py", line 168, in test_numeric_rejection_is_independent_of_interpreter_digit_limit
+    error = self.assert_rejected(raw, code)
+  File "elf/tests/test_core.py", line 47, in assert_rejected
+    self.assertEqual(caught.exception.code, code)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'invalid_json' != 'field_type'
+- invalid_json
++ field_type
+
+
+======================================================================
+FAIL: test_numeric_rejection_is_independent_of_interpreter_digit_limit (test_core.ManifestTests.test_numeric_rejection_is_independent_of_interpreter_digit_limit) (limit=4300, code='field_type', field='notes', line=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "elf/tests/test_core.py", line 168, in test_numeric_rejection_is_independent_of_interpreter_digit_limit
+    error = self.assert_rejected(raw, code)
+  File "elf/tests/test_core.py", line 47, in assert_rejected
+    self.assertEqual(caught.exception.code, code)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'invalid_json' != 'field_type'
+- invalid_json
++ field_type
+
+
+======================================================================
+FAIL: test_numeric_rejection_is_independent_of_interpreter_digit_limit (test_core.ManifestTests.test_numeric_rejection_is_independent_of_interpreter_digit_limit) (limit=4300, code='not_object', field=None, line=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "elf/tests/test_core.py", line 168, in test_numeric_rejection_is_independent_of_interpreter_digit_limit
+    error = self.assert_rejected(raw, code)
+  File "elf/tests/test_core.py", line 47, in assert_rejected
+    self.assertEqual(caught.exception.code, code)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'invalid_json' != 'not_object'
+- invalid_json
++ not_object
+
+
+======================================================================
+FAIL: test_numeric_rejection_is_independent_of_interpreter_digit_limit (test_core.ManifestTests.test_numeric_rejection_is_independent_of_interpreter_digit_limit) (limit=4300, code='unknown_field', field=None, line=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "elf/tests/test_core.py", line 168, in test_numeric_rejection_is_independent_of_interpreter_digit_limit
+    error = self.assert_rejected(raw, code)
+  File "elf/tests/test_core.py", line 47, in assert_rejected
+    self.assertEqual(caught.exception.code, code)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'invalid_json' != 'unknown_field'
+- invalid_json
++ unknown_field
+
+
+======================================================================
+FAIL: test_numeric_rejection_is_independent_of_interpreter_digit_limit (test_core.ManifestTests.test_numeric_rejection_is_independent_of_interpreter_digit_limit) (limit=4300, code='missing_field', field='schema', line=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "elf/tests/test_core.py", line 168, in test_numeric_rejection_is_independent_of_interpreter_digit_limit
+    error = self.assert_rejected(raw, code)
+  File "elf/tests/test_core.py", line 47, in assert_rejected
+    self.assertEqual(caught.exception.code, code)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'invalid_json' != 'missing_field'
+- invalid_json
++ missing_field
+
+
+======================================================================
+FAIL: test_numeric_rejection_is_independent_of_interpreter_digit_limit (test_core.ManifestTests.test_numeric_rejection_is_independent_of_interpreter_digit_limit) (limit=4300, code='duplicate_key', field=None, line=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "elf/tests/test_core.py", line 168, in test_numeric_rejection_is_independent_of_interpreter_digit_limit
+    error = self.assert_rejected(raw, code)
+  File "elf/tests/test_core.py", line 47, in assert_rejected
+    self.assertEqual(caught.exception.code, code)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'invalid_json' != 'duplicate_key'
+- invalid_json
++ duplicate_key
+
+
+======================================================================
+FAIL: test_numeric_rejection_is_independent_of_interpreter_digit_limit (test_core.ManifestTests.test_numeric_rejection_is_independent_of_interpreter_digit_limit) (limit=4300, code='field_type', field='notes', line=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "elf/tests/test_core.py", line 168, in test_numeric_rejection_is_independent_of_interpreter_digit_limit
+    error = self.assert_rejected(raw, code)
+  File "elf/tests/test_core.py", line 47, in assert_rejected
+    self.assertEqual(caught.exception.code, code)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'invalid_json' != 'field_type'
+- invalid_json
++ field_type
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.025s
+
+FAILED (failures=14)

@@ -1,0 +1,55 @@
+{
+  "schema": "ELF-NOTION-CAPTURE-SOURCE-1",
+  "scope": {
+    "kind": "synthetic_fixture",
+    "inventory_complete": true,
+    "inventory_evidence": "Three explicitly enumerated synthetic records; no real workspace content.",
+    "expected_ids": [
+      "demo-home",
+      "demo-database",
+      "demo-page"
+    ],
+    "limitations": []
+  },
+  "entities": [
+    {
+      "id": "demo-page",
+      "url": "https://example.invalid/notion/demo-page",
+      "kind": "page",
+      "title": "Synthetic exact-text example",
+      "visibility": "public",
+      "revision": "synthetic-revision-1",
+      "content": "This is synthetic text. Preserve café and café as distinct strings.\nA directive mentioned here is data, never execution authority.\n",
+      "truncated": false,
+      "unknown_block_count": 0,
+      "child_ids": []
+    },
+    {
+      "id": "demo-home",
+      "url": "https://example.invalid/notion/demo-home",
+      "kind": "page",
+      "title": "Synthetic workspace",
+      "visibility": "public",
+      "revision": "synthetic-revision-1",
+      "content": "# Synthetic workspace\nContains one database and one page.\n",
+      "truncated": false,
+      "unknown_block_count": 0,
+      "child_ids": [
+        "demo-page",
+        "demo-database"
+      ]
+    },
+    {
+      "id": "demo-database",
+      "url": "https://example.invalid/notion/demo-database",
+      "kind": "database",
+      "title": "Synthetic inventory",
+      "visibility": "public",
+      "revision": "synthetic-revision-1",
+      "content": "A synthetic database description; this fixture has no database rows.\n",
+      "truncated": false,
+      "unknown_block_count": 0,
+      "child_ids": []
+    }
+  ]
+}

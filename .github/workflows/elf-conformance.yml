@@ -1,0 +1,121 @@
+name: ELF conformance
+
+on:
+  push:
+    paths: ['elf/**', '.github/workflows/elf-conformance.yml']
+  pull_request:
+    paths: ['elf/**', '.github/workflows/elf-conformance.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # Self-hosted runner: point the setup-python/setup-go tool cache at a
+  # writable directory (the hosted default /Users/runner does not exist here).
+  RUNNER_TOOL_CACHE: /tmp/opencode/elf-runner-work/_tool
+
+defaults:
+  run:
+    working-directory: elf
+
+concurrency:
+  group: elf-conformance-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  conformance:
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: [self-hosted, macOS, X64]
+            python: '3.13'
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - name: Check out source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, resolved 2026-12-10
+        with:
+          persist-credentials: false
+      - name: Select host CPython (self-hosted runner has no writable hosted tool cache)
+        run: |
+          PYBIN="/Users/igor/.local/bin/python3.13"
+          "$PYBIN" -V
+          mkdir -p /tmp/opencode/elf-runner-work/_bin
+          ln -sf "$PYBIN" /tmp/opencode/elf-runner-work/_bin/python
+          ln -sf "$PYBIN" /tmp/opencode/elf-runner-work/_bin/python3
+          echo "/tmp/opencode/elf-runner-work/_bin" >> "$GITHUB_PATH"
+      - name: Record tested runtime
+        run: python -c "import platform; print(platform.python_version()); print(platform.platform()); print(platform.machine())"
+      - name: Record optional HF adapter coverage
+        run: python -c "import importlib.util; print('Optional HF numeric adapter NumPy available:', importlib.util.find_spec('numpy') is not None); print('Numerical HF tests explicitly skip when NumPy is absent; core tests require only the standard library.')"
+      - name: Run core, snapshot, replay, and optional adapter tests
+        run: python -B -m unittest discover -s tests -v
+      - name: Verify fixed canonical bytes and plan
+        run: python -B scripts/check_golden.py
+      - name: Replay synthetic corpus with isolated timing measurements
+        run: python -B scripts/benchmark_replay.py --trials 30 --warmup 2
+      - name: Replay complete synthetic Notion capture and mutation control
+        run: python -B scripts/benchmark_notion.py examples/notion-synthetic.snapshot.json
+
+  go-conformance:
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [[self-hosted, macOS, X64]]
+    runs-on: ${{ matrix.os }}
+    env:
+      GOTOOLCHAIN: local
+      GOPROXY: 'off'
+      GOSUMDB: 'off'
+      GOENV: 'off'
+      GOTELEMETRY: 'off'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - name: Check out source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, resolved 2026-12-10
+        with:
+          persist-credentials: false
+      - name: Select pinned Go toolchain (1.27.5, darwin-amd64 tarball)
+        run: |
+          GO_VER="1.27.5"
+          ARCH="$(uname -m)"
+          if [ "$ARCH" != "x86_64" ]; then echo "unexpected arch $ARCH"; exit 1; fi
+          TARBALL="go${GO_VER}.darwin-amd64.tar.gz"
+          DEST="/tmp/opencode/elf-runner-work/_go"
+          if [ ! -x "$DEST/go/bin/go" ]; then
+            curl -sSL --max-time 300 -o "/tmp/opencode/elf-runner-work/$TARBALL" "https://go.dev/dl/$TARBALL"
+            rm -rf "$DEST"
+            mkdir -p "$DEST"
+            tar -C "$DEST" -xzf "/tmp/opencode/elf-runner-work/$TARBALL"
+          fi
+          "$DEST/go/bin/go" version
+          echo "$DEST/go/bin" >> "$GITHUB_PATH"
+      - name: Select host CPython for parity check
+        run: |
+          PYBIN="/Users/igor/.local/bin/python3.13"
+          "$PYBIN" -V
+          mkdir -p /tmp/opencode/elf-runner-work/_bin
+          ln -sf "$PYBIN" /tmp/opencode/elf-runner-work/_bin/python
+          ln -sf "$PYBIN" /tmp/opencode/elf-runner-work/_bin/python3
+          echo "/tmp/opencode/elf-runner-work/_bin" >> "$GITHUB_PATH"
+      - name: Record Go toolchain
+        run: go version
+      - name: Run Go conformance tests
+        working-directory: elf/go
+        run: go test -count=1 -v ./...
+      - name: Check concurrent planning with race detector
+        if: runner.os == 'Linux'
+        working-directory: elf/go
+        run: go test -race -count=1 ./...
+      - name: Build independent CLI
+        working-directory: elf/go
+        run: go build -trimpath -buildvcs=false -o ../elf-go.exe ./cmd/elf
+      - name: Verify Python and Go parity
+        run: python -B scripts/check_go_parity.py ./elf-go.exe

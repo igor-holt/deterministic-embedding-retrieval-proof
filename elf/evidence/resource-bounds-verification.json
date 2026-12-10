@@ -1,0 +1,87 @@
+{
+  "base_commit": "856d7e6cee6e00056004a725a5ee23d0ad459405",
+  "entire_workspace_coverage_verified": false,
+  "final_publication_ready": false,
+  "fixed_numeric_profile": {
+    "decimal_limits_tested": [
+      640,
+      4300,
+      0
+    ],
+    "oversized_count_diagnostic_bytes_equal": true,
+    "unknown_block_count_maximum": 9223372036854775807,
+    "unknown_block_count_minimum": 0,
+    "valid_endpoint_output_bytes_equal": true,
+    "whole_input_failure_no_stdout": true
+  },
+  "implementation_files": [
+    {
+      "path": "elf_protocol/notion_snapshot.py",
+      "sha256": "0416d4dbd7bff246ce0581ee33269cc26a8b29969c1f519f28a3a5be7c772321"
+    },
+    {
+      "path": "elf_protocol/notion_capture_set.py",
+      "sha256": "b11ae8b60625a494fcc6679d333f10ac881d5e6313583a2dd6349c3b1f6053ae"
+    },
+    {
+      "path": "tests/test_notion_resource_bounds.py",
+      "sha256": "ecb286969ed8a7d99ac7fa9552ba3bb2917ae08deb4154aadeb00cd0d7f40f20"
+    },
+    {
+      "path": "docs/NOTION_USE_CASE.md",
+      "sha256": "3ccc51228cf5696d6a69e60557d75b8bac405ed00c2b5d22128b869d862749b0"
+    },
+    {
+      "path": "docs/NOTION_CAPTURE_SETS.md",
+      "sha256": "b77fe307fcd66fc19d42d645a16a96d2b360cc2dc69c9081b21c6f7ec1362d65"
+    }
+  ],
+  "integer_reproduction_before_fix": {
+    "decimal_digits": 5000,
+    "int_max_str_digits_0": "accepted",
+    "int_max_str_digits_640": "rejected notion_json"
+  },
+  "podman_execution_verified": false,
+  "recorded_date": "2026-12-09",
+  "resource_regressions": {
+    "full_process_memory_bound_claimed": false,
+    "inclusive_plan_limit_includes_utf8_and_final_lf": true,
+    "part_snapshot_budget_checked_before_materialization": true,
+    "repeated_scope_bytes_cumulative": true,
+    "verification_reconstruction_uses_same_plan_cap": true
+  },
+  "schema": "ELF-NOTION-RESOURCE-BOUNDS-VERIFICATION-1",
+  "synthetic_capture_set_replay": {
+    "cross_runtime_evidence_equal": true,
+    "evidence_sha256": "78f6e4a381967feda35ad9fcdf54dc554d4d435d4a67e8fbe2818cf3c7881112",
+    "fresh_process_hash_seeds": [
+      "0",
+      "1"
+    ],
+    "measured_trials_per_runtime": 30,
+    "mutation_control": "PASS",
+    "reports": [
+      "capture-set-hardened-python-3.12.json",
+      "capture-set-hardened-python-3.13.json"
+    ],
+    "warmups_per_runtime": 2
+  },
+  "tests": [
+    {
+      "log_sha256": "fe6f2ca4ef1cf1055f3e73e100ad8acd698ca7814fd3f111cefc89305c6841e5",
+      "passed": 160,
+      "python": "3.12.16",
+      "result": "PASS",
+      "skipped": 0,
+      "tests_run": 160
+    },
+    {
+      "log_sha256": "54f2148dc0a49e1f33dc17d8f520e00d54575213a4e895b9773868828a180838",
+      "passed": 160,
+      "python": "3.13.5",
+      "result": "PASS",
+      "skipped": 0,
+      "tests_run": 160
+    }
+  ]
+}

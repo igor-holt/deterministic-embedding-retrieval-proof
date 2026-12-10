@@ -1,0 +1,136 @@
+{
+  "aggregate": {
+    "bytes": 38065,
+    "path": "elf/evidence/numeric-admission-verification.json",
+    "sha256": "0d283c96ca551774cf58cc47c02ac05752f2460f217b07d6c4fc3b59b948da96"
+  },
+  "candidate_files_equal": 7,
+  "declaration_counts": {
+    "documentation_files": 4,
+    "evidence_files": 28,
+    "frozen_final_native_inputs": 68,
+    "historical_evidence": 53,
+    "source_changes": 7
+  },
+  "distinct_files_hashed": 153,
+  "documentation": {
+    "bytes": 8423,
+    "path": "elf/docs/NUMERIC_ADMISSION.md",
+    "sha256": "1a8e366d9060719d62f8664ef1be3a2d6fb5977172490ec0fcfc527536dd0041"
+  },
+  "generic_identity_independently_recomputed_from_bytes": "637d255c1fac4828192ec8eb37450fb98a8e8b799b0ea0105fb87d26adc42d22",
+  "go_parity": {
+    "cases_per_runtime": 297,
+    "complete_report_bytes_equal_across_runtimes": true,
+    "rejected": 183,
+    "unchanged_binary_identity_verified": true,
+    "unchanged_go_source_files": 6,
+    "valid": 114
+  },
+  "historical_files_equal_actual_git_base": 53,
+  "native_logs": [
+    {
+      "runtime": "3.12.16",
+      "skips": 0,
+      "unique_passing_test_lines": 309
+    },
+    {
+      "runtime": "3.13.5",
+      "skips": 0,
+      "unique_passing_test_lines": 309
+    }
+  ],
+  "open_blocking_findings": [],
+  "privacy_scope": "Coordinator owns public privacy scan; this audit verifies the exact path-only regression-log projection and evidence references.",
+  "profile": "ELF-NUMERIC-ADMISSION-EVIDENCE-AUDIT-1",
+  "projection": {
+    "additional_log_changes": 0,
+    "logs": [
+      {
+        "all_other_bytes_preserved": true,
+        "exact_prefix_removals": 28,
+        "original_preserved": true,
+        "runtime": "python312",
+        "source": "baseline"
+      },
+      {
+        "all_other_bytes_preserved": true,
+        "exact_prefix_removals": 0,
+        "original_preserved": true,
+        "runtime": "python312",
+        "source": "candidate"
+      },
+      {
+        "all_other_bytes_preserved": true,
+        "exact_prefix_removals": 28,
+        "original_preserved": true,
+        "runtime": "python313",
+        "source": "baseline"
+      },
+      {
+        "all_other_bytes_preserved": true,
+        "exact_prefix_removals": 0,
+        "original_preserved": true,
+        "runtime": "python313",
+        "source": "candidate"
+      }
+    ],
+    "original_receipt_hash_verified": true,
+    "private_original_bindings_are_not_shipped_sibling_references": true
+  },
+  "public_privacy_scan_performed_by_auditor": false,
+  "raw008_compatibility": {
+    "artifact_bytes": 145590804,
+    "artifact_count": 32,
+    "complete_artifact_inventory_equal_prior_audit": true,
+    "current_implementation_bindings": 3,
+    "full_byte_experiment_repeated_by_auditor": false,
+    "input_and_canonical_source_binding_equal_prior_audit": true,
+    "new_performance_or_typed_execution_claim": false,
+    "recorded_new_builds": 1,
+    "runtime": "CPython3.12.16"
+  },
+  "remote_writes": 0,
+  "repository_implementation_executions": 0,
+  "resolved_findings": [
+    "Missing core unittest execution closure resolved by original-bound public projection receipt, both projected baseline logs and both exact candidate logs.",
+    "Mixed path bases explicitly documented and all declared source/evidence references checked."
+  ],
+  "result": "PASS",
+  "review_role": "Read-only evidence/claim audit of coordinator execution. The reviewer authored the isolated fixes; this is not an independent review by the reviewer of that code.",
+  "scope_checks": {
+    "CODEOWNERS_attribution_present": true,
+    "actual_Podman_claimed": false,
+    "all_release_gates_false": true,
+    "complete_workspace_claimed": false,
+    "historical_results_relabelled": false,
+    "old_journals_migrated": false,
+    "statistical_performance_claimed": false
+  },
+  "source_edits": 0,
+  "suite_or_transformation_reruns": 0,
+  "typed_cases_reconstructed": [
+    {
+      "bytes": 5149,
+      "case": "complete",
+      "outcomes": {
+        "blocked": 0,
+        "done": 3
+      },
+      "plain_and_domain_separated_digests_verified": true,
+      "terminal_exit_code": 0
+    },
+    {
+      "bytes": 5249,
+      "case": "metadata-blocked",
+      "outcomes": {
+        "blocked": 1,
+        "done": 2
+      },
+      "plain_and_domain_separated_digests_verified": true,
+      "terminal_exit_code": 5
+    }
+  ],
+  "typed_identity_independently_recomputed_from_bytes": "656549f564df5fc358f4ae114a5c900459832cdf495b80abe74bb624ae90ecea",
+  "verified_digest_declarations": 197
+}

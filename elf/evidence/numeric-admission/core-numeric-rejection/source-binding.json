@@ -1,0 +1,81 @@
+{
+  "base_revision": "87e4ef62f476d592e45c735892ba29f9b0ce3732",
+  "base_worktree_clean": true,
+  "files": [
+    {
+      "bytes": 7381,
+      "path": "elf/docs/CONFORMANCE.md",
+      "sha256": "fa986aa595cee40e5cf25898bbf87c5c733993a19dc9c943e94447060775fd36"
+    },
+    {
+      "bytes": 14981,
+      "path": "elf/elf_protocol/core.py",
+      "sha256": "48401bfdc08026cc9b9eb3bd79db7907c95a42b92ea3e4466d0c4941dd963b17"
+    },
+    {
+      "bytes": 8159,
+      "path": "elf/go/check_python_parity.py",
+      "sha256": "c2a57fd0fee6dd7c6b4df94cd74ef48f841796833493a6a77dc4bd4f1efb3f75"
+    },
+    {
+      "bytes": 19862,
+      "path": "elf/tests/test_core.py",
+      "sha256": "d627274ad03a4268986d32c6ed7c6fada3efeb36a9699489abda7b4dd2ed6ae0"
+    }
+  ],
+  "git_diff_check": "PASS",
+  "identities": {
+    "generic_receiver": {
+      "before": "84c064d1e9430acc4971ff4b4d888f7bfd76aa8dd7537b46ce1c004c3c48b524",
+      "candidate": "637d255c1fac4828192ec8eb37450fb98a8e8b799b0ea0105fb87d26adc42d22"
+    },
+    "inventory_deltas": [
+      {
+        "changes": [
+          {
+            "after": {
+              "bytes": 14981,
+              "path": "elf_protocol/core.py",
+              "sha256": "48401bfdc08026cc9b9eb3bd79db7907c95a42b92ea3e4466d0c4941dd963b17"
+            },
+            "before": {
+              "bytes": 14425,
+              "path": "elf_protocol/core.py",
+              "sha256": "c6dcab7b12907689de4e838dd701b6ceff772f6d9a59e44346e0a4dff1fdab38"
+            },
+            "path": "elf_protocol/core.py"
+          }
+        ],
+        "inventory": "generic_inventory"
+      },
+      {
+        "changes": [
+          {
+            "after": {
+              "bytes": 14981,
+              "path": "elf_protocol/core.py",
+              "sha256": "48401bfdc08026cc9b9eb3bd79db7907c95a42b92ea3e4466d0c4941dd963b17"
+            },
+            "before": {
+              "bytes": 14425,
+              "path": "elf_protocol/core.py",
+              "sha256": "c6dcab7b12907689de4e838dd701b6ceff772f6d9a59e44346e0a4dff1fdab38"
+            },
+            "path": "elf_protocol/core.py"
+          }
+        ],
+        "inventory": "typed_inventory"
+      }
+    ],
+    "typed_notion_receiver": {
+      "before": "f1acbea80d0978b6e0341b92c7bbbf7adfcd54bbfd7bb0d3b64ba7316b0b0bcf",
+      "candidate": "656549f564df5fc358f4ae114a5c900459832cdf495b80abe74bb624ae90ecea"
+    }
+  },
+  "patch": {
+    "bytes": 7396,
+    "path": "candidate.patch",
+    "sha256": "527286921b3188d970cd1dcb120ae7a78ced28726c65de9d8cafb949ff8ba32f"
+  },
+  "source_status": "pinned_uncommitted_isolated_candidate"
+}

@@ -1,0 +1,21 @@
+{
+  "profile": "ELF-FRESH-INFERENCE-REVIEW-1",
+  "date": "2026-12-09",
+  "reviewer": "independent local subagent github_release",
+  "runner_sha256": "9d25a68a948aec6d87d1eb38d1352b10c87481e781f6090cbe5fe9fd6ff4a78d",
+  "initial_finding": "Archive adapter source hash absent from the deterministic evidence.",
+  "resolution": "archive_adapter_sha256 added before full inference runs; independently confirmed.",
+  "reviewed_boundaries": [
+    "immutable pinned input byte snapshots",
+    "private copies used by pinned engine",
+    "complete preflight before exec and model invocation",
+    "no download fallback in local model resolver",
+    "exact row-order restoration",
+    "optimized Python rejection",
+    "explicit trusted-host and memory limitations"
+  ],
+  "boundary_tests_passed": 16,
+  "numeric_fixture_tests_executed": true,
+  "reviewer_ran_model_inference": false,
+  "remaining_blocking_findings": []
+}

@@ -1,0 +1,62 @@
+{
+  "base_commit": "1eb3ec20fae4a58455ae5a0da0b01acba15d5ecc",
+  "complete_receiver_evidence_objects_equal": true,
+  "final_publication_ready": false,
+  "independent_review": {
+    "actual_subprocess_crash_tests_inspected": true,
+    "blocking_findings": [],
+    "full_suites_rerun": false,
+    "mode": "read_only_separate_assistant_review"
+  },
+  "limitations": [
+    "Receiver and adapter digests are operator-supplied identity assertions, not authentication or proof of arbitrary live callable code.",
+    "Stable trusted installation, interpreter, ancestor directories, cooperative writers and working local Linux durability semantics are required.",
+    "Open-session live checks do not rehash the full log to detect every active same-length modification.",
+    "Coordinated rollback or deletion of all trusted state cannot be detected without external monotonic state; no general exactly-once claim.",
+    "No output determinism claim is made for arbitrary custom adapters.",
+    "No remote write, hardened egress, OS confinement, rootless Podman or authenticated bridge execution was performed by this receiver validation.",
+    "No complete Notion coverage, completion of every Notion specification, owner decision or final publication is asserted."
+  ],
+  "local_review_commit": "a3e30050578f2ddb4699d7e6cc751e5e8a6db594",
+  "profile": "ELF-INDEPENDENT-RECEIVER-REVIEW-1",
+  "receiver_deterministic_evidence_sha256": "09c0f4dd0fb520507a33667b9bb19a44c7471499af5d14b1dcc42d50790f4165",
+  "receiver_implementation_sha256": "84c064d1e9430acc4971ff4b4d888f7bfd76aa8dd7537b46ce1c004c3c48b524",
+  "recorded_file_bindings_independently_verified": 28,
+  "result": "NO_BLOCKING_FINDING_WITHIN_STATED_BOUNDARY",
+  "reviewed_controls": [
+    "complete preflight and immutable bound bytes",
+    "separately trusted installed execution identity",
+    "permanent process locks and nonblocking session operation lock",
+    "durable intent before callback and outcome afterward",
+    "valid record-prefix rollback against unchanged external anchor",
+    "explicit intent-bound reconciliation without retry",
+    "receipt mappings independent of cached state",
+    "bounded CLI numeric tokens across digit-limit configurations"
+  ],
+  "root_execution": {
+    "harness": "scripts/check_receiver_boundaries.py",
+    "harness_sha256": "88d72e7c29239acf06bc574f5754923349da4d2f2f4e4a38f4fb0338b6fab06b",
+    "receipts": [
+      {
+        "bytes": 2386,
+        "checks": 6,
+        "path": "evidence/receiver-independent-python-3.12.json",
+        "result": "PASS",
+        "runtime": "3.12.16",
+        "sha256": "d4bf7592e6b1df98c7d34fe3d7cd5488b26a6eeff6b1e376b69e50fe0165ab68"
+      },
+      {
+        "bytes": 2385,
+        "checks": 6,
+        "path": "evidence/receiver-independent-python-3.13.json",
+        "result": "PASS",
+        "runtime": "3.13.5",
+        "sha256": "5b2063723b9ebdaee8bf922321ff8e7cd1651bf83ac363d74a1cdbb6aa7dd423"
+      }
+    ]
+  },
+  "test_log_counts_verified": {
+    "per_runtime": 229,
+    "skips": 0
+  }
+}

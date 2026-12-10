@@ -1,0 +1,2449 @@
+{
+  "admission_bypass_claimed": false,
+  "base_revision": "87e4ef62f476d592e45c735892ba29f9b0ce3732",
+  "candidate_numeric_rejections": {
+    "python312": [
+      {
+        "case": "long-numeric-notes",
+        "error": {
+          "error": {
+            "code": "field_type",
+            "field": "notes",
+            "line": 1,
+            "message": "ELF-STRICT-1 requires string field values."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "4ef6ebbb62c65a05cb848e5ba3f39ddacf8a58e7ba39c60b91104c886d1ff479"
+      },
+      {
+        "case": "long-numeric-negative",
+        "error": {
+          "error": {
+            "code": "field_type",
+            "field": "notes",
+            "line": 1,
+            "message": "ELF-STRICT-1 requires string field values."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "83bc1387d390118f7cfed4a6a34805874ecd3a264d1b6f4b7184d1944ac15834"
+      },
+      {
+        "case": "long-numeric-nonobject",
+        "error": {
+          "error": {
+            "code": "not_object",
+            "line": 1,
+            "message": "Each record must be one JSON object."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "3d980be60158306ff0525f4803ac3f409b2967720fa56d6b006b75b26eefa8ed"
+      },
+      {
+        "case": "long-numeric-unknown-field",
+        "error": {
+          "error": {
+            "code": "unknown_field",
+            "line": 1,
+            "message": "The record contains a field unsupported by ELF-STRICT-1."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "cd82c7b660e5cafd9305f0833c0d91ee0546cd90624fdf5727a1c0853b5c2f0f"
+      },
+      {
+        "case": "long-numeric-missing-schema",
+        "error": {
+          "error": {
+            "code": "missing_field",
+            "field": "schema",
+            "line": 1,
+            "message": "A required record field is missing."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "b903794d379880c8a348600485c47b6cb6a9dee4a84b1001f7cb347b2aa4ec12"
+      },
+      {
+        "case": "long-numeric-duplicate-key",
+        "error": {
+          "error": {
+            "code": "duplicate_key",
+            "line": 1,
+            "message": "Repeated JSON object keys are not accepted."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "f03308eb4a25ea4ac152e383dea725c53748e3a0d8d4767e11dcdc8c6770d1d7"
+      },
+      {
+        "case": "long-numeric-malformed-tail",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "7e5bb1f5a27a460b8fd0edc3f9f67a345f550e83fee9160bed2811fadf71916c"
+      },
+      {
+        "case": "long-numeric-leading-zero",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "50a34d7efd93ed1deedc753743de9326789fc6b7e42b93ea7f063ec5d97906f6"
+      },
+      {
+        "case": "long-numeric-exponent",
+        "error": {
+          "error": {
+            "code": "field_type",
+            "field": "notes",
+            "line": 1,
+            "message": "ELF-STRICT-1 requires string field values."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "ec0c500f255eb4ae16a7aaaf5f1412e148d47a8c30a48ca3f41c7db8a7d6593a"
+      },
+      {
+        "case": "long-numeric-late-record",
+        "error": {
+          "error": {
+            "code": "field_type",
+            "field": "notes",
+            "line": 2,
+            "message": "ELF-STRICT-1 requires string field values."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "06f680ccbd059ec679533440fe21909d0cf11ff3e93270e44cca9313cb252a8d"
+      },
+      {
+        "case": "schema_precedence",
+        "error": {
+          "error": {
+            "code": "schema_mismatch",
+            "field": "schema",
+            "line": 1,
+            "message": "The record schema must be ESF-2026-GEN-V3."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "f516273fc9dde28f49b98107d77c4bfd41073225d911218f1a1cfc44dac31506"
+      },
+      {
+        "case": "long-numeric-notes",
+        "error": {
+          "error": {
+            "code": "field_type",
+            "field": "notes",
+            "line": 1,
+            "message": "ELF-STRICT-1 requires string field values."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "4ef6ebbb62c65a05cb848e5ba3f39ddacf8a58e7ba39c60b91104c886d1ff479"
+      },
+      {
+        "case": "long-numeric-negative",
+        "error": {
+          "error": {
+            "code": "field_type",
+            "field": "notes",
+            "line": 1,
+            "message": "ELF-STRICT-1 requires string field values."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "83bc1387d390118f7cfed4a6a34805874ecd3a264d1b6f4b7184d1944ac15834"
+      },
+      {
+        "case": "long-numeric-nonobject",
+        "error": {
+          "error": {
+            "code": "not_object",
+            "line": 1,
+            "message": "Each record must be one JSON object."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "3d980be60158306ff0525f4803ac3f409b2967720fa56d6b006b75b26eefa8ed"
+      },
+      {
+        "case": "long-numeric-unknown-field",
+        "error": {
+          "error": {
+            "code": "unknown_field",
+            "line": 1,
+            "message": "The record contains a field unsupported by ELF-STRICT-1."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "cd82c7b660e5cafd9305f0833c0d91ee0546cd90624fdf5727a1c0853b5c2f0f"
+      },
+      {
+        "case": "long-numeric-missing-schema",
+        "error": {
+          "error": {
+            "code": "missing_field",
+            "field": "schema",
+            "line": 1,
+            "message": "A required record field is missing."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "b903794d379880c8a348600485c47b6cb6a9dee4a84b1001f7cb347b2aa4ec12"
+      },
+      {
+        "case": "long-numeric-duplicate-key",
+        "error": {
+          "error": {
+            "code": "duplicate_key",
+            "line": 1,
+            "message": "Repeated JSON object keys are not accepted."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "f03308eb4a25ea4ac152e383dea725c53748e3a0d8d4767e11dcdc8c6770d1d7"
+      },
+      {
+        "case": "long-numeric-malformed-tail",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "7e5bb1f5a27a460b8fd0edc3f9f67a345f550e83fee9160bed2811fadf71916c"
+      },
+      {
+        "case": "long-numeric-leading-zero",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "50a34d7efd93ed1deedc753743de9326789fc6b7e42b93ea7f063ec5d97906f6"
+      },
+      {
+        "case": "long-numeric-exponent",
+        "error": {
+          "error": {
+            "code": "field_type",
+            "field": "notes",
+            "line": 1,
+            "message": "ELF-STRICT-1 requires string field values."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "ec0c500f255eb4ae16a7aaaf5f1412e148d47a8c30a48ca3f41c7db8a7d6593a"
+      },
+      {
+        "case": "long-numeric-late-record",
+        "error": {
+          "error": {
+            "code": "field_type",
+            "field": "notes",
+            "line": 2,
+            "message": "ELF-STRICT-1 requires string field values."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "06f680ccbd059ec679533440fe21909d0cf11ff3e93270e44cca9313cb252a8d"
+      },
+      {
+        "case": "schema_precedence",
+        "error": {
+          "error": {
+            "code": "schema_mismatch",
+            "field": "schema",
+            "line": 1,
+            "message": "The record schema must be ESF-2026-GEN-V3."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "f516273fc9dde28f49b98107d77c4bfd41073225d911218f1a1cfc44dac31506"
+      },
+      {
+        "case": "long-numeric-notes",
+        "error": {
+          "error": {
+            "code": "field_type",
+            "field": "notes",
+            "line": 1,
+            "message": "ELF-STRICT-1 requires string field values."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "4ef6ebbb62c65a05cb848e5ba3f39ddacf8a58e7ba39c60b91104c886d1ff479"
+      },
+      {
+        "case": "long-numeric-negative",
+        "error": {
+          "error": {
+            "code": "field_type",
+            "field": "notes",
+            "line": 1,
+            "message": "ELF-STRICT-1 requires string field values."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "83bc1387d390118f7cfed4a6a34805874ecd3a264d1b6f4b7184d1944ac15834"
+      },
+      {
+        "case": "long-numeric-nonobject",
+        "error": {
+          "error": {
+            "code": "not_object",
+            "line": 1,
+            "message": "Each record must be one JSON object."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "3d980be60158306ff0525f4803ac3f409b2967720fa56d6b006b75b26eefa8ed"
+      },
+      {
+        "case": "long-numeric-unknown-field",
+        "error": {
+          "error": {
+            "code": "unknown_field",
+            "line": 1,
+            "message": "The record contains a field unsupported by ELF-STRICT-1."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "cd82c7b660e5cafd9305f0833c0d91ee0546cd90624fdf5727a1c0853b5c2f0f"
+      },
+      {
+        "case": "long-numeric-missing-schema",
+        "error": {
+          "error": {
+            "code": "missing_field",
+            "field": "schema",
+            "line": 1,
+            "message": "A required record field is missing."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "b903794d379880c8a348600485c47b6cb6a9dee4a84b1001f7cb347b2aa4ec12"
+      },
+      {
+        "case": "long-numeric-duplicate-key",
+        "error": {
+          "error": {
+            "code": "duplicate_key",
+            "line": 1,
+            "message": "Repeated JSON object keys are not accepted."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "f03308eb4a25ea4ac152e383dea725c53748e3a0d8d4767e11dcdc8c6770d1d7"
+      },
+      {
+        "case": "long-numeric-malformed-tail",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "7e5bb1f5a27a460b8fd0edc3f9f67a345f550e83fee9160bed2811fadf71916c"
+      },
+      {
+        "case": "long-numeric-leading-zero",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "50a34d7efd93ed1deedc753743de9326789fc6b7e42b93ea7f063ec5d97906f6"
+      },
+      {
+        "case": "long-numeric-exponent",
+        "error": {
+          "error": {
+            "code": "field_type",
+            "field": "notes",
+            "line": 1,
+            "message": "ELF-STRICT-1 requires string field values."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "ec0c500f255eb4ae16a7aaaf5f1412e148d47a8c30a48ca3f41c7db8a7d6593a"
+      },
+      {
+        "case": "long-numeric-late-record",
+        "error": {
+          "error": {
+            "code": "field_type",
+            "field": "notes",
+            "line": 2,
+            "message": "ELF-STRICT-1 requires string field values."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "06f680ccbd059ec679533440fe21909d0cf11ff3e93270e44cca9313cb252a8d"
+      },
+      {
+        "case": "schema_precedence",
+        "error": {
+          "error": {
+            "code": "schema_mismatch",
+            "field": "schema",
+            "line": 1,
+            "message": "The record schema must be ESF-2026-GEN-V3."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "f516273fc9dde28f49b98107d77c4bfd41073225d911218f1a1cfc44dac31506"
+      }
+    ],
+    "python313": [
+      {
+        "case": "long-numeric-notes",
+        "error": {
+          "error": {
+            "code": "field_type",
+            "field": "notes",
+            "line": 1,
+            "message": "ELF-STRICT-1 requires string field values."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "4ef6ebbb62c65a05cb848e5ba3f39ddacf8a58e7ba39c60b91104c886d1ff479"
+      },
+      {
+        "case": "long-numeric-negative",
+        "error": {
+          "error": {
+            "code": "field_type",
+            "field": "notes",
+            "line": 1,
+            "message": "ELF-STRICT-1 requires string field values."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "83bc1387d390118f7cfed4a6a34805874ecd3a264d1b6f4b7184d1944ac15834"
+      },
+      {
+        "case": "long-numeric-nonobject",
+        "error": {
+          "error": {
+            "code": "not_object",
+            "line": 1,
+            "message": "Each record must be one JSON object."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "3d980be60158306ff0525f4803ac3f409b2967720fa56d6b006b75b26eefa8ed"
+      },
+      {
+        "case": "long-numeric-unknown-field",
+        "error": {
+          "error": {
+            "code": "unknown_field",
+            "line": 1,
+            "message": "The record contains a field unsupported by ELF-STRICT-1."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "cd82c7b660e5cafd9305f0833c0d91ee0546cd90624fdf5727a1c0853b5c2f0f"
+      },
+      {
+        "case": "long-numeric-missing-schema",
+        "error": {
+          "error": {
+            "code": "missing_field",
+            "field": "schema",
+            "line": 1,
+            "message": "A required record field is missing."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "b903794d379880c8a348600485c47b6cb6a9dee4a84b1001f7cb347b2aa4ec12"
+      },
+      {
+        "case": "long-numeric-duplicate-key",
+        "error": {
+          "error": {
+            "code": "duplicate_key",
+            "line": 1,
+            "message": "Repeated JSON object keys are not accepted."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "f03308eb4a25ea4ac152e383dea725c53748e3a0d8d4767e11dcdc8c6770d1d7"
+      },
+      {
+        "case": "long-numeric-malformed-tail",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "7e5bb1f5a27a460b8fd0edc3f9f67a345f550e83fee9160bed2811fadf71916c"
+      },
+      {
+        "case": "long-numeric-leading-zero",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "50a34d7efd93ed1deedc753743de9326789fc6b7e42b93ea7f063ec5d97906f6"
+      },
+      {
+        "case": "long-numeric-exponent",
+        "error": {
+          "error": {
+            "code": "field_type",
+            "field": "notes",
+            "line": 1,
+            "message": "ELF-STRICT-1 requires string field values."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "ec0c500f255eb4ae16a7aaaf5f1412e148d47a8c30a48ca3f41c7db8a7d6593a"
+      },
+      {
+        "case": "long-numeric-late-record",
+        "error": {
+          "error": {
+            "code": "field_type",
+            "field": "notes",
+            "line": 2,
+            "message": "ELF-STRICT-1 requires string field values."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "06f680ccbd059ec679533440fe21909d0cf11ff3e93270e44cca9313cb252a8d"
+      },
+      {
+        "case": "schema_precedence",
+        "error": {
+          "error": {
+            "code": "schema_mismatch",
+            "field": "schema",
+            "line": 1,
+            "message": "The record schema must be ESF-2026-GEN-V3."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "f516273fc9dde28f49b98107d77c4bfd41073225d911218f1a1cfc44dac31506"
+      },
+      {
+        "case": "long-numeric-notes",
+        "error": {
+          "error": {
+            "code": "field_type",
+            "field": "notes",
+            "line": 1,
+            "message": "ELF-STRICT-1 requires string field values."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "4ef6ebbb62c65a05cb848e5ba3f39ddacf8a58e7ba39c60b91104c886d1ff479"
+      },
+      {
+        "case": "long-numeric-negative",
+        "error": {
+          "error": {
+            "code": "field_type",
+            "field": "notes",
+            "line": 1,
+            "message": "ELF-STRICT-1 requires string field values."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "83bc1387d390118f7cfed4a6a34805874ecd3a264d1b6f4b7184d1944ac15834"
+      },
+      {
+        "case": "long-numeric-nonobject",
+        "error": {
+          "error": {
+            "code": "not_object",
+            "line": 1,
+            "message": "Each record must be one JSON object."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "3d980be60158306ff0525f4803ac3f409b2967720fa56d6b006b75b26eefa8ed"
+      },
+      {
+        "case": "long-numeric-unknown-field",
+        "error": {
+          "error": {
+            "code": "unknown_field",
+            "line": 1,
+            "message": "The record contains a field unsupported by ELF-STRICT-1."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "cd82c7b660e5cafd9305f0833c0d91ee0546cd90624fdf5727a1c0853b5c2f0f"
+      },
+      {
+        "case": "long-numeric-missing-schema",
+        "error": {
+          "error": {
+            "code": "missing_field",
+            "field": "schema",
+            "line": 1,
+            "message": "A required record field is missing."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "b903794d379880c8a348600485c47b6cb6a9dee4a84b1001f7cb347b2aa4ec12"
+      },
+      {
+        "case": "long-numeric-duplicate-key",
+        "error": {
+          "error": {
+            "code": "duplicate_key",
+            "line": 1,
+            "message": "Repeated JSON object keys are not accepted."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "f03308eb4a25ea4ac152e383dea725c53748e3a0d8d4767e11dcdc8c6770d1d7"
+      },
+      {
+        "case": "long-numeric-malformed-tail",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "7e5bb1f5a27a460b8fd0edc3f9f67a345f550e83fee9160bed2811fadf71916c"
+      },
+      {
+        "case": "long-numeric-leading-zero",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "50a34d7efd93ed1deedc753743de9326789fc6b7e42b93ea7f063ec5d97906f6"
+      },
+      {
+        "case": "long-numeric-exponent",
+        "error": {
+          "error": {
+            "code": "field_type",
+            "field": "notes",
+            "line": 1,
+            "message": "ELF-STRICT-1 requires string field values."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "ec0c500f255eb4ae16a7aaaf5f1412e148d47a8c30a48ca3f41c7db8a7d6593a"
+      },
+      {
+        "case": "long-numeric-late-record",
+        "error": {
+          "error": {
+            "code": "field_type",
+            "field": "notes",
+            "line": 2,
+            "message": "ELF-STRICT-1 requires string field values."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "06f680ccbd059ec679533440fe21909d0cf11ff3e93270e44cca9313cb252a8d"
+      },
+      {
+        "case": "schema_precedence",
+        "error": {
+          "error": {
+            "code": "schema_mismatch",
+            "field": "schema",
+            "line": 1,
+            "message": "The record schema must be ESF-2026-GEN-V3."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "f516273fc9dde28f49b98107d77c4bfd41073225d911218f1a1cfc44dac31506"
+      },
+      {
+        "case": "long-numeric-notes",
+        "error": {
+          "error": {
+            "code": "field_type",
+            "field": "notes",
+            "line": 1,
+            "message": "ELF-STRICT-1 requires string field values."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "4ef6ebbb62c65a05cb848e5ba3f39ddacf8a58e7ba39c60b91104c886d1ff479"
+      },
+      {
+        "case": "long-numeric-negative",
+        "error": {
+          "error": {
+            "code": "field_type",
+            "field": "notes",
+            "line": 1,
+            "message": "ELF-STRICT-1 requires string field values."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "83bc1387d390118f7cfed4a6a34805874ecd3a264d1b6f4b7184d1944ac15834"
+      },
+      {
+        "case": "long-numeric-nonobject",
+        "error": {
+          "error": {
+            "code": "not_object",
+            "line": 1,
+            "message": "Each record must be one JSON object."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "3d980be60158306ff0525f4803ac3f409b2967720fa56d6b006b75b26eefa8ed"
+      },
+      {
+        "case": "long-numeric-unknown-field",
+        "error": {
+          "error": {
+            "code": "unknown_field",
+            "line": 1,
+            "message": "The record contains a field unsupported by ELF-STRICT-1."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "cd82c7b660e5cafd9305f0833c0d91ee0546cd90624fdf5727a1c0853b5c2f0f"
+      },
+      {
+        "case": "long-numeric-missing-schema",
+        "error": {
+          "error": {
+            "code": "missing_field",
+            "field": "schema",
+            "line": 1,
+            "message": "A required record field is missing."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "b903794d379880c8a348600485c47b6cb6a9dee4a84b1001f7cb347b2aa4ec12"
+      },
+      {
+        "case": "long-numeric-duplicate-key",
+        "error": {
+          "error": {
+            "code": "duplicate_key",
+            "line": 1,
+            "message": "Repeated JSON object keys are not accepted."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "f03308eb4a25ea4ac152e383dea725c53748e3a0d8d4767e11dcdc8c6770d1d7"
+      },
+      {
+        "case": "long-numeric-malformed-tail",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "7e5bb1f5a27a460b8fd0edc3f9f67a345f550e83fee9160bed2811fadf71916c"
+      },
+      {
+        "case": "long-numeric-leading-zero",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "50a34d7efd93ed1deedc753743de9326789fc6b7e42b93ea7f063ec5d97906f6"
+      },
+      {
+        "case": "long-numeric-exponent",
+        "error": {
+          "error": {
+            "code": "field_type",
+            "field": "notes",
+            "line": 1,
+            "message": "ELF-STRICT-1 requires string field values."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "ec0c500f255eb4ae16a7aaaf5f1412e148d47a8c30a48ca3f41c7db8a7d6593a"
+      },
+      {
+        "case": "long-numeric-late-record",
+        "error": {
+          "error": {
+            "code": "field_type",
+            "field": "notes",
+            "line": 2,
+            "message": "ELF-STRICT-1 requires string field values."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "06f680ccbd059ec679533440fe21909d0cf11ff3e93270e44cca9313cb252a8d"
+      },
+      {
+        "case": "schema_precedence",
+        "error": {
+          "error": {
+            "code": "schema_mismatch",
+            "field": "schema",
+            "line": 1,
+            "message": "The record schema must be ESF-2026-GEN-V3."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "f516273fc9dde28f49b98107d77c4bfd41073225d911218f1a1cfc44dac31506"
+      }
+    ]
+  },
+  "candidate_revision": "uncommitted isolated worktree based on 87e4",
+  "complete_valid_byte_preservation": [
+    {
+      "all_three_digit_limits_bytes_equal": true,
+      "canonical_bytes": 624,
+      "canonical_sha256": "8880c198d19ffb61e81321018c5274b63d8819124240737bf276eaba89848f70",
+      "case": "golden",
+      "complete_pre_post_bytes_equal": true,
+      "manifest_order": [
+        "DEMO-02",
+        "DEMO-01"
+      ],
+      "plan_bytes": 1350,
+      "plan_sha256": "25c5d7991393238d6adeec2078986763a492b124dcc961ba93b6f380d8c662e7",
+      "runtime": "python312"
+    },
+    {
+      "all_three_digit_limits_bytes_equal": true,
+      "canonical_bytes": 5170,
+      "canonical_sha256": "089e1afc07a4e6506f2474ef3b7e908155a46c7c964fd6a4ca6dd099fa70e268",
+      "case": "quoted_long_number",
+      "complete_pre_post_bytes_equal": true,
+      "manifest_order": [
+        "SYNTHETIC-01"
+      ],
+      "plan_bytes": 5671,
+      "plan_sha256": "0edf5e774ae772289fe4dcee03431b7a0f20e3877d827f01054082c2d3931f10",
+      "runtime": "python312"
+    },
+    {
+      "all_three_digit_limits_bytes_equal": true,
+      "canonical_bytes": 388,
+      "canonical_sha256": "236dea85f67ea8d79cee2c0126ec9e4933e6543783d892c2d6f6692c4c8628ba",
+      "case": "authored_nonlexical_order",
+      "complete_pre_post_bytes_equal": true,
+      "manifest_order": [
+        "ZZZ",
+        "AAA"
+      ],
+      "plan_bytes": 998,
+      "plan_sha256": "ba700fa3f335270a584b09eecc078fc705cec48a0884391e05d206fbe02caa8f",
+      "runtime": "python312"
+    },
+    {
+      "all_three_digit_limits_bytes_equal": true,
+      "canonical_bytes": 624,
+      "canonical_sha256": "8880c198d19ffb61e81321018c5274b63d8819124240737bf276eaba89848f70",
+      "case": "golden",
+      "complete_pre_post_bytes_equal": true,
+      "manifest_order": [
+        "DEMO-02",
+        "DEMO-01"
+      ],
+      "plan_bytes": 1350,
+      "plan_sha256": "25c5d7991393238d6adeec2078986763a492b124dcc961ba93b6f380d8c662e7",
+      "runtime": "python313"
+    },
+    {
+      "all_three_digit_limits_bytes_equal": true,
+      "canonical_bytes": 5170,
+      "canonical_sha256": "089e1afc07a4e6506f2474ef3b7e908155a46c7c964fd6a4ca6dd099fa70e268",
+      "case": "quoted_long_number",
+      "complete_pre_post_bytes_equal": true,
+      "manifest_order": [
+        "SYNTHETIC-01"
+      ],
+      "plan_bytes": 5671,
+      "plan_sha256": "0edf5e774ae772289fe4dcee03431b7a0f20e3877d827f01054082c2d3931f10",
+      "runtime": "python313"
+    },
+    {
+      "all_three_digit_limits_bytes_equal": true,
+      "canonical_bytes": 388,
+      "canonical_sha256": "236dea85f67ea8d79cee2c0126ec9e4933e6543783d892c2d6f6692c4c8628ba",
+      "case": "authored_nonlexical_order",
+      "complete_pre_post_bytes_equal": true,
+      "manifest_order": [
+        "ZZZ",
+        "AAA"
+      ],
+      "plan_bytes": 998,
+      "plan_sha256": "ba700fa3f335270a584b09eecc078fc705cec48a0884391e05d206fbe02caa8f",
+      "runtime": "python313"
+    }
+  ],
+  "cross_runtime_complete_valid_bytes_equal": true,
+  "digit_limits": [
+    640,
+    4300,
+    0
+  ],
+  "exact_error_parity_comparisons": 60,
+  "external_calls": 0,
+  "full_suite_rerun": false,
+  "historical_receipts_modified": false,
+  "identity_changes": {
+    "generic_receiver": {
+      "before": "84c064d1e9430acc4971ff4b4d888f7bfd76aa8dd7537b46ce1c004c3c48b524",
+      "candidate": "637d255c1fac4828192ec8eb37450fb98a8e8b799b0ea0105fb87d26adc42d22"
+    },
+    "inventory_deltas": [
+      {
+        "changes": [
+          {
+            "after": {
+              "bytes": 14981,
+              "path": "elf_protocol/core.py",
+              "sha256": "48401bfdc08026cc9b9eb3bd79db7907c95a42b92ea3e4466d0c4941dd963b17"
+            },
+            "before": {
+              "bytes": 14425,
+              "path": "elf_protocol/core.py",
+              "sha256": "c6dcab7b12907689de4e838dd701b6ceff772f6d9a59e44346e0a4dff1fdab38"
+            },
+            "path": "elf_protocol/core.py"
+          }
+        ],
+        "inventory": "generic_inventory"
+      },
+      {
+        "changes": [
+          {
+            "after": {
+              "bytes": 14981,
+              "path": "elf_protocol/core.py",
+              "sha256": "48401bfdc08026cc9b9eb3bd79db7907c95a42b92ea3e4466d0c4941dd963b17"
+            },
+            "before": {
+              "bytes": 14425,
+              "path": "elf_protocol/core.py",
+              "sha256": "c6dcab7b12907689de4e838dd701b6ceff772f6d9a59e44346e0a4dff1fdab38"
+            },
+            "path": "elf_protocol/core.py"
+          }
+        ],
+        "inventory": "typed_inventory"
+      }
+    ],
+    "typed_notion_receiver": {
+      "before": "f1acbea80d0978b6e0341b92c7bbbf7adfcd54bbfd7bb0d3b64ba7316b0b0bcf",
+      "candidate": "656549f564df5fc358f4ae114a5c900459832cdf495b80abe74bb624ae90ecea"
+    }
+  },
+  "numeric_cases": 10,
+  "other_json_numeric_sinks": {
+    "probes": [
+      {
+        "error": {
+          "code": "notion_integer_range",
+          "message": "Integer magnitude exceeds the explicit 63-bit local limit."
+        },
+        "limit": 640,
+        "sink": "snapshot"
+      },
+      {
+        "error": {
+          "code": "notion_integer_range",
+          "message": "Integer magnitude exceeds the explicit 63-bit local limit."
+        },
+        "limit": 640,
+        "sink": "capture_set"
+      },
+      {
+        "error": {
+          "code": "receiver_integer_range",
+          "message": "Integer magnitude exceeds the fixed 63-bit limit."
+        },
+        "limit": 640,
+        "sink": "receiver"
+      },
+      {
+        "error": {
+          "code": "notion_integer_range",
+          "message": "Integer magnitude exceeds the explicit 63-bit local limit."
+        },
+        "limit": 4300,
+        "sink": "snapshot"
+      },
+      {
+        "error": {
+          "code": "notion_integer_range",
+          "message": "Integer magnitude exceeds the explicit 63-bit local limit."
+        },
+        "limit": 4300,
+        "sink": "capture_set"
+      },
+      {
+        "error": {
+          "code": "receiver_integer_range",
+          "message": "Integer magnitude exceeds the fixed 63-bit limit."
+        },
+        "limit": 4300,
+        "sink": "receiver"
+      },
+      {
+        "error": {
+          "code": "notion_integer_range",
+          "message": "Integer magnitude exceeds the explicit 63-bit local limit."
+        },
+        "limit": 0,
+        "sink": "snapshot"
+      },
+      {
+        "error": {
+          "code": "notion_integer_range",
+          "message": "Integer magnitude exceeds the explicit 63-bit local limit."
+        },
+        "limit": 0,
+        "sink": "capture_set"
+      },
+      {
+        "error": {
+          "code": "receiver_integer_range",
+          "message": "Integer magnitude exceeds the fixed 63-bit limit."
+        },
+        "limit": 0,
+        "sink": "receiver"
+      }
+    ],
+    "same_global_digit_limit_bug_found": false,
+    "static_scope": "All decoder sites in elf_protocol: snapshot and capture-set share a 19-digit bounded integer converter; receiver uses its own 19-digit bounded converter. Non-admission script consumers were inspected for call context, not generalized as new proven bugs."
+  },
+  "parity_checks": [
+    {
+      "case": "long-numeric-notes",
+      "digit_limit": 640,
+      "exact_error_json_equal": true,
+      "runtime": "python312",
+      "source_sha256": "4ef6ebbb62c65a05cb848e5ba3f39ddacf8a58e7ba39c60b91104c886d1ff479"
+    },
+    {
+      "case": "long-numeric-negative",
+      "digit_limit": 640,
+      "exact_error_json_equal": true,
+      "runtime": "python312",
+      "source_sha256": "83bc1387d390118f7cfed4a6a34805874ecd3a264d1b6f4b7184d1944ac15834"
+    },
+    {
+      "case": "long-numeric-nonobject",
+      "digit_limit": 640,
+      "exact_error_json_equal": true,
+      "runtime": "python312",
+      "source_sha256": "3d980be60158306ff0525f4803ac3f409b2967720fa56d6b006b75b26eefa8ed"
+    },
+    {
+      "case": "long-numeric-unknown-field",
+      "digit_limit": 640,
+      "exact_error_json_equal": true,
+      "runtime": "python312",
+      "source_sha256": "cd82c7b660e5cafd9305f0833c0d91ee0546cd90624fdf5727a1c0853b5c2f0f"
+    },
+    {
+      "case": "long-numeric-missing-schema",
+      "digit_limit": 640,
+      "exact_error_json_equal": true,
+      "runtime": "python312",
+      "source_sha256": "b903794d379880c8a348600485c47b6cb6a9dee4a84b1001f7cb347b2aa4ec12"
+    },
+    {
+      "case": "long-numeric-duplicate-key",
+      "digit_limit": 640,
+      "exact_error_json_equal": true,
+      "runtime": "python312",
+      "source_sha256": "f03308eb4a25ea4ac152e383dea725c53748e3a0d8d4767e11dcdc8c6770d1d7"
+    },
+    {
+      "case": "long-numeric-malformed-tail",
+      "digit_limit": 640,
+      "exact_error_json_equal": true,
+      "runtime": "python312",
+      "source_sha256": "7e5bb1f5a27a460b8fd0edc3f9f67a345f550e83fee9160bed2811fadf71916c"
+    },
+    {
+      "case": "long-numeric-leading-zero",
+      "digit_limit": 640,
+      "exact_error_json_equal": true,
+      "runtime": "python312",
+      "source_sha256": "50a34d7efd93ed1deedc753743de9326789fc6b7e42b93ea7f063ec5d97906f6"
+    },
+    {
+      "case": "long-numeric-exponent",
+      "digit_limit": 640,
+      "exact_error_json_equal": true,
+      "runtime": "python312",
+      "source_sha256": "ec0c500f255eb4ae16a7aaaf5f1412e148d47a8c30a48ca3f41c7db8a7d6593a"
+    },
+    {
+      "case": "long-numeric-late-record",
+      "digit_limit": 640,
+      "exact_error_json_equal": true,
+      "runtime": "python312",
+      "source_sha256": "06f680ccbd059ec679533440fe21909d0cf11ff3e93270e44cca9313cb252a8d"
+    },
+    {
+      "case": "long-numeric-notes",
+      "digit_limit": 4300,
+      "exact_error_json_equal": true,
+      "runtime": "python312",
+      "source_sha256": "4ef6ebbb62c65a05cb848e5ba3f39ddacf8a58e7ba39c60b91104c886d1ff479"
+    },
+    {
+      "case": "long-numeric-negative",
+      "digit_limit": 4300,
+      "exact_error_json_equal": true,
+      "runtime": "python312",
+      "source_sha256": "83bc1387d390118f7cfed4a6a34805874ecd3a264d1b6f4b7184d1944ac15834"
+    },
+    {
+      "case": "long-numeric-nonobject",
+      "digit_limit": 4300,
+      "exact_error_json_equal": true,
+      "runtime": "python312",
+      "source_sha256": "3d980be60158306ff0525f4803ac3f409b2967720fa56d6b006b75b26eefa8ed"
+    },
+    {
+      "case": "long-numeric-unknown-field",
+      "digit_limit": 4300,
+      "exact_error_json_equal": true,
+      "runtime": "python312",
+      "source_sha256": "cd82c7b660e5cafd9305f0833c0d91ee0546cd90624fdf5727a1c0853b5c2f0f"
+    },
+    {
+      "case": "long-numeric-missing-schema",
+      "digit_limit": 4300,
+      "exact_error_json_equal": true,
+      "runtime": "python312",
+      "source_sha256": "b903794d379880c8a348600485c47b6cb6a9dee4a84b1001f7cb347b2aa4ec12"
+    },
+    {
+      "case": "long-numeric-duplicate-key",
+      "digit_limit": 4300,
+      "exact_error_json_equal": true,
+      "runtime": "python312",
+      "source_sha256": "f03308eb4a25ea4ac152e383dea725c53748e3a0d8d4767e11dcdc8c6770d1d7"
+    },
+    {
+      "case": "long-numeric-malformed-tail",
+      "digit_limit": 4300,
+      "exact_error_json_equal": true,
+      "runtime": "python312",
+      "source_sha256": "7e5bb1f5a27a460b8fd0edc3f9f67a345f550e83fee9160bed2811fadf71916c"
+    },
+    {
+      "case": "long-numeric-leading-zero",
+      "digit_limit": 4300,
+      "exact_error_json_equal": true,
+      "runtime": "python312",
+      "source_sha256": "50a34d7efd93ed1deedc753743de9326789fc6b7e42b93ea7f063ec5d97906f6"
+    },
+    {
+      "case": "long-numeric-exponent",
+      "digit_limit": 4300,
+      "exact_error_json_equal": true,
+      "runtime": "python312",
+      "source_sha256": "ec0c500f255eb4ae16a7aaaf5f1412e148d47a8c30a48ca3f41c7db8a7d6593a"
+    },
+    {
+      "case": "long-numeric-late-record",
+      "digit_limit": 4300,
+      "exact_error_json_equal": true,
+      "runtime": "python312",
+      "source_sha256": "06f680ccbd059ec679533440fe21909d0cf11ff3e93270e44cca9313cb252a8d"
+    },
+    {
+      "case": "long-numeric-notes",
+      "digit_limit": 0,
+      "exact_error_json_equal": true,
+      "runtime": "python312",
+      "source_sha256": "4ef6ebbb62c65a05cb848e5ba3f39ddacf8a58e7ba39c60b91104c886d1ff479"
+    },
+    {
+      "case": "long-numeric-negative",
+      "digit_limit": 0,
+      "exact_error_json_equal": true,
+      "runtime": "python312",
+      "source_sha256": "83bc1387d390118f7cfed4a6a34805874ecd3a264d1b6f4b7184d1944ac15834"
+    },
+    {
+      "case": "long-numeric-nonobject",
+      "digit_limit": 0,
+      "exact_error_json_equal": true,
+      "runtime": "python312",
+      "source_sha256": "3d980be60158306ff0525f4803ac3f409b2967720fa56d6b006b75b26eefa8ed"
+    },
+    {
+      "case": "long-numeric-unknown-field",
+      "digit_limit": 0,
+      "exact_error_json_equal": true,
+      "runtime": "python312",
+      "source_sha256": "cd82c7b660e5cafd9305f0833c0d91ee0546cd90624fdf5727a1c0853b5c2f0f"
+    },
+    {
+      "case": "long-numeric-missing-schema",
+      "digit_limit": 0,
+      "exact_error_json_equal": true,
+      "runtime": "python312",
+      "source_sha256": "b903794d379880c8a348600485c47b6cb6a9dee4a84b1001f7cb347b2aa4ec12"
+    },
+    {
+      "case": "long-numeric-duplicate-key",
+      "digit_limit": 0,
+      "exact_error_json_equal": true,
+      "runtime": "python312",
+      "source_sha256": "f03308eb4a25ea4ac152e383dea725c53748e3a0d8d4767e11dcdc8c6770d1d7"
+    },
+    {
+      "case": "long-numeric-malformed-tail",
+      "digit_limit": 0,
+      "exact_error_json_equal": true,
+      "runtime": "python312",
+      "source_sha256": "7e5bb1f5a27a460b8fd0edc3f9f67a345f550e83fee9160bed2811fadf71916c"
+    },
+    {
+      "case": "long-numeric-leading-zero",
+      "digit_limit": 0,
+      "exact_error_json_equal": true,
+      "runtime": "python312",
+      "source_sha256": "50a34d7efd93ed1deedc753743de9326789fc6b7e42b93ea7f063ec5d97906f6"
+    },
+    {
+      "case": "long-numeric-exponent",
+      "digit_limit": 0,
+      "exact_error_json_equal": true,
+      "runtime": "python312",
+      "source_sha256": "ec0c500f255eb4ae16a7aaaf5f1412e148d47a8c30a48ca3f41c7db8a7d6593a"
+    },
+    {
+      "case": "long-numeric-late-record",
+      "digit_limit": 0,
+      "exact_error_json_equal": true,
+      "runtime": "python312",
+      "source_sha256": "06f680ccbd059ec679533440fe21909d0cf11ff3e93270e44cca9313cb252a8d"
+    },
+    {
+      "case": "long-numeric-notes",
+      "digit_limit": 640,
+      "exact_error_json_equal": true,
+      "runtime": "python313",
+      "source_sha256": "4ef6ebbb62c65a05cb848e5ba3f39ddacf8a58e7ba39c60b91104c886d1ff479"
+    },
+    {
+      "case": "long-numeric-negative",
+      "digit_limit": 640,
+      "exact_error_json_equal": true,
+      "runtime": "python313",
+      "source_sha256": "83bc1387d390118f7cfed4a6a34805874ecd3a264d1b6f4b7184d1944ac15834"
+    },
+    {
+      "case": "long-numeric-nonobject",
+      "digit_limit": 640,
+      "exact_error_json_equal": true,
+      "runtime": "python313",
+      "source_sha256": "3d980be60158306ff0525f4803ac3f409b2967720fa56d6b006b75b26eefa8ed"
+    },
+    {
+      "case": "long-numeric-unknown-field",
+      "digit_limit": 640,
+      "exact_error_json_equal": true,
+      "runtime": "python313",
+      "source_sha256": "cd82c7b660e5cafd9305f0833c0d91ee0546cd90624fdf5727a1c0853b5c2f0f"
+    },
+    {
+      "case": "long-numeric-missing-schema",
+      "digit_limit": 640,
+      "exact_error_json_equal": true,
+      "runtime": "python313",
+      "source_sha256": "b903794d379880c8a348600485c47b6cb6a9dee4a84b1001f7cb347b2aa4ec12"
+    },
+    {
+      "case": "long-numeric-duplicate-key",
+      "digit_limit": 640,
+      "exact_error_json_equal": true,
+      "runtime": "python313",
+      "source_sha256": "f03308eb4a25ea4ac152e383dea725c53748e3a0d8d4767e11dcdc8c6770d1d7"
+    },
+    {
+      "case": "long-numeric-malformed-tail",
+      "digit_limit": 640,
+      "exact_error_json_equal": true,
+      "runtime": "python313",
+      "source_sha256": "7e5bb1f5a27a460b8fd0edc3f9f67a345f550e83fee9160bed2811fadf71916c"
+    },
+    {
+      "case": "long-numeric-leading-zero",
+      "digit_limit": 640,
+      "exact_error_json_equal": true,
+      "runtime": "python313",
+      "source_sha256": "50a34d7efd93ed1deedc753743de9326789fc6b7e42b93ea7f063ec5d97906f6"
+    },
+    {
+      "case": "long-numeric-exponent",
+      "digit_limit": 640,
+      "exact_error_json_equal": true,
+      "runtime": "python313",
+      "source_sha256": "ec0c500f255eb4ae16a7aaaf5f1412e148d47a8c30a48ca3f41c7db8a7d6593a"
+    },
+    {
+      "case": "long-numeric-late-record",
+      "digit_limit": 640,
+      "exact_error_json_equal": true,
+      "runtime": "python313",
+      "source_sha256": "06f680ccbd059ec679533440fe21909d0cf11ff3e93270e44cca9313cb252a8d"
+    },
+    {
+      "case": "long-numeric-notes",
+      "digit_limit": 4300,
+      "exact_error_json_equal": true,
+      "runtime": "python313",
+      "source_sha256": "4ef6ebbb62c65a05cb848e5ba3f39ddacf8a58e7ba39c60b91104c886d1ff479"
+    },
+    {
+      "case": "long-numeric-negative",
+      "digit_limit": 4300,
+      "exact_error_json_equal": true,
+      "runtime": "python313",
+      "source_sha256": "83bc1387d390118f7cfed4a6a34805874ecd3a264d1b6f4b7184d1944ac15834"
+    },
+    {
+      "case": "long-numeric-nonobject",
+      "digit_limit": 4300,
+      "exact_error_json_equal": true,
+      "runtime": "python313",
+      "source_sha256": "3d980be60158306ff0525f4803ac3f409b2967720fa56d6b006b75b26eefa8ed"
+    },
+    {
+      "case": "long-numeric-unknown-field",
+      "digit_limit": 4300,
+      "exact_error_json_equal": true,
+      "runtime": "python313",
+      "source_sha256": "cd82c7b660e5cafd9305f0833c0d91ee0546cd90624fdf5727a1c0853b5c2f0f"
+    },
+    {
+      "case": "long-numeric-missing-schema",
+      "digit_limit": 4300,
+      "exact_error_json_equal": true,
+      "runtime": "python313",
+      "source_sha256": "b903794d379880c8a348600485c47b6cb6a9dee4a84b1001f7cb347b2aa4ec12"
+    },
+    {
+      "case": "long-numeric-duplicate-key",
+      "digit_limit": 4300,
+      "exact_error_json_equal": true,
+      "runtime": "python313",
+      "source_sha256": "f03308eb4a25ea4ac152e383dea725c53748e3a0d8d4767e11dcdc8c6770d1d7"
+    },
+    {
+      "case": "long-numeric-malformed-tail",
+      "digit_limit": 4300,
+      "exact_error_json_equal": true,
+      "runtime": "python313",
+      "source_sha256": "7e5bb1f5a27a460b8fd0edc3f9f67a345f550e83fee9160bed2811fadf71916c"
+    },
+    {
+      "case": "long-numeric-leading-zero",
+      "digit_limit": 4300,
+      "exact_error_json_equal": true,
+      "runtime": "python313",
+      "source_sha256": "50a34d7efd93ed1deedc753743de9326789fc6b7e42b93ea7f063ec5d97906f6"
+    },
+    {
+      "case": "long-numeric-exponent",
+      "digit_limit": 4300,
+      "exact_error_json_equal": true,
+      "runtime": "python313",
+      "source_sha256": "ec0c500f255eb4ae16a7aaaf5f1412e148d47a8c30a48ca3f41c7db8a7d6593a"
+    },
+    {
+      "case": "long-numeric-late-record",
+      "digit_limit": 4300,
+      "exact_error_json_equal": true,
+      "runtime": "python313",
+      "source_sha256": "06f680ccbd059ec679533440fe21909d0cf11ff3e93270e44cca9313cb252a8d"
+    },
+    {
+      "case": "long-numeric-notes",
+      "digit_limit": 0,
+      "exact_error_json_equal": true,
+      "runtime": "python313",
+      "source_sha256": "4ef6ebbb62c65a05cb848e5ba3f39ddacf8a58e7ba39c60b91104c886d1ff479"
+    },
+    {
+      "case": "long-numeric-negative",
+      "digit_limit": 0,
+      "exact_error_json_equal": true,
+      "runtime": "python313",
+      "source_sha256": "83bc1387d390118f7cfed4a6a34805874ecd3a264d1b6f4b7184d1944ac15834"
+    },
+    {
+      "case": "long-numeric-nonobject",
+      "digit_limit": 0,
+      "exact_error_json_equal": true,
+      "runtime": "python313",
+      "source_sha256": "3d980be60158306ff0525f4803ac3f409b2967720fa56d6b006b75b26eefa8ed"
+    },
+    {
+      "case": "long-numeric-unknown-field",
+      "digit_limit": 0,
+      "exact_error_json_equal": true,
+      "runtime": "python313",
+      "source_sha256": "cd82c7b660e5cafd9305f0833c0d91ee0546cd90624fdf5727a1c0853b5c2f0f"
+    },
+    {
+      "case": "long-numeric-missing-schema",
+      "digit_limit": 0,
+      "exact_error_json_equal": true,
+      "runtime": "python313",
+      "source_sha256": "b903794d379880c8a348600485c47b6cb6a9dee4a84b1001f7cb347b2aa4ec12"
+    },
+    {
+      "case": "long-numeric-duplicate-key",
+      "digit_limit": 0,
+      "exact_error_json_equal": true,
+      "runtime": "python313",
+      "source_sha256": "f03308eb4a25ea4ac152e383dea725c53748e3a0d8d4767e11dcdc8c6770d1d7"
+    },
+    {
+      "case": "long-numeric-malformed-tail",
+      "digit_limit": 0,
+      "exact_error_json_equal": true,
+      "runtime": "python313",
+      "source_sha256": "7e5bb1f5a27a460b8fd0edc3f9f67a345f550e83fee9160bed2811fadf71916c"
+    },
+    {
+      "case": "long-numeric-leading-zero",
+      "digit_limit": 0,
+      "exact_error_json_equal": true,
+      "runtime": "python313",
+      "source_sha256": "50a34d7efd93ed1deedc753743de9326789fc6b7e42b93ea7f063ec5d97906f6"
+    },
+    {
+      "case": "long-numeric-exponent",
+      "digit_limit": 0,
+      "exact_error_json_equal": true,
+      "runtime": "python313",
+      "source_sha256": "ec0c500f255eb4ae16a7aaaf5f1412e148d47a8c30a48ca3f41c7db8a7d6593a"
+    },
+    {
+      "case": "long-numeric-late-record",
+      "digit_limit": 0,
+      "exact_error_json_equal": true,
+      "runtime": "python313",
+      "source_sha256": "06f680ccbd059ec679533440fe21909d0cf11ff3e93270e44cca9313cb252a8d"
+    }
+  ],
+  "pre_fix_numeric_rejections": {
+    "python312": [
+      {
+        "case": "long-numeric-notes",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "4ef6ebbb62c65a05cb848e5ba3f39ddacf8a58e7ba39c60b91104c886d1ff479"
+      },
+      {
+        "case": "long-numeric-negative",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "83bc1387d390118f7cfed4a6a34805874ecd3a264d1b6f4b7184d1944ac15834"
+      },
+      {
+        "case": "long-numeric-nonobject",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "3d980be60158306ff0525f4803ac3f409b2967720fa56d6b006b75b26eefa8ed"
+      },
+      {
+        "case": "long-numeric-unknown-field",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "cd82c7b660e5cafd9305f0833c0d91ee0546cd90624fdf5727a1c0853b5c2f0f"
+      },
+      {
+        "case": "long-numeric-missing-schema",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "b903794d379880c8a348600485c47b6cb6a9dee4a84b1001f7cb347b2aa4ec12"
+      },
+      {
+        "case": "long-numeric-duplicate-key",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "f03308eb4a25ea4ac152e383dea725c53748e3a0d8d4767e11dcdc8c6770d1d7"
+      },
+      {
+        "case": "long-numeric-malformed-tail",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "7e5bb1f5a27a460b8fd0edc3f9f67a345f550e83fee9160bed2811fadf71916c"
+      },
+      {
+        "case": "long-numeric-leading-zero",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "50a34d7efd93ed1deedc753743de9326789fc6b7e42b93ea7f063ec5d97906f6"
+      },
+      {
+        "case": "long-numeric-exponent",
+        "error": {
+          "error": {
+            "code": "field_type",
+            "field": "notes",
+            "line": 1,
+            "message": "ELF-STRICT-1 requires string field values."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "ec0c500f255eb4ae16a7aaaf5f1412e148d47a8c30a48ca3f41c7db8a7d6593a"
+      },
+      {
+        "case": "long-numeric-late-record",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 2,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "06f680ccbd059ec679533440fe21909d0cf11ff3e93270e44cca9313cb252a8d"
+      },
+      {
+        "case": "schema_precedence",
+        "error": {
+          "error": {
+            "code": "schema_mismatch",
+            "field": "schema",
+            "line": 1,
+            "message": "The record schema must be ESF-2026-GEN-V3."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "f516273fc9dde28f49b98107d77c4bfd41073225d911218f1a1cfc44dac31506"
+      },
+      {
+        "case": "long-numeric-notes",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "4ef6ebbb62c65a05cb848e5ba3f39ddacf8a58e7ba39c60b91104c886d1ff479"
+      },
+      {
+        "case": "long-numeric-negative",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "83bc1387d390118f7cfed4a6a34805874ecd3a264d1b6f4b7184d1944ac15834"
+      },
+      {
+        "case": "long-numeric-nonobject",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "3d980be60158306ff0525f4803ac3f409b2967720fa56d6b006b75b26eefa8ed"
+      },
+      {
+        "case": "long-numeric-unknown-field",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "cd82c7b660e5cafd9305f0833c0d91ee0546cd90624fdf5727a1c0853b5c2f0f"
+      },
+      {
+        "case": "long-numeric-missing-schema",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "b903794d379880c8a348600485c47b6cb6a9dee4a84b1001f7cb347b2aa4ec12"
+      },
+      {
+        "case": "long-numeric-duplicate-key",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "f03308eb4a25ea4ac152e383dea725c53748e3a0d8d4767e11dcdc8c6770d1d7"
+      },
+      {
+        "case": "long-numeric-malformed-tail",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "7e5bb1f5a27a460b8fd0edc3f9f67a345f550e83fee9160bed2811fadf71916c"
+      },
+      {
+        "case": "long-numeric-leading-zero",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "50a34d7efd93ed1deedc753743de9326789fc6b7e42b93ea7f063ec5d97906f6"
+      },
+      {
+        "case": "long-numeric-exponent",
+        "error": {
+          "error": {
+            "code": "field_type",
+            "field": "notes",
+            "line": 1,
+            "message": "ELF-STRICT-1 requires string field values."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "ec0c500f255eb4ae16a7aaaf5f1412e148d47a8c30a48ca3f41c7db8a7d6593a"
+      },
+      {
+        "case": "long-numeric-late-record",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 2,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "06f680ccbd059ec679533440fe21909d0cf11ff3e93270e44cca9313cb252a8d"
+      },
+      {
+        "case": "schema_precedence",
+        "error": {
+          "error": {
+            "code": "schema_mismatch",
+            "field": "schema",
+            "line": 1,
+            "message": "The record schema must be ESF-2026-GEN-V3."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "f516273fc9dde28f49b98107d77c4bfd41073225d911218f1a1cfc44dac31506"
+      },
+      {
+        "case": "long-numeric-notes",
+        "error": {
+          "error": {
+            "code": "field_type",
+            "field": "notes",
+            "line": 1,
+            "message": "ELF-STRICT-1 requires string field values."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "4ef6ebbb62c65a05cb848e5ba3f39ddacf8a58e7ba39c60b91104c886d1ff479"
+      },
+      {
+        "case": "long-numeric-negative",
+        "error": {
+          "error": {
+            "code": "field_type",
+            "field": "notes",
+            "line": 1,
+            "message": "ELF-STRICT-1 requires string field values."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "83bc1387d390118f7cfed4a6a34805874ecd3a264d1b6f4b7184d1944ac15834"
+      },
+      {
+        "case": "long-numeric-nonobject",
+        "error": {
+          "error": {
+            "code": "not_object",
+            "line": 1,
+            "message": "Each record must be one JSON object."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "3d980be60158306ff0525f4803ac3f409b2967720fa56d6b006b75b26eefa8ed"
+      },
+      {
+        "case": "long-numeric-unknown-field",
+        "error": {
+          "error": {
+            "code": "unknown_field",
+            "line": 1,
+            "message": "The record contains a field unsupported by ELF-STRICT-1."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "cd82c7b660e5cafd9305f0833c0d91ee0546cd90624fdf5727a1c0853b5c2f0f"
+      },
+      {
+        "case": "long-numeric-missing-schema",
+        "error": {
+          "error": {
+            "code": "missing_field",
+            "field": "schema",
+            "line": 1,
+            "message": "A required record field is missing."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "b903794d379880c8a348600485c47b6cb6a9dee4a84b1001f7cb347b2aa4ec12"
+      },
+      {
+        "case": "long-numeric-duplicate-key",
+        "error": {
+          "error": {
+            "code": "duplicate_key",
+            "line": 1,
+            "message": "Repeated JSON object keys are not accepted."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "f03308eb4a25ea4ac152e383dea725c53748e3a0d8d4767e11dcdc8c6770d1d7"
+      },
+      {
+        "case": "long-numeric-malformed-tail",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "7e5bb1f5a27a460b8fd0edc3f9f67a345f550e83fee9160bed2811fadf71916c"
+      },
+      {
+        "case": "long-numeric-leading-zero",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "50a34d7efd93ed1deedc753743de9326789fc6b7e42b93ea7f063ec5d97906f6"
+      },
+      {
+        "case": "long-numeric-exponent",
+        "error": {
+          "error": {
+            "code": "field_type",
+            "field": "notes",
+            "line": 1,
+            "message": "ELF-STRICT-1 requires string field values."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "ec0c500f255eb4ae16a7aaaf5f1412e148d47a8c30a48ca3f41c7db8a7d6593a"
+      },
+      {
+        "case": "long-numeric-late-record",
+        "error": {
+          "error": {
+            "code": "field_type",
+            "field": "notes",
+            "line": 2,
+            "message": "ELF-STRICT-1 requires string field values."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "06f680ccbd059ec679533440fe21909d0cf11ff3e93270e44cca9313cb252a8d"
+      },
+      {
+        "case": "schema_precedence",
+        "error": {
+          "error": {
+            "code": "schema_mismatch",
+            "field": "schema",
+            "line": 1,
+            "message": "The record schema must be ESF-2026-GEN-V3."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "f516273fc9dde28f49b98107d77c4bfd41073225d911218f1a1cfc44dac31506"
+      }
+    ],
+    "python313": [
+      {
+        "case": "long-numeric-notes",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "4ef6ebbb62c65a05cb848e5ba3f39ddacf8a58e7ba39c60b91104c886d1ff479"
+      },
+      {
+        "case": "long-numeric-negative",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "83bc1387d390118f7cfed4a6a34805874ecd3a264d1b6f4b7184d1944ac15834"
+      },
+      {
+        "case": "long-numeric-nonobject",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "3d980be60158306ff0525f4803ac3f409b2967720fa56d6b006b75b26eefa8ed"
+      },
+      {
+        "case": "long-numeric-unknown-field",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "cd82c7b660e5cafd9305f0833c0d91ee0546cd90624fdf5727a1c0853b5c2f0f"
+      },
+      {
+        "case": "long-numeric-missing-schema",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "b903794d379880c8a348600485c47b6cb6a9dee4a84b1001f7cb347b2aa4ec12"
+      },
+      {
+        "case": "long-numeric-duplicate-key",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "f03308eb4a25ea4ac152e383dea725c53748e3a0d8d4767e11dcdc8c6770d1d7"
+      },
+      {
+        "case": "long-numeric-malformed-tail",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "7e5bb1f5a27a460b8fd0edc3f9f67a345f550e83fee9160bed2811fadf71916c"
+      },
+      {
+        "case": "long-numeric-leading-zero",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "50a34d7efd93ed1deedc753743de9326789fc6b7e42b93ea7f063ec5d97906f6"
+      },
+      {
+        "case": "long-numeric-exponent",
+        "error": {
+          "error": {
+            "code": "field_type",
+            "field": "notes",
+            "line": 1,
+            "message": "ELF-STRICT-1 requires string field values."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "ec0c500f255eb4ae16a7aaaf5f1412e148d47a8c30a48ca3f41c7db8a7d6593a"
+      },
+      {
+        "case": "long-numeric-late-record",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 2,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "06f680ccbd059ec679533440fe21909d0cf11ff3e93270e44cca9313cb252a8d"
+      },
+      {
+        "case": "schema_precedence",
+        "error": {
+          "error": {
+            "code": "schema_mismatch",
+            "field": "schema",
+            "line": 1,
+            "message": "The record schema must be ESF-2026-GEN-V3."
+          },
+          "ok": false
+        },
+        "limit": 640,
+        "source_sha256": "f516273fc9dde28f49b98107d77c4bfd41073225d911218f1a1cfc44dac31506"
+      },
+      {
+        "case": "long-numeric-notes",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "4ef6ebbb62c65a05cb848e5ba3f39ddacf8a58e7ba39c60b91104c886d1ff479"
+      },
+      {
+        "case": "long-numeric-negative",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "83bc1387d390118f7cfed4a6a34805874ecd3a264d1b6f4b7184d1944ac15834"
+      },
+      {
+        "case": "long-numeric-nonobject",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "3d980be60158306ff0525f4803ac3f409b2967720fa56d6b006b75b26eefa8ed"
+      },
+      {
+        "case": "long-numeric-unknown-field",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "cd82c7b660e5cafd9305f0833c0d91ee0546cd90624fdf5727a1c0853b5c2f0f"
+      },
+      {
+        "case": "long-numeric-missing-schema",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "b903794d379880c8a348600485c47b6cb6a9dee4a84b1001f7cb347b2aa4ec12"
+      },
+      {
+        "case": "long-numeric-duplicate-key",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "f03308eb4a25ea4ac152e383dea725c53748e3a0d8d4767e11dcdc8c6770d1d7"
+      },
+      {
+        "case": "long-numeric-malformed-tail",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "7e5bb1f5a27a460b8fd0edc3f9f67a345f550e83fee9160bed2811fadf71916c"
+      },
+      {
+        "case": "long-numeric-leading-zero",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "50a34d7efd93ed1deedc753743de9326789fc6b7e42b93ea7f063ec5d97906f6"
+      },
+      {
+        "case": "long-numeric-exponent",
+        "error": {
+          "error": {
+            "code": "field_type",
+            "field": "notes",
+            "line": 1,
+            "message": "ELF-STRICT-1 requires string field values."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "ec0c500f255eb4ae16a7aaaf5f1412e148d47a8c30a48ca3f41c7db8a7d6593a"
+      },
+      {
+        "case": "long-numeric-late-record",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 2,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "06f680ccbd059ec679533440fe21909d0cf11ff3e93270e44cca9313cb252a8d"
+      },
+      {
+        "case": "schema_precedence",
+        "error": {
+          "error": {
+            "code": "schema_mismatch",
+            "field": "schema",
+            "line": 1,
+            "message": "The record schema must be ESF-2026-GEN-V3."
+          },
+          "ok": false
+        },
+        "limit": 4300,
+        "source_sha256": "f516273fc9dde28f49b98107d77c4bfd41073225d911218f1a1cfc44dac31506"
+      },
+      {
+        "case": "long-numeric-notes",
+        "error": {
+          "error": {
+            "code": "field_type",
+            "field": "notes",
+            "line": 1,
+            "message": "ELF-STRICT-1 requires string field values."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "4ef6ebbb62c65a05cb848e5ba3f39ddacf8a58e7ba39c60b91104c886d1ff479"
+      },
+      {
+        "case": "long-numeric-negative",
+        "error": {
+          "error": {
+            "code": "field_type",
+            "field": "notes",
+            "line": 1,
+            "message": "ELF-STRICT-1 requires string field values."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "83bc1387d390118f7cfed4a6a34805874ecd3a264d1b6f4b7184d1944ac15834"
+      },
+      {
+        "case": "long-numeric-nonobject",
+        "error": {
+          "error": {
+            "code": "not_object",
+            "line": 1,
+            "message": "Each record must be one JSON object."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "3d980be60158306ff0525f4803ac3f409b2967720fa56d6b006b75b26eefa8ed"
+      },
+      {
+        "case": "long-numeric-unknown-field",
+        "error": {
+          "error": {
+            "code": "unknown_field",
+            "line": 1,
+            "message": "The record contains a field unsupported by ELF-STRICT-1."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "cd82c7b660e5cafd9305f0833c0d91ee0546cd90624fdf5727a1c0853b5c2f0f"
+      },
+      {
+        "case": "long-numeric-missing-schema",
+        "error": {
+          "error": {
+            "code": "missing_field",
+            "field": "schema",
+            "line": 1,
+            "message": "A required record field is missing."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "b903794d379880c8a348600485c47b6cb6a9dee4a84b1001f7cb347b2aa4ec12"
+      },
+      {
+        "case": "long-numeric-duplicate-key",
+        "error": {
+          "error": {
+            "code": "duplicate_key",
+            "line": 1,
+            "message": "Repeated JSON object keys are not accepted."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "f03308eb4a25ea4ac152e383dea725c53748e3a0d8d4767e11dcdc8c6770d1d7"
+      },
+      {
+        "case": "long-numeric-malformed-tail",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "7e5bb1f5a27a460b8fd0edc3f9f67a345f550e83fee9160bed2811fadf71916c"
+      },
+      {
+        "case": "long-numeric-leading-zero",
+        "error": {
+          "error": {
+            "code": "invalid_json",
+            "line": 1,
+            "message": "The record is not valid JSON."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "50a34d7efd93ed1deedc753743de9326789fc6b7e42b93ea7f063ec5d97906f6"
+      },
+      {
+        "case": "long-numeric-exponent",
+        "error": {
+          "error": {
+            "code": "field_type",
+            "field": "notes",
+            "line": 1,
+            "message": "ELF-STRICT-1 requires string field values."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "ec0c500f255eb4ae16a7aaaf5f1412e148d47a8c30a48ca3f41c7db8a7d6593a"
+      },
+      {
+        "case": "long-numeric-late-record",
+        "error": {
+          "error": {
+            "code": "field_type",
+            "field": "notes",
+            "line": 2,
+            "message": "ELF-STRICT-1 requires string field values."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "06f680ccbd059ec679533440fe21909d0cf11ff3e93270e44cca9313cb252a8d"
+      },
+      {
+        "case": "schema_precedence",
+        "error": {
+          "error": {
+            "code": "schema_mismatch",
+            "field": "schema",
+            "line": 1,
+            "message": "The record schema must be ESF-2026-GEN-V3."
+          },
+          "ok": false
+        },
+        "limit": 0,
+        "source_sha256": "f516273fc9dde28f49b98107d77c4bfd41073225d911218f1a1cfc44dac31506"
+      }
+    ]
+  },
+  "result": "PASS",
+  "runtimes": [
+    {
+      "label": "python312",
+      "version": "3.12.16"
+    },
+    {
+      "label": "python313",
+      "version": "3.13.5"
+    }
+  ],
+  "scope": "Synthetic local intake diagnostics and complete canonical/plan byte preservation; no source connector, source prose, bridge, Podman, journal dispatch or full native suite execution.",
+  "unchanged_go_binary": {
+    "bytes": 4686260,
+    "sha256": "bc647c80daede61453cca5a58b2ed8dac8e5d02c5346731c76b00b71586281ce"
+  },
+  "valid_input_canonical_or_plan_changes": false
+}

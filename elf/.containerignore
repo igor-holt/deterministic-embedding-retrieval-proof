@@ -1,0 +1,11 @@
+**
+!Containerfile
+!elf_protocol
+!elf_protocol/**
+!scripts
+scripts/**
+!scripts/elf_receiver.py
+!scripts/elf_notion_receiver.py
+**/__pycache__
+**/*.pyc
+**/*.pyo

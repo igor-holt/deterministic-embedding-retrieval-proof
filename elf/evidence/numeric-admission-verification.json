@@ -1,0 +1,1031 @@
+{
+  "accepted_real_capture_compatibility": {
+    "artifact_bytes": 145590804,
+    "artifact_count": 32,
+    "complete_artifact_bytes_equal": true,
+    "historical_artifacts_unchanged": true,
+    "input_bytes": 75273744,
+    "input_checkpoint": "raw008",
+    "input_entities": 19414,
+    "input_sha256": "37e4cd978da8070ad11efab8e918e651ff4ed7255cdc2daa19604afc71536718",
+    "new_builds": 1,
+    "new_performance_benchmark": false,
+    "new_typed_execution": false,
+    "part_count": 10,
+    "runtime": {
+      "machine": "x86_64",
+      "python": "3.12.16",
+      "system": "Linux"
+    }
+  },
+  "base_revision": "87e4ef62f476d592e45c735892ba29f9b0ce3732",
+  "complete_go_parity": {
+    "canonical_or_plan_mismatches": 0,
+    "cases": 297,
+    "corpus_sha256": "7bf3f59c527558d048c6444a0a0f4297fae773355acc8d8e358f76bc85df8c69",
+    "diagnostic_mismatches": 0,
+    "go_binary_bytes": 4686260,
+    "go_binary_sha256": "bc647c80daede61453cca5a58b2ed8dac8e5d02c5346731c76b00b71586281ce",
+    "go_source_changed": false,
+    "ok": true,
+    "plan_corpus_sha256": "df814e1f910fb455760dda2cdb49fdc99a73ae1e02b4b6ad62b183033c59b877",
+    "python_runtimes": 2,
+    "rejected": 183,
+    "valid": 114
+  },
+  "defined_lifecycle_statuses": [
+    "CRYSTALLINE"
+  ],
+  "documentation_files": [
+    {
+      "bytes": 13681,
+      "path": "elf/README.md",
+      "sha256": "d93543540fa7ebdd5b760ac4c48b11ddf02ec53467b1053b3639f3d77e6484e4"
+    },
+    {
+      "bytes": 7381,
+      "path": "elf/docs/CONFORMANCE.md",
+      "sha256": "fa986aa595cee40e5cf25898bbf87c5c733993a19dc9c943e94447060775fd36"
+    },
+    {
+      "bytes": 7095,
+      "path": "elf/docs/PODMAN.md",
+      "sha256": "46efccc100abfb3cc90185bc93056540dbadbb8ba16a50fc15474f7d68596646"
+    },
+    {
+      "bytes": 8423,
+      "path": "elf/docs/NUMERIC_ADMISSION.md",
+      "sha256": "1a8e366d9060719d62f8664ef1be3a2d6fb5977172490ec0fcfc527536dd0041"
+    }
+  ],
+  "evidence_files": [
+    {
+      "bytes": 11094,
+      "path": "evidence/numeric-admission/core-numeric-rejection/baseline-python312-regression.public.log",
+      "sha256": "965df7164efeecab087bc8e04b43c14c97566c751eff015efa53a45a04baa85c"
+    },
+    {
+      "bytes": 11178,
+      "path": "evidence/numeric-admission/core-numeric-rejection/baseline-python313-regression.public.log",
+      "sha256": "dea5ff44934fcd9baf9aa7c216faf6cf6a81f2ae6823662836eb4814d2154e05"
+    },
+    {
+      "bytes": 98,
+      "path": "evidence/numeric-admission/core-numeric-rejection/candidate-python312-regression.log",
+      "sha256": "d0bbd3fb4fcf80c9cbf5ce59bf4ce44bb927e9e40a6269d0b33dc8c4a94c4755"
+    },
+    {
+      "bytes": 98,
+      "path": "evidence/numeric-admission/core-numeric-rejection/candidate-python313-regression.log",
+      "sha256": "9f75add94930d82f86f40553d972627172fa9fcad2415eaa9947d6de3d460011"
+    },
+    {
+      "bytes": 7396,
+      "path": "evidence/numeric-admission/core-numeric-rejection/candidate.patch",
+      "sha256": "527286921b3188d970cd1dcb120ae7a78ced28726c65de9d8cafb949ff8ba32f"
+    },
+    {
+      "bytes": 74404,
+      "path": "evidence/numeric-admission/core-numeric-rejection/focused-verification.json",
+      "sha256": "19b858821c32de3865010a108d7e4bc4c06c31c72d6b4194665d36a6e6dd82be"
+    },
+    {
+      "bytes": 1197,
+      "path": "evidence/numeric-admission/core-numeric-rejection/numeric-sink-assessment.json",
+      "sha256": "f839175ee72ae8702e1329172e2d4f23b4beadba136e9bd2488cc348ee898351"
+    },
+    {
+      "bytes": 3599,
+      "path": "evidence/numeric-admission/core-numeric-rejection/regression.public.json",
+      "sha256": "40e35d5755756cde9e5f82c270dbecd1e72f0c4f412a3f303e27185c033efff1"
+    },
+    {
+      "bytes": 2590,
+      "path": "evidence/numeric-admission/core-numeric-rejection/source-binding.json",
+      "sha256": "427271562da3032f9473ca6e9bc238183d04583b2d9fdf51f9b34d192fdb32dc"
+    },
+    {
+      "bytes": 12485,
+      "path": "evidence/numeric-admission/final-python312-native.json",
+      "sha256": "1ed8e3afadec2744264b7b21085da0598698122f3f66cbb6da980e98950ed9ef"
+    },
+    {
+      "bytes": 48129,
+      "path": "evidence/numeric-admission/final-python312-native.stderr",
+      "sha256": "532cb3db6a995eef4082c400f8516752358c56c5733a46ca7e5015829ce07368"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/numeric-admission/final-python312-native.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 12482,
+      "path": "evidence/numeric-admission/final-python313-native.json",
+      "sha256": "969dccf7256fbc5f0e2c475d3e9e2578592a2c6a947f15405c066f8723b4c03c"
+    },
+    {
+      "bytes": 48129,
+      "path": "evidence/numeric-admission/final-python313-native.stderr",
+      "sha256": "409cf33db6b7ca72324845f11b9a8c109a6a0bf4cb984c661a442f0f1a337ad1"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/numeric-admission/final-python313-native.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 11836,
+      "path": "evidence/numeric-admission/final-source-inventory.json",
+      "sha256": "eb2487e6e08c1467537ad9c186e2ee58322d58118886300ae052aebbbe86469d"
+    },
+    {
+      "bytes": 8368,
+      "path": "evidence/numeric-admission/podman-info-numeric/candidate.patch",
+      "sha256": "6659ca86b455bea1fcd5e1a110b14b07f3fb27b0b149ce4b7700cb9859f25512"
+    },
+    {
+      "bytes": 101,
+      "path": "evidence/numeric-admission/podman-info-numeric/python312-targeted.log",
+      "sha256": "8eae2b9341a0dcb125032f79cad90f202e4eb531cdb3380fe7f24c8dd0b7dda6"
+    },
+    {
+      "bytes": 101,
+      "path": "evidence/numeric-admission/podman-info-numeric/python313-targeted.log",
+      "sha256": "8eae2b9341a0dcb125032f79cad90f202e4eb531cdb3380fe7f24c8dd0b7dda6"
+    },
+    {
+      "bytes": 2943,
+      "path": "evidence/numeric-admission/podman-info-numeric/verification.json",
+      "sha256": "48baf331329f5ebde0fc581a237a29e74e4625bd7b56bd68c8fcf214c568bfcf"
+    },
+    {
+      "bytes": 296,
+      "path": "evidence/numeric-admission/python312-exact-go-parity.stdout",
+      "sha256": "02e5830c25e1bcc5bd85973e3370cc0daf8a88e4569c941bf92903f9ff465e2a"
+    },
+    {
+      "bytes": 345,
+      "path": "evidence/numeric-admission/python312-golden.stdout",
+      "sha256": "8306b659dad5912f7d38b254e485b62731bbd124d2ad9d32c9906d5af00b06a5"
+    },
+    {
+      "bytes": 17620,
+      "path": "evidence/numeric-admission/python312-typed-synthetic.stdout",
+      "sha256": "998bbbf368c3ff423804c4ba3e425b3879aa99e5f2ae4aeae4415072668118cd"
+    },
+    {
+      "bytes": 296,
+      "path": "evidence/numeric-admission/python313-exact-go-parity.stdout",
+      "sha256": "02e5830c25e1bcc5bd85973e3370cc0daf8a88e4569c941bf92903f9ff465e2a"
+    },
+    {
+      "bytes": 345,
+      "path": "evidence/numeric-admission/python313-golden.stdout",
+      "sha256": "8306b659dad5912f7d38b254e485b62731bbd124d2ad9d32c9906d5af00b06a5"
+    },
+    {
+      "bytes": 17617,
+      "path": "evidence/numeric-admission/python313-typed-synthetic.stdout",
+      "sha256": "22fa27750c04882cfbe8cc04aadc713a8d331eea38f4c2a7566a9369089cf2c1"
+    },
+    {
+      "bytes": 6848,
+      "path": "evidence/numeric-admission/raw008-capture-compatibility.json",
+      "sha256": "974321095184bd2e91345df6642f0b972d653c8e940798b73666c63713e5c241"
+    },
+    {
+      "bytes": 1193,
+      "path": "evidence/numeric-admission/typed-synthetic-comparison.json",
+      "sha256": "17fd3bd44016a43f9bd2ecc2eee60ae91a664e984a4dc60af7d2f4d66a69b94a"
+    }
+  ],
+  "execution_provenance": {
+    "final_full_suite_source": "Combined seven-file implementation/test/profile change with 68 frozen native inputs.",
+    "prior_core_only_full_suite_tests": 306,
+    "reused_go_and_typed_reports_reason": "Those reports ran after the core fix and before the host-only probe follow-up. Their complete fixed runtime/code inventories remain identical in the final combined source.",
+    "reviewers": "Subagent reproduced and implemented isolated fixes; root reviewed both patches, independently ran final suites and broad parity, reconstructed typed comparison, verified source identities and performed the full real-capture artifact comparison."
+  },
+  "fixes": [
+    {
+      "admission_bypass_claimed": false,
+      "after": "Numeric syntax is checked without conversion; existing ordered whole-record validation selects the diagnostic. Accepted strings and manifest order are unchanged.",
+      "before": "Unsupported integer conversion changed rejection diagnostics with the process decimal-digit setting. Every demonstrated invalid manifest already rejected.",
+      "surface": "ELF-STRICT-1"
+    },
+    {
+      "actual_podman_execution_verified": false,
+      "after": "Unrelated numeric tokens are not converted; only exact literal boolean flags authorize eligibility. Invalid JSON and nonstandard constants use RunnerError.",
+      "before": "Unused large integers changed eligibility or raised uncaught ValueError with the process decimal-digit setting.",
+      "existing_duplicate_key_handling_changed": false,
+      "surface": "native Podman info"
+    }
+  ],
+  "focused_core": {
+    "baseline_regression_detected_per_runtime": true,
+    "candidate_regression_passed_per_runtime": true,
+    "digit_limits": [
+      640,
+      4300,
+      0
+    ],
+    "exact_error_json_comparisons": 60,
+    "go_process_results_used": 10,
+    "numeric_cases": 10,
+    "runtimes": 2,
+    "valid_byte_preservation_cases_per_runtime": 3
+  },
+  "focused_native_probe": {
+    "actual_probe_subprocesses": 0,
+    "mocked_eligible_cases_per_runtime": 12,
+    "mocked_engine_failure_cases_per_runtime": 3,
+    "mocked_rejected_cases_per_runtime": 45,
+    "new_test_methods": 3,
+    "runtimes": 2
+  },
+  "frozen_final_native_inputs": [
+    {
+      "bytes": 159,
+      "path": "elf/.containerignore",
+      "sha256": "720d0602fb86cc2de766771eb8c202aca8221786864cf1175da180eb97d0ec7a"
+    },
+    {
+      "bytes": 230,
+      "path": "elf/.gitattributes",
+      "sha256": "cdd28aecb76d061b348fea460cd9e254be2e872d57677aea3c31d2e2fd0b03c8"
+    },
+    {
+      "bytes": 45,
+      "path": "elf/.gitignore",
+      "sha256": "d3a75beb8d59de5bce56ba4ebf7acda38294ec81ebe0ad52a939a18a5b0e3364"
+    },
+    {
+      "bytes": 516,
+      "path": "elf/Containerfile",
+      "sha256": "514794ce9021019988a6c3141229982911a1563c2c2fa703c4ba17b3fbf37f71"
+    },
+    {
+      "bytes": 1018,
+      "path": "elf/elf_protocol/__init__.py",
+      "sha256": "b0dbed11bf00dac6560a893642ccef613d2d521e12da7edeefcb77b511bbf2f7"
+    },
+    {
+      "bytes": 3637,
+      "path": "elf/elf_protocol/__main__.py",
+      "sha256": "5cf68ae8458fa68029a0863b7769c6194f8ae33597171bf896a11e6bb438cd94"
+    },
+    {
+      "bytes": 14981,
+      "path": "elf/elf_protocol/core.py",
+      "sha256": "48401bfdc08026cc9b9eb3bd79db7907c95a42b92ea3e4466d0c4941dd963b17"
+    },
+    {
+      "bytes": 16832,
+      "path": "elf/elf_protocol/notion_capture_set.py",
+      "sha256": "56d6dffb49a4c01508bafedfc34a3b345ebf24fa1e7d81f1342e3d3cafa49101"
+    },
+    {
+      "bytes": 19318,
+      "path": "elf/elf_protocol/notion_receiver.py",
+      "sha256": "0f70320748f70d36a3aa16ec864ec8bf82dcdc6b1cde25892d0b32a2a00478ec"
+    },
+    {
+      "bytes": 18630,
+      "path": "elf/elf_protocol/notion_snapshot.py",
+      "sha256": "0416d4dbd7bff246ce0581ee33269cc26a8b29969c1f519f28a3a5be7c772321"
+    },
+    {
+      "bytes": 19499,
+      "path": "elf/elf_protocol/receiver.py",
+      "sha256": "5455722d2f3b1f4fa5e805658aefcdaf43c07cddd2b0a42749fd547d5e0c53d7"
+    },
+    {
+      "bytes": 1193,
+      "path": "elf/elf_protocol/receiver_adapters.py",
+      "sha256": "01a91be04b2365fb0e4786337c685c0fbd8c214a5a45e15d202aa5d29a152bf9"
+    },
+    {
+      "bytes": 1063,
+      "path": "elf/elf_protocol/receiver_identity.py",
+      "sha256": "dcecf76759ab3d73c547cc75ec3ecaf35841a29b05c4101d259e9bd0b64e7c47"
+    },
+    {
+      "bytes": 24428,
+      "path": "elf/elf_protocol/receiver_journal.py",
+      "sha256": "37b5392dea8ea5d3fae08f365c0ce2a56e485ab89ffe3b3c2a4596ccd718d5af"
+    },
+    {
+      "bytes": 624,
+      "path": "elf/examples/conformance.jsonl",
+      "sha256": "fe8c93464e609be5d18d05b75f8ae27f4ede4f5e96cc791a8dc74dc273660b94"
+    },
+    {
+      "bytes": 1290,
+      "path": "elf/examples/notion-receiver-blocked.snapshot.json",
+      "sha256": "1a16f919a89e236c52264315a0b370721de017489583b1e5ccc4b3a6a5986972"
+    },
+    {
+      "bytes": 1686,
+      "path": "elf/examples/notion-synthetic.capture-source.json",
+      "sha256": "2e8bfb9449cae2607a2a756a2cd352c008c3430653b1b2cafd0860d9e9dfbaa6"
+    },
+    {
+      "bytes": 1632,
+      "path": "elf/examples/notion-synthetic.snapshot.json",
+      "sha256": "382d1b96e7b84ae333511df752f980e5f436dbe09470122c976e1ea5132287fe"
+    },
+    {
+      "bytes": 33,
+      "path": "elf/examples/receiver/artifact.txt",
+      "sha256": "ea37d7f3f293d7755baa399252c4636e9cceae0e745b2ebfb8d3f6bf83d9fdb2"
+    },
+    {
+      "bytes": 33,
+      "path": "elf/examples/receiver/expected.txt",
+      "sha256": "ea37d7f3f293d7755baa399252c4636e9cceae0e745b2ebfb8d3f6bf83d9fdb2"
+    },
+    {
+      "bytes": 746,
+      "path": "elf/examples/receiver/manifest.jsonl",
+      "sha256": "0a99268a658fa20406f114d8c16dcb173be0e0763082f08ad52238d00d53de36"
+    },
+    {
+      "bytes": 40,
+      "path": "elf/go/.gitignore",
+      "sha256": "11f2038e44fe673748fe53c6100b266c2b7cdab05e8cc53ba55d8b92385f9445"
+    },
+    {
+      "bytes": 2444,
+      "path": "elf/go/canonical.go",
+      "sha256": "f4a12d35cbcacb7fc808d380a74c7b99b096a524bf038e1b8efc602230b15873"
+    },
+    {
+      "bytes": 8159,
+      "path": "elf/go/check_python_parity.py",
+      "sha256": "c2a57fd0fee6dd7c6b4df94cd74ef48f841796833493a6a77dc4bd4f1efb3f75"
+    },
+    {
+      "bytes": 3804,
+      "path": "elf/go/cmd/elf/main.go",
+      "sha256": "2c56b25ef07ba79f00f0c2da54d9fdfeeac4b6c39e06da0deef2426e1c0ca8a7"
+    },
+    {
+      "bytes": 4045,
+      "path": "elf/go/cmd/elf/main_test.go",
+      "sha256": "d9e7b2dd3d3fbc9dfe98a69fa0bd3aa3c42a36e7a25417058a57f29bb1cc4d01"
+    },
+    {
+      "bytes": 12931,
+      "path": "elf/go/elf.go",
+      "sha256": "aace7b6074eab0a5560f71ccf9418cee95087ecfaf3fb5b689b18c6cba158ab8"
+    },
+    {
+      "bytes": 12439,
+      "path": "elf/go/elf_test.go",
+      "sha256": "fb2bac516f00a9ae46730650dd530d1ce7df254adea524d339d2b3a3179034a5"
+    },
+    {
+      "bytes": 35,
+      "path": "elf/go/go.mod",
+      "sha256": "9848441aa3764094d3d323c522d8935da995981174df21e92f2a841e777a4caf"
+    },
+    {
+      "bytes": 6901,
+      "path": "elf/go/json_parse.go",
+      "sha256": "15edc75db7367e996a1f90f70ecd9e2243958db41b11987ae063de169e0746e8"
+    },
+    {
+      "bytes": 1358,
+      "path": "elf/schemas/esf-2026-gen-v3.strict.schema.json",
+      "sha256": "0b4df11ea275aa7a3f5a01ccb45431f9886893ff7511b7230dce12db15e055f6"
+    },
+    {
+      "bytes": 13315,
+      "path": "elf/scripts/benchmark_notion.py",
+      "sha256": "5e19c449d0d00f62c09518a1099b2c98f6af03ace9769fdf7bc7ad00bb91bb99"
+    },
+    {
+      "bytes": 7502,
+      "path": "elf/scripts/benchmark_notion_set.py",
+      "sha256": "cd35dee3617aff4b95acfb30081a6bbc65b8953e04924183825d1bcd3708df24"
+    },
+    {
+      "bytes": 14520,
+      "path": "elf/scripts/benchmark_replay.py",
+      "sha256": "81bf28a690a6e76d486ce0142489a1115c591b2b2a993ceb6021bf4253b7a7df"
+    },
+    {
+      "bytes": 11682,
+      "path": "elf/scripts/check_go_parity.py",
+      "sha256": "08722914c8e46c5f08ea8204b6c1db85b1080e9d3bcaf360a380ef74a2edca21"
+    },
+    {
+      "bytes": 2239,
+      "path": "elf/scripts/check_golden.mjs",
+      "sha256": "f5636c04a20b56a509afa022a58c48e27e58647afd4cff899dca539e31d5900f"
+    },
+    {
+      "bytes": 1614,
+      "path": "elf/scripts/check_golden.py",
+      "sha256": "5b5bebd94bc8a9c88750e26313be54e07cfa16dc41bdb5d64c5dc14c3c532cbb"
+    },
+    {
+      "bytes": 7309,
+      "path": "elf/scripts/check_notion_receiver.py",
+      "sha256": "7446305f55c715cbfa7060132395a06e7f01856084822a0ac0a332219e980256"
+    },
+    {
+      "bytes": 11147,
+      "path": "elf/scripts/check_receiver_boundaries.py",
+      "sha256": "88d72e7c29239acf06bc574f5754923349da4d2f2f4e4a38f4fb0338b6fab06b"
+    },
+    {
+      "bytes": 6901,
+      "path": "elf/scripts/elf_notion_receiver.py",
+      "sha256": "c7d098e6867b77392af45f5083c3c222c189ac1afa2f848da93e60103ca854be"
+    },
+    {
+      "bytes": 8015,
+      "path": "elf/scripts/elf_receiver.py",
+      "sha256": "9638cea6e306689c63928962d6e9194bcc2787a5e97536928a1f630bcbdf772a"
+    },
+    {
+      "bytes": 28794,
+      "path": "elf/scripts/podman.py",
+      "sha256": "94d00ec0bd9dcaa741a79303d5216b18b67ff730f203e9181e87f36c44c293a7"
+    },
+    {
+      "bytes": 13968,
+      "path": "elf/scripts/run_notion_receiver_checkpoint004.py",
+      "sha256": "fe6a176941acc08709615918e3482ec8bfd32350392713c943f3f82c2af32e74"
+    },
+    {
+      "bytes": 15204,
+      "path": "elf/scripts/verify_fresh_embeddings.py",
+      "sha256": "9d25a68a948aec6d87d1eb38d1352b10c87481e781f6090cbe5fe9fd6ff4a78d"
+    },
+    {
+      "bytes": 20861,
+      "path": "elf/scripts/verify_hf_archive.py",
+      "sha256": "c7b38ab20b81f79ec8adf435caf9583065a0eddcd8a42775b205db1c7e86f7e6"
+    },
+    {
+      "bytes": 624,
+      "path": "elf/tests/golden/conformance.canonical.jsonl",
+      "sha256": "8880c198d19ffb61e81321018c5274b63d8819124240737bf276eaba89848f70"
+    },
+    {
+      "bytes": 319,
+      "path": "elf/tests/golden/conformance.hashes.json",
+      "sha256": "a09eedda5f4a753f1323ea36badecaa8cc64cd6a6a25457c038752452ef65c7d"
+    },
+    {
+      "bytes": 1350,
+      "path": "elf/tests/golden/conformance.plan.json",
+      "sha256": "25c5d7991393238d6adeec2078986763a492b124dcc961ba93b6f380d8c662e7"
+    },
+    {
+      "bytes": 989,
+      "path": "elf/tests/notion_receiver_process_worker.py",
+      "sha256": "394eca07711e07955115620892305ed370e0c85b83d3f6a567b49be6ddb4117a"
+    },
+    {
+      "bytes": 2506,
+      "path": "elf/tests/notion_receiver_support.py",
+      "sha256": "7a8dc4047196da6a63934bcf05fe13d2fb3434441a6f7488be8e92292d175bd1"
+    },
+    {
+      "bytes": 2331,
+      "path": "elf/tests/receiver_process_worker.py",
+      "sha256": "db338932d99e271adcf645d5bb30d97b8a79a4400f51b69ba49e3810bde6af4a"
+    },
+    {
+      "bytes": 2629,
+      "path": "elf/tests/receiver_support.py",
+      "sha256": "d5443a11c3e105ec1d71c48ffb5895b03025f6c6df15fedea71f3a436b3d4158"
+    },
+    {
+      "bytes": 16023,
+      "path": "elf/tests/test_adversarial.py",
+      "sha256": "4555be59dad829701613c55cc7971419c6e8ce7ea382d1322f375822fff8c352"
+    },
+    {
+      "bytes": 10235,
+      "path": "elf/tests/test_benchmark_notion.py",
+      "sha256": "6edde825392a2e843035c99460aaea6533d80829ab4df23ce967f70e9f0cd372"
+    },
+    {
+      "bytes": 4713,
+      "path": "elf/tests/test_benchmark_notion_set.py",
+      "sha256": "39d47aa7b792f45545ef63cca1b43d4f0df46f7cdd1590d182fbe070047ae810"
+    },
+    {
+      "bytes": 6082,
+      "path": "elf/tests/test_benchmark_replay.py",
+      "sha256": "7d7a5932762f8e41373d8ec6ae370b199b36376a20598dd5a618da9d365649a2"
+    },
+    {
+      "bytes": 19862,
+      "path": "elf/tests/test_core.py",
+      "sha256": "d627274ad03a4268986d32c6ed7c6fada3efeb36a9699489abda7b4dd2ed6ae0"
+    },
+    {
+      "bytes": 10291,
+      "path": "elf/tests/test_fresh_embeddings.py",
+      "sha256": "d58bd531218790e02cdea6eed2d930210e1e1413da1f655e827a2606be13bc2f"
+    },
+    {
+      "bytes": 12607,
+      "path": "elf/tests/test_hf_archive.py",
+      "sha256": "3d828e0a8d827c0fece817930b51e00ba8f303843d8564c7648932ccacb046e2"
+    },
+    {
+      "bytes": 15596,
+      "path": "elf/tests/test_notion_capture_set.py",
+      "sha256": "b7e1b93e34656287ecbefde213c13302cb4079456105b84f5cc99ca17454687f"
+    },
+    {
+      "bytes": 20611,
+      "path": "elf/tests/test_notion_receiver.py",
+      "sha256": "0354e0470a6d2c10a35afc910532b51141812b072f90ae0df5036e6e89667a51"
+    },
+    {
+      "bytes": 10558,
+      "path": "elf/tests/test_notion_receiver_cli.py",
+      "sha256": "c5f5a20df75dd0a70701ccacf2943c0f69d8d7861f3e1bf4d0553fc2c5957b20"
+    },
+    {
+      "bytes": 6506,
+      "path": "elf/tests/test_notion_resource_bounds.py",
+      "sha256": "ecb286969ed8a7d99ac7fa9552ba3bb2917ae08deb4154aadeb00cd0d7f40f20"
+    },
+    {
+      "bytes": 12309,
+      "path": "elf/tests/test_notion_snapshot.py",
+      "sha256": "4ae1b33b43b3f0e391d27c1bcd58bd9240a64ace7a6d8e279c0e789795f4d558"
+    },
+    {
+      "bytes": 34843,
+      "path": "elf/tests/test_podman_receiver.py",
+      "sha256": "a85908e108603467298c63c8d110eb65d83030eaff8bb81077fa696fc668800d"
+    },
+    {
+      "bytes": 11793,
+      "path": "elf/tests/test_receiver.py",
+      "sha256": "0f71bc05375089fba61bed43e6f8c25e9200b20d8a4f6a7513bb1601acd6a6e7"
+    },
+    {
+      "bytes": 8433,
+      "path": "elf/tests/test_receiver_cli.py",
+      "sha256": "03b388034487ec7eac28a1bff0c930f6f5915b7b2f4114dd76c44e47a0d1fb26"
+    },
+    {
+      "bytes": 21034,
+      "path": "elf/tests/test_receiver_journal.py",
+      "sha256": "47193e1a3678c331f2774acc897d972588dc63669ffcb3a7a68396ee8bbcaf21"
+    }
+  ],
+  "historical_evidence": {
+    "count": 53,
+    "files": [
+      {
+        "bytes": 7141,
+        "path": "elf/evidence/capture-reuse-comparison.json",
+        "sha256": "f0c75b1455e9b38a93ea76add7e49e8fdc03d0de568c1dcc1fee3f654ba1312a"
+      },
+      {
+        "bytes": 2477,
+        "path": "elf/evidence/capture-reuse-python-3.12.json",
+        "sha256": "33abc602b3d5dca3c8b191f84b69dc72bdcd609023ef35cbdf8103f25518f48f"
+      },
+      {
+        "bytes": 2478,
+        "path": "elf/evidence/capture-reuse-python-3.13.json",
+        "sha256": "5715d01c76990d646034eab80f84479897f8d7ccf8425865a6f38fefe6af9915"
+      },
+      {
+        "bytes": 2479,
+        "path": "elf/evidence/capture-set-hardened-python-3.12.json",
+        "sha256": "0a8298710ecb0570b49361690fef10ccb0930424869a16afe89c10af0d9abeb3"
+      },
+      {
+        "bytes": 2480,
+        "path": "elf/evidence/capture-set-hardened-python-3.13.json",
+        "sha256": "9532a9e2328e2358a11033949c70f635388a3a9d7a297100aecc2aaa99a3ce86"
+      },
+      {
+        "bytes": 2481,
+        "path": "elf/evidence/capture-set-replay-python-3.12.json",
+        "sha256": "0fedd9a70819a89c3c80d89d834ea6b7d47fb8e90681e312ae3a8da1c0215bff"
+      },
+      {
+        "bytes": 2480,
+        "path": "elf/evidence/capture-set-replay-python-3.13.json",
+        "sha256": "80a51a77d98e0ab0ca01516a9d969b20d82baa995b527eca5b60dff2f748e68e"
+      },
+      {
+        "bytes": 2873,
+        "path": "elf/evidence/capture-set-verification.json",
+        "sha256": "527076dcdee633c7fef2ee7c208617d0ba11ff5894b7485c511d6661c19d4395"
+      },
+      {
+        "bytes": 4444,
+        "path": "elf/evidence/external/fresh-inference-macos-3.12.json",
+        "sha256": "86f9760c10066dbf7f7a5fd2ca2042d330b89adaf9b9f34f74fc31e8d9fa27f4"
+      },
+      {
+        "bytes": 4438,
+        "path": "elf/evidence/external/fresh-inference-macos-3.13.json",
+        "sha256": "f70b46024341cf94ca7d13a95d2b49597366732c487ee06af0f6c0db243de2d7"
+      },
+      {
+        "bytes": 914,
+        "path": "elf/evidence/fresh-inference-boundary-review.json",
+        "sha256": "57733445c7e5be9d5cb50e8c9d9ac62c114ce0db73672563233b0fb268f8f3ed"
+      },
+      {
+        "bytes": 3868,
+        "path": "elf/evidence/fresh-inference-negative-controls.json",
+        "sha256": "ede8533e6cf609252f1aa12f06b3babb86aa3f7c027615aa12e45e75302b7e14"
+      },
+      {
+        "bytes": 6047,
+        "path": "elf/evidence/fresh-inference-python-3.12.json",
+        "sha256": "deba38ab17ee2390f9afa265096c8dbc13ad83517cc2bf0aeceb52d8ac102fc5"
+      },
+      {
+        "bytes": 6045,
+        "path": "elf/evidence/fresh-inference-python-3.13.json",
+        "sha256": "cb22a6b91b08929cc15240705812146f7afc8dc87a93ca53923ce9a0c0f8a4f3"
+      },
+      {
+        "bytes": 6323,
+        "path": "elf/evidence/fresh-reuse-verification.json",
+        "sha256": "f82c06c022877ce6ca41e08a44d4a9883f2fed00f965adb320cd33e7c9a610ad"
+      },
+      {
+        "bytes": 1666,
+        "path": "elf/evidence/hf-archive-verification.json",
+        "sha256": "990f34ac9bacef61a1412cd4703a968811b4072ddc889cba219a1fa1cacf82f6"
+      },
+      {
+        "bytes": 972,
+        "path": "elf/evidence/local-integration-verification.json",
+        "sha256": "83811fba9a6dfdf5bd15c62feaaf56370cd5fa2ad89ab46d7f0cf603811320e0"
+      },
+      {
+        "bytes": 2389,
+        "path": "elf/evidence/notion-capture-003-audit.json",
+        "sha256": "2e6f0ceddd943525bf921358593e1646dbb2086bfd17c7923cf153152159b10d"
+      },
+      {
+        "bytes": 3029,
+        "path": "elf/evidence/notion-capture-003-cross-language.json",
+        "sha256": "23f3f5ae91b18b95d4dd285161e62fb1808fc31d40c279f4508149cd5a566c27"
+      },
+      {
+        "bytes": 4153,
+        "path": "elf/evidence/notion-capture-003-python-3.12.json",
+        "sha256": "2769b5493a1f6ca1d27319545dacf821e6e50340478d26d190f1c1d29915db95"
+      },
+      {
+        "bytes": 4152,
+        "path": "elf/evidence/notion-capture-003-python-3.13.json",
+        "sha256": "c1fa1ebb15ff8a07f7ca3cc0142ad4cd190b2b27e9de21bdd96a5e35a5111755"
+      },
+      {
+        "bytes": 2415,
+        "path": "elf/evidence/notion-capture-004-audit.json",
+        "sha256": "35f89d4b1354cb78a79da857edff788efd480069e226beef828b816bed22150b"
+      },
+      {
+        "bytes": 3777,
+        "path": "elf/evidence/notion-capture-004-cross-language.json",
+        "sha256": "ce72a1dfc044f7bf01f6bb5fda96fc6fd2a365a39678f7659f204eebb96cb4a6"
+      },
+      {
+        "bytes": 4920,
+        "path": "elf/evidence/notion-capture-004-python-3.12.json",
+        "sha256": "648da69ac08803acf1b85ac5c2cda6ef3b34b99302c10547e839c3bd0eb9e4e6"
+      },
+      {
+        "bytes": 4919,
+        "path": "elf/evidence/notion-capture-004-python-3.13.json",
+        "sha256": "1154368a1781547e80c1d2fd85ac1f0f6856fac7cbf659f57887d7407cf3214f"
+      },
+      {
+        "bytes": 4311,
+        "path": "elf/evidence/notion-receiver-capture-004-comparison.json",
+        "sha256": "44e766d94d9c6039556fa668b8fd23dbfbffe69d441c116864630567ff2032b1"
+      },
+      {
+        "bytes": 6200,
+        "path": "elf/evidence/notion-receiver-capture-004-independent-review.json",
+        "sha256": "e010dd2d28750bc5efed641ec6dabf703edc7765932207ea363214b8a72d5a4e"
+      },
+      {
+        "bytes": 5216,
+        "path": "elf/evidence/notion-receiver-capture-004-python-3.12.json",
+        "sha256": "87a52ef7538f6db0922daa64484489eef8ea44fb4520dcc3df1ac5e62dcb58ad"
+      },
+      {
+        "bytes": 5214,
+        "path": "elf/evidence/notion-receiver-capture-004-python-3.13.json",
+        "sha256": "acfc614d43ddb67663521c1522a40c8f70bd8fe39fb973064ef22ba532da562a"
+      },
+      {
+        "bytes": 5405,
+        "path": "elf/evidence/notion-receiver-implementation-independent-review.json",
+        "sha256": "d635af92c6ab912d94ca47cf0e7db98fe420594bb4dc879cac61b2f8d8fbcfc4"
+      },
+      {
+        "bytes": 17620,
+        "path": "elf/evidence/notion-receiver-python-3.12.json",
+        "sha256": "a4f82f35ddc5ce12afc6f879cbdc2a2aa7f39dcaec8e615d7f19a452bcf64ebc"
+      },
+      {
+        "bytes": 17617,
+        "path": "elf/evidence/notion-receiver-python-3.13.json",
+        "sha256": "47f75c7c3f0ef96442e8cb8bc3d94acd47456a6840c53852762f4b578e767cf4"
+      },
+      {
+        "bytes": 16228,
+        "path": "elf/evidence/notion-receiver-verification.json",
+        "sha256": "54f21c709c48f67de794b7f2cb4f636c7612612e81338352a5b4d199b5bd7ef2"
+      },
+      {
+        "bytes": 3047,
+        "path": "elf/evidence/notion-synthetic-replay.json",
+        "sha256": "cb8b661e957d2984b745a0852780228a8ac9f7c817ab73fb9fd6e8a6931661e7"
+      },
+      {
+        "bytes": 4562,
+        "path": "elf/evidence/podman-receiver-independent-review.json",
+        "sha256": "e452809a60bd87ccd4151d0d3d75a740f52b62fab5df45faf3d8457c756b3708"
+      },
+      {
+        "bytes": 31647,
+        "path": "elf/evidence/podman-receiver-verification.json",
+        "sha256": "ae6b0dcfa76a5a90e4a65ac12e2df8643ab5d9f8b1dd5cb834800a481e572bb1"
+      },
+      {
+        "bytes": 26024,
+        "path": "elf/evidence/raw/fresh-reuse-tests-python-3.12.log",
+        "sha256": "0552eeb62c2cfbe1485126aa80f8fc6cdad711801f1e1a24003c0ab3dc6ed61a"
+      },
+      {
+        "bytes": 26024,
+        "path": "elf/evidence/raw/fresh-reuse-tests-python-3.13.log",
+        "sha256": "54fe8e3f9178c923eee168a92fdddc89dfded771698b0f9d369184f86415d55c"
+      },
+      {
+        "bytes": 40623,
+        "path": "elf/evidence/raw/notion-receiver-tests-python-3.12.log",
+        "sha256": "27653b5bc5566048f3a7ec9e052d6b5d8105bf1b28b306879894f8c399d14aaf"
+      },
+      {
+        "bytes": 40623,
+        "path": "elf/evidence/raw/notion-receiver-tests-python-3.13.log",
+        "sha256": "fa4adf24cfe6bde3c3166a251e3579f084562e262ea08a8b0c4f26e15f262683"
+      },
+      {
+        "bytes": 47388,
+        "path": "elf/evidence/raw/podman-receiver-tests-python-3.12.log",
+        "sha256": "cf914a1977bf7bb13e72075fc4ef8d3a6ccdf2401486b133fe4b8fed02e6c310"
+      },
+      {
+        "bytes": 47388,
+        "path": "elf/evidence/raw/podman-receiver-tests-python-3.13.log",
+        "sha256": "2529d0b3e35621b65adb1fa31eb279a957e2268184cea5b7810cb3119595f09b"
+      },
+      {
+        "bytes": 34317,
+        "path": "elf/evidence/raw/receiver-recovery-tests-python-3.12.log",
+        "sha256": "4029e4fec7a99c942185ba95dac31803ed5b7395f7ac8171e20c75e6abdab764"
+      },
+      {
+        "bytes": 34317,
+        "path": "elf/evidence/raw/receiver-recovery-tests-python-3.13.log",
+        "sha256": "faba571eb44330c8172e4b0925864f802478e0173f36b64b4765f02dc69d32d2"
+      },
+      {
+        "bytes": 2386,
+        "path": "elf/evidence/receiver-independent-python-3.12.json",
+        "sha256": "d4bf7592e6b1df98c7d34fe3d7cd5488b26a6eeff6b1e376b69e50fe0165ab68"
+      },
+      {
+        "bytes": 2385,
+        "path": "elf/evidence/receiver-independent-python-3.13.json",
+        "sha256": "5b2063723b9ebdaee8bf922321ff8e7cd1651bf83ac363d74a1cdbb6aa7dd423"
+      },
+      {
+        "bytes": 3032,
+        "path": "elf/evidence/receiver-independent-review.json",
+        "sha256": "446dfa533a69f18c8ab68f7b8531af0e3a40951540f101a2a3495040844dae5a"
+      },
+      {
+        "bytes": 2071,
+        "path": "elf/evidence/receiver-offline-python-3.12.json",
+        "sha256": "035b8ddbad6de5bb9000898c5cb048e583722d3ae69b1eda63580f0d8f5ef2c5"
+      },
+      {
+        "bytes": 2071,
+        "path": "elf/evidence/receiver-offline-python-3.13.json",
+        "sha256": "01d214fc38cf15b17dcde55bc730010561a17c435861806fc3bcf060775c9e24"
+      },
+      {
+        "bytes": 8484,
+        "path": "elf/evidence/receiver-recovery-verification.json",
+        "sha256": "9434df777933784d7fd669ff4d2ad6d34891c0fb46139b17f808a3738e6d287b"
+      },
+      {
+        "bytes": 13744,
+        "path": "elf/evidence/replay-python-3.12.json",
+        "sha256": "6918de35b6e8ef33b14f724618ce09791ac122fd305ae9600edc30e6c8526720"
+      },
+      {
+        "bytes": 13751,
+        "path": "elf/evidence/replay-python-3.13.json",
+        "sha256": "43942fba10603ff9b07a7c9f1de431d35d6ec0ec866839bc316bc93b2d3140e6"
+      },
+      {
+        "bytes": 2743,
+        "path": "elf/evidence/resource-bounds-verification.json",
+        "sha256": "624903794677cfd220bdf77fa8330fb25998622561c37ab7c2de2d56e4ed913f"
+      }
+    ],
+    "unchanged": true
+  },
+  "limits": {
+    "native_probe_tests_mocked": true,
+    "no_actual_container_enforcement_claim": true,
+    "no_statistical_performance_claim": true,
+    "same_host_linux_only": true,
+    "source_identity_is_not_authentication": true,
+    "trusted_stable_installation_and_filesystem_assumed": true
+  },
+  "native_suites": [
+    {
+      "errors": 0,
+      "failures": 0,
+      "hash_seed": "0",
+      "int_max_str_digits": 640,
+      "reported_seconds": 19.797,
+      "runtime": {
+        "machine": "x86_64",
+        "numpy": "2.3.5",
+        "python": "3.12.16",
+        "system": "Linux"
+      },
+      "skipped": 0,
+      "tests": 309
+    },
+    {
+      "errors": 0,
+      "failures": 0,
+      "hash_seed": "1",
+      "int_max_str_digits": 0,
+      "reported_seconds": 20.545,
+      "runtime": {
+        "machine": "x86_64",
+        "numpy": "2.2.4",
+        "python": "3.13.5",
+        "system": "Linux"
+      },
+      "skipped": 0,
+      "tests": 309
+    }
+  ],
+  "path_conventions": {
+    "embedded_candidate_receipts": "preserved verbatim; their sibling receipt, log and patch references resolve within the copied evidence subdirectories",
+    "embedded_candidate_source_binding_files": "repository-root-relative",
+    "evidence_files": "relative to elf/",
+    "projected_regression_log_paths": "relative to evidence/numeric-admission/core-numeric-rejection/",
+    "raw008_compatibility_implementation_files": "relative to elf/",
+    "source_changes_frozen_inputs_documentation_and_historical_evidence": "repository-root-relative",
+    "typed_adapter_sources_review_harness_and_source_path": "relative to elf/",
+    "typed_synthetic.source_reports": "relative to elf/evidence/numeric-admission/"
+  },
+  "profile": "ELF-NUMERIC-ADMISSION-VERIFICATION-1",
+  "protocol_revision": "0.1.0",
+  "public_log_projection": {
+    "original_and_projected_sizes_and_sha256_retained": true,
+    "original_logs_modified": false,
+    "prefix_removals_per_baseline_log": 28,
+    "receipt": "evidence/numeric-admission/core-numeric-rejection/regression.public.json",
+    "scope": "Two failing-baseline unittest logs have only their exact private worktree prefix removed from traceback test-file paths; all remaining bytes are unchanged. Two passing-candidate logs are exact originals."
+  },
+  "release_gates": {
+    "actual_podman_execution_verified": false,
+    "authenticated_hardened_bridge_verified": false,
+    "entire_workspace_coverage_verified": false,
+    "full_use_case_publication_ready": false,
+    "owner_decisions_resolved": false
+  },
+  "result": "PASS",
+  "schema": "ESF-2026-GEN-V3",
+  "scope": "Deterministic string-profile rejection and native-info boolean admission; final full native suites, exact independent Go parity, accepted artifact compatibility and current-identity synthetic typed receipts.",
+  "source_changes": [
+    {
+      "base_bytes": 6858,
+      "base_sha256": "14f6a60a404c09eda8d7d8d8b2056fdcbde72ef47d1ec1321f844dd4a19cc91f",
+      "bytes": 7381,
+      "path": "elf/docs/CONFORMANCE.md",
+      "sha256": "fa986aa595cee40e5cf25898bbf87c5c733993a19dc9c943e94447060775fd36"
+    },
+    {
+      "base_bytes": 14425,
+      "base_sha256": "c6dcab7b12907689de4e838dd701b6ceff772f6d9a59e44346e0a4dff1fdab38",
+      "bytes": 14981,
+      "path": "elf/elf_protocol/core.py",
+      "sha256": "48401bfdc08026cc9b9eb3bd79db7907c95a42b92ea3e4466d0c4941dd963b17"
+    },
+    {
+      "base_bytes": 7084,
+      "base_sha256": "044eb8637eb9f69de64087d2928ebc49ad5257ae79c3f201bbe9a91f116658fe",
+      "bytes": 8159,
+      "path": "elf/go/check_python_parity.py",
+      "sha256": "c2a57fd0fee6dd7c6b4df94cd74ef48f841796833493a6a77dc4bd4f1efb3f75"
+    },
+    {
+      "base_bytes": 17804,
+      "base_sha256": "8b905180eaa403f81e5c9fda392a6c2c2559d8b66a23025ef6fd39d6a02f7a61",
+      "bytes": 19862,
+      "path": "elf/tests/test_core.py",
+      "sha256": "d627274ad03a4268986d32c6ed7c6fada3efeb36a9699489abda7b4dd2ed6ae0"
+    },
+    {
+      "base_bytes": 6434,
+      "base_sha256": "ecf67072be52df9496a00294da57a24fb002cdf8bbe95378f4de8de952ad2e1f",
+      "bytes": 7095,
+      "path": "elf/docs/PODMAN.md",
+      "sha256": "46efccc100abfb3cc90185bc93056540dbadbb8ba16a50fc15474f7d68596646"
+    },
+    {
+      "base_bytes": 28109,
+      "base_sha256": "eac3609434b4294e9fd1c0654f3a454055e13abb7e41da31792b9a0c08b5d3ef",
+      "bytes": 28794,
+      "path": "elf/scripts/podman.py",
+      "sha256": "94d00ec0bd9dcaa741a79303d5216b18b67ff730f203e9181e87f36c44c293a7"
+    },
+    {
+      "base_bytes": 30494,
+      "base_sha256": "2c5f9fb4aac8c22106e9836520f735b42d21efa129805c18fa2814e11ba63318",
+      "bytes": 34843,
+      "path": "elf/tests/test_podman_receiver.py",
+      "sha256": "a85908e108603467298c63c8d110eb65d83030eaff8bb81077fa696fc668800d"
+    }
+  ],
+  "source_identities": {
+    "changed_inventory_paths": [
+      "elf_protocol/core.py"
+    ],
+    "existing_journals_migrated": false,
+    "generic_receiver": "637d255c1fac4828192ec8eb37450fb98a8e8b799b0ea0105fb87d26adc42d22",
+    "previous_generic_receiver": "84c064d1e9430acc4971ff4b4d888f7bfd76aa8dd7537b46ce1c004c3c48b524",
+    "previous_typed_notion_receiver": "f1acbea80d0978b6e0341b92c7bbbf7adfcd54bbfd7bb0d3b64ba7316b0b0bcf",
+    "typed_notion_receiver": "656549f564df5fc358f4ae114a5c900459832cdf495b80abe74bb624ae90ecea"
+  },
+  "typed_synthetic": {
+    "adapter_identity_equal": true,
+    "cases": [
+      {
+        "case": "complete",
+        "complete_deterministic_evidence_bytes": 5149,
+        "equal": true,
+        "outcomes": {
+          "blocked": 0,
+          "done": 3
+        },
+        "sha256": "1b50aa5239edac64a52e8051ad2b6c617e09e6f7481ee4538ff87a2fa32f72ab",
+        "within_instance_complete_receipt_equal": true
+      },
+      {
+        "case": "metadata-blocked",
+        "complete_deterministic_evidence_bytes": 5249,
+        "equal": true,
+        "outcomes": {
+          "blocked": 1,
+          "done": 2
+        },
+        "sha256": "562d6e29c189b8ce2ababf56b4e6b974ca411ea5052164406f1a5130cc5850c2",
+        "within_instance_complete_receipt_equal": true
+      }
+    ],
+    "full_use_case_publication_ready": false,
+    "operational_instance_metadata_not_claimed_deterministic": true,
+    "result": "PASS",
+    "source_reports": [
+      {
+        "bytes": 17620,
+        "path": "python312-typed-synthetic.stdout",
+        "sha256": "998bbbf368c3ff423804c4ba3e425b3879aa99e5f2ae4aeae4415072668118cd"
+      },
+      {
+        "bytes": 17617,
+        "path": "python313-typed-synthetic.stdout",
+        "sha256": "22fa27750c04882cfbe8cc04aadc713a8d331eea38f4c2a7566a9369089cf2c1"
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "adapter_source_sha256": "01a91be04b2365fb0e4786337c685c0fbd8c214a5a45e15d202aa5d29a152bf9",
+  "checks": [
+    {
+      "callback_count": 1,
+      "complete_evidence_equal": true,
+      "name": "same_session_contention_and_completed_resume",
+      "rejected_operations": 4,
+      "result": "PASS"
+    },
+    {
+      "name": "changed_receiver_identity_cannot_resume",
+      "result": "PASS"
+    },
+    {
+      "callback_count_unchanged": true,
+      "name": "valid_record_prefix_rollback_rejected",
+      "result": "PASS"
+    },
+    {
+      "callback_count": 1,
+      "name": "callback_reentrancy_rejected",
+      "rejected_operations": 4,
+      "result": "PASS"
+    },
+    {
+      "name": "path_and_caller_mapping_changes_do_not_mutate_inputs",
+      "result": "PASS"
+    },
+    {
+      "callbacks": 0,
+      "name": "invalid_final_binding_rejects_whole_context",
+      "result": "PASS"
+    }
+  ],
+  "claim_boundary": "Local live-session contention, input identity and recovery boundaries; not power-loss, hostile-host or external exactly-once proof",
+  "installed_source_inventory": [
+    {
+      "bytes": 1018,
+      "path": "elf_protocol/__init__.py",
+      "sha256": "b0dbed11bf00dac6560a893642ccef613d2d521e12da7edeefcb77b511bbf2f7"
+    },
+    {
+      "bytes": 14425,
+      "path": "elf_protocol/core.py",
+      "sha256": "c6dcab7b12907689de4e838dd701b6ceff772f6d9a59e44346e0a4dff1fdab38"
+    },
+    {
+      "bytes": 19499,
+      "path": "elf_protocol/receiver.py",
+      "sha256": "5455722d2f3b1f4fa5e805658aefcdaf43c07cddd2b0a42749fd547d5e0c53d7"
+    },
+    {
+      "bytes": 1063,
+      "path": "elf_protocol/receiver_identity.py",
+      "sha256": "dcecf76759ab3d73c547cc75ec3ecaf35841a29b05c4101d259e9bd0b64e7c47"
+    },
+    {
+      "bytes": 24428,
+      "path": "elf_protocol/receiver_journal.py",
+      "sha256": "37b5392dea8ea5d3fae08f365c0ce2a56e485ab89ffe3b3c2a4596ccd718d5af"
+    },
+    {
+      "bytes": 8015,
+      "path": "scripts/elf_receiver.py",
+      "sha256": "9638cea6e306689c63928962d6e9194bcc2787a5e97536928a1f630bcbdf772a"
+    }
+  ],
+  "profile": "ELF-INDEPENDENT-RECEIVER-BOUNDARY-REVIEW-1",
+  "receiver_implementation_sha256": "84c064d1e9430acc4971ff4b4d888f7bfd76aa8dd7537b46ce1c004c3c48b524",
+  "result": "PASS",
+  "review_harness_sha256": "88d72e7c29239acf06bc574f5754923349da4d2f2f4e4a38f4fb0338b6fab06b",
+  "runtime": "3.13.5",
+  "system": "linux"
+}

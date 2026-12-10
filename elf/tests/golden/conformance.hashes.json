@@ -1,0 +1,9 @@
+{
+  "canonical_sha256": "f6b0cbdbf5a69a8cd819c82f7ccab2cc00bcb793b17757d9fa9e2152bca0ff4b",
+  "module_order": [
+    "DEMO-02",
+    "DEMO-01"
+  ],
+  "plan_sha256": "25c5d7991393238d6adeec2078986763a492b124dcc961ba93b6f380d8c662e7",
+  "source_sha256": "fe8c93464e609be5d18d05b75f8ae27f4ede4f5e96cc791a8dc74dc273660b94"
+}
