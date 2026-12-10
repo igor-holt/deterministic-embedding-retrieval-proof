@@ -25,13 +25,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-latest
-            python: '3.11'
-          - os: ubuntu-latest
-            python: '3.12'
-          - os: ubuntu-latest
-            python: '3.13'
-          - os: macos-latest
+          - os: [self-hosted, macOS, X64]
             python: '3.13'
     runs-on: ${{ matrix.os }}
     env:
@@ -39,7 +33,7 @@ jobs:
       PYTHONUTF8: '1'
     steps:
       - name: Check out source
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, resolved 2026-12-09
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, resolved 2026-12-10
         with:
           persist-credentials: false
       - name: Select compatibility interpreter
@@ -64,7 +58,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [[self-hosted, macOS, X64]]
     runs-on: ${{ matrix.os }}
     env:
       GOTOOLCHAIN: local
@@ -76,7 +70,7 @@ jobs:
       PYTHONUTF8: '1'
     steps:
       - name: Check out source
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, resolved 2026-12-10
         with:
           persist-credentials: false
       - name: Select pinned Go toolchain
