@@ -10,6 +10,11 @@ on:
 permissions:
   contents: read
 
+env:
+  # Self-hosted runner: point the setup-python/setup-go tool cache at a
+  # writable directory (the hosted default /Users/runner does not exist here).
+  RUNNER_TOOL_CACHE: /tmp/opencode/elf-runner-work/_tool
+
 defaults:
   run:
     working-directory: elf
