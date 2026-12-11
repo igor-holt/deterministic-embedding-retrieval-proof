@@ -2,3 +2,4 @@
 /elf/ @igor-holt
 /.github/workflows/elf-conformance.yml @igor-holt
 /.github/CODEOWNERS @igor-holt
+/experiments/agent_graph_replay/ @igor-holt
