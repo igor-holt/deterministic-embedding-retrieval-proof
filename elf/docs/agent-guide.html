@@ -8,14 +8,14 @@
 <p>ELF validates an ordered JSONL manifest and emits a reproducible plan. The local receiver executes an explicitly bound byte comparison. Teams evaluating an integration can start with the bundled synthetic fixture and compare its outputs on their own systems.</p>
 <h2>How can an agent discover and run ELF?</h2>
 <p>From the repository root, with Python 3.11 or later on PATH, run these commands. The capability inventory and successful planner outputs are JSON. The fixture contains two fragments.</p>
-<pre><code>elf/elfctl capabilities
-elf/elfctl manifest validate elf/examples/receiver/manifest.jsonl
-elf/elfctl manifest plan elf/examples/receiver/manifest.jsonl &gt; plan.json
-elf/elfctl manifest verify elf/examples/receiver/manifest.jsonl plan.json
-elf/elfctl receiver identity</code></pre>
+<pre><code>python3 elf/elfctl capabilities
+python3 elf/elfctl manifest validate elf/examples/receiver/manifest.jsonl
+python3 elf/elfctl manifest plan elf/examples/receiver/manifest.jsonl &gt; plan.json
+python3 elf/elfctl manifest verify elf/examples/receiver/manifest.jsonl plan.json
+python3 elf/elfctl receiver identity</code></pre>
 <p>Write plan.json in a fresh working copy. For an actual comparison, bind each module to the expected and observed bytes, preflight the complete bundle, then create the journal and separate anchor on a supported Linux filesystem. Inspect a pending intent before reconciliation. Exit 4 means the effect is indeterminate. Exit 5 means dispatch finished with a blocked result or pending owner decision. <a href="RECEIVER_RECOVERY.md">Receiver commands, limits and recovery procedure</a> · <a href="../capabilities.json">Machine-readable capabilities</a></p>
 <h2>Which benchmarks can a reviewer reproduce?</h2>
 <p>The historical Linux receipts on revision d21c7eef record 229 passing tests on each of two Python versions and full reproduction of all 693 vectors of 384 integer components. A separate frozen Notion capture benchmark covers 12,185 entities across seven parts. Its median replay times were 5.215 and 5.884 seconds over 30 trials per runtime. These measurements describe the recorded hosts and captured scope. <a href="ASSURANCE_STATUS.md">Methods, hardware scope and coverage gaps</a> · <a href="../evidence/receiver-recovery-verification.json">Receiver verification</a> · <a href="FRESH_INFERENCE.md">Inference source pins and procedure</a></p>
 <h2>What remains before commercial deployment?</h2>
 <p>The package is a draft for technical evaluation. Production rollout requires distribution rights for the selected artifacts, approved destination-specific adapters, authenticated transfer, rootless container evidence, and release approval. Reviewers should record the exact source revision, model and dataset identities alongside their own run receipts. <a href="RELEASE_GATES.md">Release criteria</a> · <a href="PODMAN.md">Container requirements</a></p>
-<p>For typed Notion verification, run <code>elf/elfctl notion --help</code>. Read the per-fragment result to determine whether coverage is blocked.</p></main></body></html>
+<p>For typed Notion verification, run <code>python3 elf/elfctl notion --help</code>. Read the per-fragment result to determine whether coverage is blocked.</p></main></body></html>

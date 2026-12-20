@@ -3,11 +3,11 @@
 ELF v0.1.0 reads ordered JSONL manifests and writes deterministic JSON plans. The bundled offline receiver verifies two declared byte inputs per fragment. Start in a fresh checkout with Python 3.11 or later.
 
 ```sh
-elf/elfctl capabilities
-elf/elfctl manifest validate elf/examples/receiver/manifest.jsonl
-elf/elfctl manifest plan elf/examples/receiver/manifest.jsonl > plan.json
-elf/elfctl manifest verify elf/examples/receiver/manifest.jsonl plan.json
-elf/elfctl receiver identity
+python3 elf/elfctl capabilities
+python3 elf/elfctl manifest validate elf/examples/receiver/manifest.jsonl
+python3 elf/elfctl manifest plan elf/examples/receiver/manifest.jsonl > plan.json
+python3 elf/elfctl manifest verify elf/examples/receiver/manifest.jsonl plan.json
+python3 elf/elfctl receiver identity
 python3 elf/scripts/benchmark_cli.py
 ```
 
