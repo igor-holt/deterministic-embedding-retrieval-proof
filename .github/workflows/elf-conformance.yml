@@ -6,49 +6,59 @@ on:
   pull_request:
     paths: ['elf/**', '.github/workflows/elf-conformance.yml']
   workflow_dispatch:
+    inputs:
+      snapshot:
+        description: Revision to check on GitHub-hosted runners
+        type: choice
+        default: event
+        options:
+          - event
+          - integrated-6f721ce
+          - preview-9e4f0bb
 
 permissions:
   contents: read
 
 env:
-  # Self-hosted runner: point the setup-python/setup-go tool cache at a
-  # writable directory (the hosted default /Users/runner does not exist here).
-  RUNNER_TOOL_CACHE: /tmp/opencode/elf-runner-work/_tool
+  ELF_SHA: >-
+    ${{ inputs.snapshot == 'preview-9e4f0bb' && '9e4f0bbb29b79dbb8a8ebae3be03b4a145cba8a6' ||
+        inputs.snapshot == 'integrated-6f721ce' && '6f721ce66262a241c584ee0e394f48805bc70152' ||
+        github.sha }}
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
 
 defaults:
   run:
     working-directory: elf
 
 concurrency:
-  group: elf-conformance-${{ github.workflow }}-${{ github.ref }}
+  group: elf-conformance-${{ github.workflow }}-${{ github.ref }}-${{ inputs.snapshot || 'event' }}
   cancel-in-progress: true
 
 jobs:
   conformance:
     timeout-minutes: 10
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: [self-hosted, macOS, X64]
-            python: '3.13'
-    runs-on: ${{ matrix.os }}
-    env:
-      PYTHONDONTWRITEBYTECODE: '1'
-      PYTHONUTF8: '1'
+    runs-on: ubuntu-24.04
     steps:
       - name: Check out source
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, resolved 2026-12-10
         with:
+          ref: ${{ env.ELF_SHA }}
           persist-credentials: false
-      - name: Select host CPython (self-hosted runner has no writable hosted tool cache)
+      - name: Select CPython
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13.18'
+      - name: Check revision and CLI entry point
         run: |
-          PYBIN="/Users/igor/.local/bin/python3.13"
-          "$PYBIN" -V
-          mkdir -p /tmp/opencode/elf-runner-work/_bin
-          ln -sf "$PYBIN" /tmp/opencode/elf-runner-work/_bin/python
-          ln -sf "$PYBIN" /tmp/opencode/elf-runner-work/_bin/python3
-          echo "/tmp/opencode/elf-runner-work/_bin" >> "$GITHUB_PATH"
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = "$ELF_SHA"
+          if [ "$ELF_SHA" = "$GITHUB_SHA" ]; then
+            ./elfctl capabilities
+          else
+            python -B elfctl capabilities
+          fi
+          python -B scripts/benchmark_cli.py
       - name: Record tested runtime
         run: python -c "import platform; print(platform.python_version()); print(platform.platform()); print(platform.machine())"
       - name: Record optional HF adapter coverage
@@ -64,54 +74,39 @@ jobs:
 
   go-conformance:
     timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [[self-hosted, macOS, X64]]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-24.04
     env:
       GOTOOLCHAIN: local
       GOPROXY: 'off'
       GOSUMDB: 'off'
       GOENV: 'off'
       GOTELEMETRY: 'off'
-      PYTHONDONTWRITEBYTECODE: '1'
-      PYTHONUTF8: '1'
     steps:
       - name: Check out source
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, resolved 2026-12-10
         with:
+          ref: ${{ env.ELF_SHA }}
           persist-credentials: false
-      - name: Select pinned Go toolchain (1.27.5, darwin-amd64 tarball)
+      - name: Check revision
         run: |
-          GO_VER="1.27.5"
-          ARCH="$(uname -m)"
-          if [ "$ARCH" != "x86_64" ]; then echo "unexpected arch $ARCH"; exit 1; fi
-          TARBALL="go${GO_VER}.darwin-amd64.tar.gz"
-          DEST="/tmp/opencode/elf-runner-work/_go"
-          if [ ! -x "$DEST/go/bin/go" ]; then
-            curl -sSL --max-time 300 -o "/tmp/opencode/elf-runner-work/$TARBALL" "https://go.dev/dl/$TARBALL"
-            rm -rf "$DEST"
-            mkdir -p "$DEST"
-            tar -C "$DEST" -xzf "/tmp/opencode/elf-runner-work/$TARBALL"
-          fi
-          "$DEST/go/bin/go" version
-          echo "$DEST/go/bin" >> "$GITHUB_PATH"
-      - name: Select host CPython for parity check
-        run: |
-          PYBIN="/Users/igor/.local/bin/python3.13"
-          "$PYBIN" -V
-          mkdir -p /tmp/opencode/elf-runner-work/_bin
-          ln -sf "$PYBIN" /tmp/opencode/elf-runner-work/_bin/python
-          ln -sf "$PYBIN" /tmp/opencode/elf-runner-work/_bin/python3
-          echo "/tmp/opencode/elf-runner-work/_bin" >> "$GITHUB_PATH"
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = "$ELF_SHA"
+      - name: Select pinned Go toolchain
+        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: '1.27.5'
+          check-latest: false
+          cache: false
+      - name: Select parity interpreter
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12.16'
       - name: Record Go toolchain
         run: go version
       - name: Run Go conformance tests
         working-directory: elf/go
         run: go test -count=1 -v ./...
       - name: Check concurrent planning with race detector
-        if: runner.os == 'Linux'
         working-directory: elf/go
         run: go test -race -count=1 ./...
       - name: Build independent CLI

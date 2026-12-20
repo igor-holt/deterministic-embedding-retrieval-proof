@@ -24,9 +24,9 @@ Historical/remote (not re-run tonight): macOS self-hosted conformance run 484299
 
 ## Blocks / follow-ups (must be resolved before commercial offer)
 - Rights decision recorded on 20 December 2026 in [LICENSE](../../LICENSE) and [NOTICE](../../NOTICE). Commercial use of the original ELF integration requires a separate written agreement. External materials need their own rights review.
-- `elf/elfctl` executable bit landed as 100644 (content correct; workaround: `python3 elf/elfctl ...`). See #7.
-- CI guard scoped to `82d12a9` by design; integrated-SHA remote conformance not covered. See #7.
-- Runner python3.13 symlink broken on macOS host (uv 3.13.18 available). See #7.
+- Use `./elf/elfctl` with Python 3.11+ on PATH. Use `python3 elf/elfctl` on snapshots without the executable bit.
+- The main workflow runs on GitHub-hosted Ubuntu. For historical comparisons, manually dispatch from `main` with `snapshot` set to `integrated-6f721ce` or `preview-9e4f0bb`. Check the checkout SHA in both jobs, not just the dispatch ref. The `event` default tests the triggering revision and requires an executable entry point.
+- The three self-hosted workflows remain manual and pinned to `82d12a9`. They are not the integrated CI path. Record remote job conclusions and skips separately from local tests; queued or skipped jobs do not verify a release.
 - The GitHub technical preview is separate from pilot distribution. The pilot remains on hold. No offer, deployment or pricing is approved by these documents.
 - Security/packaging review for production adoption (SBOM/signing/dependency policy) as needed.
 
