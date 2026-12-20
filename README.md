@@ -1,5 +1,7 @@
 # Deterministic Embedding Retrieval Proof — v0.1 PRELIMINARY (corpus v2)
 
+[ELF agent integration guide](elf/docs/AGENT_QUICKSTART.md) · [Machine-readable CLI capabilities](elf/capabilities.json) · [Receiver quickstart](elf/docs/RECEIVER_RECOVERY.md)
+
 **Status: v0.1 PRELIMINARY / SMOKE TEST — corpus v2 (693 chunks), 2 passes + permutation
 test, one VM. This is NOT the final proof.**
 The final proof is the 10,000-repetition run (coordinated separately); this package is the

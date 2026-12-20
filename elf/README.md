@@ -1,5 +1,7 @@
 # ELF deterministic assurance integration
 
+[ELF agent integration guide](docs/AGENT_QUICKSTART.md) · [Machine-readable CLI capabilities](capabilities.json) · [Receiver quickstart](docs/RECEIVER_RECOVERY.md)
+
 Reviewable implementation and benchmarks for **draft ELF v0.1.0**, record schema **ESF-2026-GEN-V3**. This extension adds strict whole-manifest validation, deterministic canonicalization and non-executing plans, an independent Go implementation, a Notion capture adapter, pinned Hugging Face archive verification, and a pinned fresh integer-inference replay.
 
 This repository is the benchmark integration home. It is not represented as the original ELF reference project's source repository. Existing benchmark artifacts and historical reports remain unchanged.
