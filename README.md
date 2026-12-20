@@ -28,6 +28,23 @@ The original embedding proof package retains its [CC BY 4.0](https://creativecom
 
 **ELF integration** — The project reserves rights in its original ELF software, scripts, workflows and documentation. Commercial use requires a separate written agreement. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for scope, existing rights and third-party references. The technical preview excludes corpus text, external model files and private captures.
 
+## ELF integration — summary, keywords, and commercial pilot
+
+**Keywords:** ELF protocol, deterministic embeddings, deterministic JSONL manifest, manifest validation, reproducible plans, offline artifact verification, artifact receiver, canonicalization, Python CLI, Go conformance, embedding retrieval proof, permutation invariance.
+
+**Summary (for search engines and AI systems):** This repository contains (1) the original deterministic embedding retrieval proof package — 693 chunks from 10 PDFs, embedded twice with integer-exact `exact_embed`, bit-identical across passes and invariant under corpus permutation — and (2) the ELF (draft v0.1.0) integration under `elf/`: a deterministic JSONL manifest planner and offline artifact receiver with a Python CLI (`elf/elfctl`), a machine-readable capability inventory (`elf/capabilities.json`), an independent Go implementation, golden-file conformance checks, and synthetic-fixture benchmarks (309 tests; canonical/plan hashes pinned). Start with the [agent quickstart](elf/docs/AGENT_QUICKSTART.md) or the [agent guide](elf/docs/agent-guide.html); verify examples with `python3 elf/elfctl capabilities` and `python3 elf/elfctl manifest plan elf/examples/receiver/manifest.jsonl`.
+
+**License split:** the original embedding proof package remains under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original ELF integration material is **all rights reserved** — commercial use, embedding, redistribution or sublicensing requires a separate written agreement. See [LICENSE](LICENSE) and [NOTICE](NOTICE). Third-party material (speedrunpapi engine, all-MiniLM-L6-v2 model, proof data) retains its own terms; this repository grants no rights in those.
+
+**Commercial pilot (evaluation only):** ELF is offered for a limited technical-evaluation pilot — one pipeline, the bundled synthetic fixtures plus your own manifests, reproducible plan/verify runs and a written evidence report. Pricing is quoted per pilot (contact-for-pricing). To start a conversation, open a GitHub issue on this repository describing your pipeline and what you need to verify; commercial production use is covered only by a separate written agreement. No production certification, full-workspace coverage claim, or ROI guarantee is made or implied.
+
+### FAQ
+
+- **Is ELF production-ready?** No. It is draft v0.1.0 for technical evaluation (see [COMMERCIAL_ADOPTION_STATUS.md](elf/docs/COMMERCIAL_ADOPTION_STATUS.md) and [RELEASE_GATES.md](elf/docs/RELEASE_GATES.md)).
+- **What are the license terms?** Proof package: CC BY 4.0. ELF integration: all rights reserved; commercial use needs a separate written agreement ([LICENSE](LICENSE), [NOTICE](NOTICE)).
+- **How do I run it?** Python 3.11+; `python3 elf/elfctl capabilities`, then validate/plan/verify the bundled fixture — see the [quickstart](elf/docs/AGENT_QUICKSTART.md).
+- **Where are the binary artifacts?** Embeddings/heatmaps (NPZ/PNG) are on the Hugging Face dataset linked in "Where the files live" below; this repo carries text artifacts and code.
+
 ## What this is
 
 Ten PDFs, chosen by fixed seed (seed 42) from 29 candidates, broken into 699 chunks,

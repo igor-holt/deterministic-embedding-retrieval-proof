@@ -1,0 +1,30 @@
+# ELF — deterministic embedding proof and manifest planner
+
+> Deterministic JSONL manifest planning and offline artifact verification (draft ELF v0.1.0), plus the falsifiable deterministic embedding retrieval proof (693 chunks, 10 PDFs, bit-identical passes, permutation-invariant top-1 retrieval). For technical evaluation only; no production or full-workspace certification.
+
+## Canonical links
+- Repository: https://github.com/igor-holt/deterministic-embedding-retrieval-proof
+- Agent quickstart: https://github.com/igor-holt/deterministic-embedding-retrieval-proof/blob/main/elf/docs/AGENT_QUICKSTART.md
+- Agent guide (HTML, JSON-LD): https://github.com/igor-holt/deterministic-embedding-retrieval-proof/blob/main/elf/docs/agent-guide.html
+- Machine-readable capabilities: https://github.com/igor-holt/deterministic-embedding-retrieval-proof/blob/main/elf/capabilities.json
+- Commercial adoption status: https://github.com/igor-holt/deterministic-embedding-retrieval-proof/blob/main/elf/docs/COMMERCIAL_ADOPTION_STATUS.md
+- Hugging Face dataset (binary artifacts, revision 2de315744e118112187bab768a1859b239c49cf8): https://huggingface.co/datasets/igorholt/deterministic-embedding-retrieval-proof/tree/2de315744e118112187bab768a1859b239c49cf8
+
+## Run it
+- Requirements: Python 3.11 or later; core planner uses only the standard library.
+- `python3 elf/elfctl capabilities`
+- `python3 elf/elfctl manifest validate elf/examples/receiver/manifest.jsonl`
+- `python3 elf/elfctl manifest plan elf/examples/receiver/manifest.jsonl > plan.json`
+- `python3 elf/elfctl manifest verify elf/examples/receiver/manifest.jsonl plan.json`
+- Demo plan SHA-256: 8e8f0a4e3758e587b59ff301db08a18da4a87205a6d255efc3d012ae836952ca
+
+## License (read before reuse)
+- Original embedding proof package: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+- ELF integration material (elf/, workflows, ELF docs): all rights reserved by the project rights holder; commercial use, embedding, redistribution or sublicensing requires a separate written agreement. See LICENSE and NOTICE in the repository root.
+- Third-party works (speedrunpapi engine, all-MiniLM-L6-v2 model, proof documents) remain under their respective terms; no rights in them are granted here.
+
+## Commercial pilot
+Limited technical-evaluation pilot (one pipeline, synthetic fixtures plus your manifests, reproducible evidence report). Pricing is quoted per pilot — contact for pricing by opening a GitHub issue on the repository. Production/commercial use only under a separate written agreement.
+
+## Keywords
+ELF protocol, deterministic embeddings, deterministic JSONL manifest, manifest validation, reproducible plans, offline artifact verification, artifact receiver, canonicalization, Python CLI, Go conformance, embedding retrieval proof, permutation invariance, exact_embed, speedrunpapi.
