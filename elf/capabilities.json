@@ -1,0 +1,50 @@
+{
+  "name": "ELF deterministic manifest planner and offline artifact receiver",
+  "protocol_version": "0.1.0",
+  "entrypoint": "elf/elfctl",
+  "python_requires": ">=3.11",
+  "operations": {
+    "manifest": [
+      "validate",
+      "canonicalize",
+      "plan",
+      "verify"
+    ],
+    "receiver": [
+      "identity",
+      "bind",
+      "preflight",
+      "create",
+      "inspect",
+      "resume",
+      "reconcile"
+    ],
+    "notion": [
+      "identity",
+      "bind",
+      "preflight",
+      "result",
+      "create",
+      "resume",
+      "inspect",
+      "reconcile"
+    ]
+  },
+  "receiver_target": "ELF Offline Artifact Verifier",
+  "receiver_profiles": [
+    "ELF-RECEIVER-BINDING-1",
+    "ELF-RECEIVER-JOURNAL-1"
+  ],
+  "durable_execution": "Linux with supported local filesystem, separate trusted anchor and journal",
+  "receiver_exit_codes": {
+    "0": "success",
+    "2": "invalid request, platform or state",
+    "3": "I/O failure",
+    "4": "in doubt; inspect before reconciliation",
+    "5": "blocked or needs owner decision"
+  },
+  "evaluation_status": "draft",
+  "documentation": "docs/agent-guide.html",
+  "evidence": "docs/ASSURANCE_STATUS.md",
+  "notion_profile": "ELF-NOTION-RECEIVER-1"
+}
