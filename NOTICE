@@ -1,0 +1,31 @@
+ELF integration and third-party notices
+
+Repository    https://github.com/igor-holt/deterministic-embedding-retrieval-proof
+Integration   @igor-holt (repository CODEOWNERS)
+Source pin    37a09cd94308d39c88ccc5f92fb12e7669d0f782
+
+The ELF v0.1.0-preview.1 source snapshot is limited to the integration,
+synthetic fixtures, conformance tests and supporting documentation.
+Source references and expected digests are included for identification.
+No external engine, weights, tokenizer, benchmark corpus, proof archive,
+private capture or production key is part of the preview.
+
+The original deterministic embedding proof package retains its CC BY 4.0
+notice. Its attribution and historical results are recorded at
+https://github.com/igor-holt/deterministic-embedding-retrieval-proof/blob/37a09cd94308d39c88ccc5f92fb12e7669d0f782/README.md
+
+External references, acquired separately if authorized
+
+* Embedding engine — lmtlssss/speedrunpapi, via igor-holt/speedrunpapi,
+  revision 8479566cfd3b008f927184d32ac9b6a98deec3a5.
+  https://github.com/igor-holt/speedrunpapi/tree/8479566cfd3b008f927184d32ac9b6a98deec3a5/proofs/exact-embeddings
+  The fork's root notice concerns the colony CLI distribution. This
+  project makes no claim of commercial redistribution rights for the engine.
+* Model — sentence-transformers/all-MiniLM-L6-v2, identified in the engine
+  pins as Apache-2.0, revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41.
+  https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+* Proof data — igorholt/deterministic-embedding-retrieval-proof at
+  https://huggingface.co/datasets/igorholt/deterministic-embedding-retrieval-proof/tree/2de315744e118112187bab768a1859b239c49cf8
+  Permissions for underlying documents must be assessed separately.
+
+Third-party attributions are for identification. No endorsement is implied.

@@ -177,7 +177,9 @@ This extension does not upgrade historical two-pass model artifacts to the plann
 - [Fixed Podman receiver routes and state mounts](docs/PODMAN_RECEIVER.md)
 - [Independent Go implementation](go/README.md)
 
-`CODEOWNERS` attributes the integration to `@igor-holt`. No new license grant or private-corpus redistribution permission is added by this extension; the repository's existing notice remains as published.
+## Rights and attribution
+
+`CODEOWNERS` attributes the integration to `@igor-holt`. The project reserves rights in original ELF integration material. Commercial use requires a separate written agreement. The original embedding proof package retains its CC BY 4.0 notice. No permission to redistribute private captures or third-party material is granted here. See [LICENSE](../LICENSE) and [NOTICE](../NOTICE).
 
 ## Captures larger than one snapshot
 

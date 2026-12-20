@@ -23,11 +23,11 @@ Published commits: `1055ea57607592c5c7644efdbdc87a15af8d5cdd`, `7d49d226f4823140
 Historical/remote (not re-run tonight): macOS self-hosted conformance run 48429991892 GREEN @ `82d12a9`; Linux Podman run 48452908783 SUCCESS incl. race @ `82d12a9`; ori guest build byte-identical @ `2386854`.
 
 ## Blocks / follow-ups (must be resolved before commercial offer)
-- **LICENSE missing** (owner decision required). See #6.
+- Rights decision recorded on 20 December 2026 in [LICENSE](../../LICENSE) and [NOTICE](../../NOTICE). Commercial use of the original ELF integration requires a separate written agreement. External materials need their own rights review.
 - `elf/elfctl` executable bit landed as 100644 (content correct; workaround: `python3 elf/elfctl ...`). See #7.
 - CI guard scoped to `82d12a9` by design; integrated-SHA remote conformance not covered. See #7.
 - Runner python3.13 symlink broken on macOS host (uv 3.13.18 available). See #7.
-- Pilot offer / rights / distribution / release tag and notes: owner decision. (#n4zl5p / release process)
+- The GitHub technical preview is separate from pilot distribution. The pilot remains on hold. No offer, deployment or pricing is approved by these documents.
 - Security/packaging review for production adoption (SBOM/signing/dependency policy) as needed.
 
 ## Evidence boundary

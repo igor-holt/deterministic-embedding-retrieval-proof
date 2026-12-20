@@ -1,0 +1,32 @@
+ELF integration rights and proof-package license
+20 December 2026
+
+ELF integration
+
+All rights reserved in the original ELF integration material controlled by
+the project rights holder. This includes the ELF implementation, scripts,
+tests, synthetic examples and documentation under elf/, the ELF-specific
+workflows, and the ELF preview documentation, wherever included.
+
+Commercial use, embedding, redistribution or sublicensing of that material
+requires a separate written agreement with the rights holder. Publishing
+source for technical review does not itself grant a software license.
+This notice grants no additional rights. It does not restrict rights already
+granted under applicable terms, including the hosting platform's terms,
+or rights available under applicable law.
+
+Original embedding proof package
+
+The existing Creative Commons Attribution 4.0 International (CC BY 4.0)
+notice on the original deterministic embedding proof package remains in
+effect for the material it covers. Retain attribution, link to the license,
+and indicate changes when sharing that material.
+https://creativecommons.org/licenses/by/4.0/
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Third-party and private material
+
+Third-party works remain under their respective terms. This notice grants
+no rights in private captures, underlying source documents, external
+datasets, third-party engines or model files. See NOTICE for provenance
+and the scope of the preview.

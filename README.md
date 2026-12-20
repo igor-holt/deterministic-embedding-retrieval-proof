@@ -24,7 +24,9 @@ This package is published in two places with identical text artifacts:
 
 ## License
 
-CC BY 4.0. The embedding engine is speedrunpapi (upstream lmtlssss); see Attribution below.
+The original embedding proof package retains its [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) notice. The embedding engine is speedrunpapi (upstream lmtlssss). See Attribution below.
+
+**ELF integration** — The project reserves rights in its original ELF software, scripts, workflows and documentation. Commercial use requires a separate written agreement. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for scope, existing rights and third-party references. The technical preview excludes corpus text, external model files and private captures.
 
 ## What this is
 
