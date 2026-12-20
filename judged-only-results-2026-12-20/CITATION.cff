@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "ELF Judged-Only Retrieval Results (2026-12-20)"
+authors:
+  - family-names: Holt
+    given-names: Igor Apollovich
+    orcid: "https://orcid.org/0009-0008-8389-1297"
+    affiliation: "Kovach Enterprises LLC"
+date-released: 2026-12-20
+license: CC-BY-4.0
+abstract: "Judged-queries-only BEIR retrieval evaluation (SciFact, NFCorpus, FiQA) of EmbeddingGemma-2, Qwen3-Embedding-0.6B, BGE-M3, BM25, and exact_embed under a disclosed max_seq_length=1024 protocol with pytrec_eval scoring and determinism probes."
