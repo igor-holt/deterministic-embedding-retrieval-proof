@@ -4,8 +4,8 @@
   reference implementation (`mteb evaluate`) and submitted via `mteb submit-results` /
   ResultCache; non-default model kwargs are saved as experiments and excluded by default.
   Source: https://docs.mteb.org/contributing/submitting_results/
-- This package used a custom protocol: judged-queries-only, max_seq_length=1024 truncation,
-  custom prompts. Submitting these numbers to the MTEB leaderboard would be misleading.
+- This package used a custom protocol: judged-queries-only, per-arm truncation caps
+  (max_seq_length=1024 applies only to the SentenceTransformer dense arms (EmbeddingGemma-2, Qwen3-Embedding-0.6B, BGE-M3); exact_embed uses its tokenizer max_len=256; BM25 has no token cap), custom prompts. Submitting these numbers to the MTEB leaderboard would be misleading.
   **Not submitted.**
 - BEIR has no central leaderboard submission for third-party model evaluations of this kind;
   BEIR tasks here are the datasets, scored locally with pytrec_eval.

@@ -8,11 +8,12 @@ authors:
     orcid: "https://orcid.org/0009-0008-8389-1297"
     affiliation: "Kovach Enterprises LLC"
 version: "2026-12-20"
+doi: "10.57967/hf/12616"
 date-released: 2026-12-20
 license: CC-BY-4.0
 repository-code: "https://github.com/igor-holt/deterministic-embedding-retrieval-proof"
 url: "https://huggingface.co/datasets/igorholt/elf-judged-only-retrieval-results"
-abstract: "Judged-queries-only BEIR retrieval evaluation (SciFact 300 judged, NFCorpus 323, FiQA 648) of EmbeddingGemma-2, Qwen3-Embedding-0.6B, BGE-M3, BM25, and exact_embed under a disclosed max_seq_length=1024 truncated protocol (not default-length MTEB), top-1000 TREC, identical-id excluded, pytrec_eval ndcg_cut.10 with hand cross-check and determinism probes. Headline: EmbeddingGemma-2 SciFact nDCG@10 0.8520. EmbeddingGemma-2 is Google's model (Apache-2.0); this is the author's evaluation/protocol/determinism work, not model authorship."
+abstract: "Judged-queries-only BEIR retrieval evaluation (SciFact 300 judged, NFCorpus 323, FiQA 648) of EmbeddingGemma-2, Qwen3-Embedding-0.6B, BGE-M3, BM25, and exact_embed under disclosed per-arm truncation caps (max_seq_length=1024 applies only to the SentenceTransformer dense arms (EmbeddingGemma-2, Qwen3-Embedding-0.6B, BGE-M3); exact_embed uses its tokenizer max_len=256; BM25 has no token cap; not default-length MTEB), top-1000 TREC, identical-id excluded, pytrec_eval ndcg_cut.10 with hand cross-check and determinism probes. Headline: EmbeddingGemma-2 SciFact nDCG@10 0.8520. EmbeddingGemma-2 is Google's model (Apache-2.0); this is the author's evaluation/protocol/determinism work, not model authorship. EmbeddingGemma-2 hand-check diff: SciFact/FiQA 0.0, NFCorpus 0.000786. HF DOI snapshot predates the 2026-12-20 protocol-scope correction; new version DOI after completion."
 keywords:
   - retrieval
   - BEIR

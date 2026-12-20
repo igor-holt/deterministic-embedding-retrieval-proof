@@ -10,8 +10,17 @@
     "top_k_trec": 1000,
     "identical_id_excluded": true,
     "scorer": "pytrec_eval ndcg_cut.10 + hand linear cross-check",
-    "max_seq_length": 1024,
-    "disclosure": "max_seq_length=1024 truncated protocol; NOT default-length MTEB. NFCorpus pytrec vs hand diff ~0.001 due to score ties at rank-10 boundary; pytrec value is headline."
+    "disclosure": "Per-arm caps: max_seq_length=1024 applies only to the SentenceTransformer dense arms (EmbeddingGemma-2, Qwen3-Embedding-0.6B, BGE-M3); exact_embed uses its tokenizer max_len=256; BM25 has no token cap; NOT default-length MTEB. EmbeddingGemma-2 pytrec vs hand diff: SciFact 0.0, FiQA 0.0, NFCorpus 0.000786 (score ties at rank-10 boundary; pytrec headline). Correction 2026-12-20 (Codex #non0by); HF DOI 10.57967/hf/12616 snapshot predates this correction, new version DOI after completion.",
+    "truncation_caps": {
+      "sentence_transformer_arms_max_seq_length": 1024,
+      "arms_at_1024": [
+        "embeddinggemma-2",
+        "qwen3-0.6b",
+        "bge-m3"
+      ],
+      "exact_embed_tokenizer_max_len": 256,
+      "bm25_token_cap": null
+    }
   },
   "attribution": "EmbeddingGemma-2 is Google's model (Apache-2.0). This package is Igor Apollovich Holt's evaluation, protocol, and determinism work \u2014 not a claim of model authorship. Qwen3-Embedding and BGE-M3 are their respective authors' models; exact_embed is a fixed-point reimplementation of all-MiniLM-L6-v2.",
   "global_reference": {
@@ -291,5 +300,6 @@
       "doc_emb_sha256": "c284439af39afb3edb4c7e4a683de448e9e625c5d2d2845073251f3f6b35af43",
       "per_query_sha256": "38cce52e512a144245ce4d2acce6a22332b558953ab352ecc17bff84c9b22222"
     }
-  ]
+  ],
+  "doi": "10.57967/hf/12616"
 }

@@ -8,7 +8,7 @@ pretty_name: ELF Judged-Only Retrieval Results 2026-12-20
 # ELF Judged-Only Retrieval Results (2026-12-20)
 
 **Author:** Igor Apollovich Holt (ORCID [0009-0008-8389-1297](https://orcid.org/0009-0008-8389-1297)), Kovach Enterprises LLC
-**DOI:** pending Zenodo deposition (this README will be updated with the DOI when minted)
+**DOI:** [10.57967/hf/12616](https://doi.org/10.57967/hf/12616) (Hugging Face dataset snapshot; that snapshot predates the 2026-12-20 protocol-scope correction below — a new version DOI will be minted after the pending arms complete)
 
 ## Headline result
 
@@ -40,9 +40,10 @@ Qwen3-4B FiQA arm still running at packaging; marked pending, not estimated.
 
 - Judged-queries-only scoring; top-1000 TREC runs retained; identical-id self-matches excluded.
 - Scorer: `pytrec_eval ndcg_cut.10` plus an independent hand linear cross-check.
-  SciFact/FiQA diff 0.0; NFCorpus diff ~0.001 from score ties at the rank-10 boundary
-  (pytrec value is the headline).
-- **max_seq_length=1024 truncated protocol** for all dense arms — NOT default-length MTEB.
+  EmbeddingGemma-2: SciFact diff 0.0, FiQA diff 0.0, NFCorpus diff 0.000786 (not zero;
+  score ties at the rank-10 boundary; pytrec value is the headline). Other NFCorpus arms
+  show similar tie diffs (~0.0007-0.001).
+- **Truncation caps are per-arm, not uniform:** max_seq_length=1024 applies only to the SentenceTransformer dense arms (EmbeddingGemma-2, Qwen3-Embedding-0.6B, BGE-M3); exact_embed uses its tokenizer max_len=256; BM25 has no token cap. NOT default-length MTEB.
   EmbeddingGemma-2 supports 8192; prompts: query `task: search result | query: {q}`,
   doc `title: {title|none} | text: {text}`, bf16, 768-dim, batch 64.
 - Determinism probe (Gemma arm): same 8 texts encoded twice, bit-identical,
@@ -59,12 +60,21 @@ sha256) are in `results.json` for verification against reruns.
 ## Benchmark submission status
 
 MTEB results-repo submission requires evaluation via the `mteb` reference implementation with
-default model kwargs; this package's max_seq_length=1024 judged-only protocol is a non-default
+default model kwargs; this package's judged-only protocol (max_seq_length=1024 for the
+SentenceTransformer arms; see per-arm caps above) is a non-default
 experiment, so it is **not** submitted to the MTEB leaderboard as-is (that would be misleading).
 Qualifying route: rerun via `mteb evaluate` with default kwargs and `mteb submit-results`.
 See `MTEB-ELIGIBILITY.md`.
 
+## Correction (2026-12-20, flagged by Codex #non0by)
+
+An earlier version of this README claimed max_seq_length=1024 for all dense arms. That was
+false: max_seq_length=1024 applies only to the SentenceTransformer dense arms (EmbeddingGemma-2, Qwen3-Embedding-0.6B, BGE-M3); exact_embed uses its tokenizer max_len=256; BM25 has no token cap. It also implied a zero hand-check diff generally; the EmbeddingGemma-2
+NFCorpus hand diff is 0.000786 (SciFact and FiQA are 0.0). The HF DOI 10.57967/hf/12616 snapshot
+predates this correction; a new version DOI will follow completion of the pending arms.
+No scores changed.
+
 ## Citation
 
 Holt, I. A. (2026). *ELF Judged-Only Retrieval Results (2026-12-20).* Kovach Enterprises LLC.
-ORCID 0009-0008-8389-1297. DOI pending.
+ORCID 0009-0008-8389-1297. DOI: 10.57967/hf/12616.
