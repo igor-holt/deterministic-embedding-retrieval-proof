@@ -30,5 +30,13 @@ Historical/remote (not re-run tonight): macOS self-hosted conformance run 484299
 - The GitHub technical preview is separate from pilot distribution. The pilot remains on hold. No offer, deployment or pricing is approved by these documents.
 - Security/packaging review for production adoption (SBOM/signing/dependency policy) as needed.
 
+## Release update (2026-12-20, opencode)
+
+- **SEO/GEO/AEO:** README gained a summary/keywords/FAQ/commercial-pilot section and a root `llms.txt` was added (commit `602203f`). The agent guide already carries meta keywords and JSON-LD (`SoftwareSourceCode`, license link, softwareVersion `0.1.0-preview.1`).
+- **Release:** tag `v0.1.0-preview.1` -> `9e4f0bbb29b79dbb8a8ebae3be03b4a145cba8a6` (distribution snapshot on branch `release/elf-v0.1.0-preview.1`, based on `37a09cd` and including `LICENSE`/`NOTICE` from `6f721ce`). GitHub prerelease published 2026-12-20T10:52:43Z: https://github.com/igor-holt/deterministic-embedding-retrieval-proof/releases/tag/v0.1.0-preview.1 — note this snapshot predates PR #8 (`86597da`, elfctl mode + hosted workflow widening on main); its README uses `python3 elf/elfctl`.
+- **Commercial pilot:** evaluation-only pilot, contact-for-pricing via GitHub issue (README). No recipient-specific offer was sent. Production/commercial use requires a separate written agreement per LICENSE.
+- **elfctl mode / CI:** executable bit restored on main via PR #8 (`86597da`); hosted Ubuntu workflow widened with `integrated-6f721ce` / `preview-9e4f0bb` snapshot dispatch options. The three self-hosted workflows remain manual and pinned to `82d12a9` by design.
+- **Runner host:** `~/.local/bin/python3.13` symlink repaired on the macOS host 2026-12-20 (uv cpython-3.13.18; `python3.13 --version` verified).
+
 ## Evidence boundary
 This document records executed evidence and explicit gaps. It does not claim full workspace coverage, authenticated-bridge conformance, production Podman enforcement, or commercial license/approval.
