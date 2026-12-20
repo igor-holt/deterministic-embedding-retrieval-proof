@@ -62,16 +62,18 @@ env:
 
 jobs:
   verify:
+    if: github.ref == 'refs/heads/main' && inputs.sha == '82d12a90e8156f70f1fa1b902ceba8f3d7f2c688'
     runs-on: [self-hosted, Linux, ARM64, elf-linux]
     timeout-minutes: 40
     steps:
       - name: Guard — only the reviewed SHA may be verified
+        env:
+          REQUESTED: ${{ inputs.sha }}
         # This step runs before checkout, so it must not inherit the workflow
         # default of working-directory: elf (the directory does not exist yet).
         working-directory: ${{ github.workspace }}
         run: |
           ALLOWED="82d12a90e8156f70f1fa1b902ceba8f3d7f2c688"
-          REQUESTED="${{ github.event.inputs.sha }}"
           if [ "$REQUESTED" != "$ALLOWED" ]; then
             echo "refusing: requested SHA $REQUESTED is not the reviewed SHA $ALLOWED"
             exit 1

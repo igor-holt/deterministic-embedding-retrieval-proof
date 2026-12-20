@@ -41,6 +41,7 @@ concurrency:
 
 jobs:
   verify:
+    if: github.ref == 'refs/heads/main' && inputs.sha == '82d12a90e8156f70f1fa1b902ceba8f3d7f2c688'
     runs-on: [self-hosted, macOS, elf-isolated]
     timeout-minutes: 40
     env:
@@ -53,10 +54,11 @@ jobs:
       GOTELEMETRY: 'off'
     steps:
       - name: Guard — only the reviewed SHA may be verified
+        env:
+          REQUESTED: ${{ inputs.sha }}
         working-directory: ${{ github.workspace }}
         run: |
           ALLOWED="82d12a90e8156f70f1fa1b902ceba8f3d7f2c688"
-          REQUESTED="${{ github.event.inputs.sha }}"
           if [ "$REQUESTED" != "$ALLOWED" ]; then
             echo "refusing: requested SHA $REQUESTED is not the reviewed SHA $ALLOWED"
             exit 1
