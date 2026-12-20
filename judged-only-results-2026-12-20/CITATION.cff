@@ -8,7 +8,14 @@ authors:
     orcid: "https://orcid.org/0009-0008-8389-1297"
     affiliation: "Kovach Enterprises LLC"
 version: "2026-12-20"
-doi: "10.57967/hf/12616"
+doi: "10.5281/zenodo.25460238"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25460237"
+    description: "Zenodo concept DOI (all versions)"
+  - type: doi
+    value: "10.57967/hf/12616"
+    description: "Hugging Face dataset snapshot DOI (predates 2026-12-20 protocol-scope correction; new HF version DOI pending)"
 date-released: 2026-12-20
 license: CC-BY-4.0
 repository-code: "https://github.com/igor-holt/deterministic-embedding-retrieval-proof"
