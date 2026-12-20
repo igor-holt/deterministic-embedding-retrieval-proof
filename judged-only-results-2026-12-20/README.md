@@ -8,7 +8,10 @@ pretty_name: ELF Judged-Only Retrieval Results 2026-12-20
 # ELF Judged-Only Retrieval Results (2026-12-20)
 
 **Author:** Igor Apollovich Holt (ORCID [0009-0008-8389-1297](https://orcid.org/0009-0008-8389-1297)), Kovach Enterprises LLC
-**DOI:** [10.57967/hf/12616](https://doi.org/10.57967/hf/12616) (Hugging Face dataset snapshot; that snapshot predates the 2026-12-20 protocol-scope correction below — a new version DOI will be minted after the pending arms complete)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25460238.svg)](https://doi.org/10.5281/zenodo.25460238)
+
+**Zenodo DOI:** [10.5281/zenodo.25460238](https://doi.org/10.5281/zenodo.25460238) (concept DOI [10.5281/zenodo.25460237](https://doi.org/10.5281/zenodo.25460237); GitHub release [v2026-12-20-results](https://github.com/igor-holt/deterministic-embedding-retrieval-proof/releases/tag/v2026-12-20-results), live 2026-12-20T18:47:13Z)  
+**Hugging Face DOI:** [10.57967/hf/12616](https://doi.org/10.57967/hf/12616) (Hugging Face dataset snapshot; that snapshot predates the 2026-12-20 protocol-scope correction below — a new HF version DOI will be minted after the pending arms complete)
 
 ## Headline result
 
@@ -77,4 +80,4 @@ No scores changed.
 ## Citation
 
 Holt, I. A. (2026). *ELF Judged-Only Retrieval Results (2026-12-20).* Kovach Enterprises LLC.
-ORCID 0009-0008-8389-1297. DOI: 10.57967/hf/12616.
+ORCID 0009-0008-8389-1297. Zenodo DOI: 10.5281/zenodo.25460238 (concept DOI: 10.5281/zenodo.25460237). Hugging Face DOI: 10.57967/hf/12616.
