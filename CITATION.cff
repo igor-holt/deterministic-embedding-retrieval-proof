@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use these results, please cite them as below."
+type: dataset
+title: "ELF Judged-Only Retrieval Results (2026-12-20)"
+authors:
+  - family-names: Holt
+    given-names: Igor Apollovich
+    orcid: "https://orcid.org/0009-0008-8389-1297"
+    affiliation: "Kovach Enterprises LLC"
+version: "2026-12-20"
+date-released: 2026-12-20
+license: CC-BY-4.0
+repository-code: "https://github.com/igor-holt/deterministic-embedding-retrieval-proof"
+url: "https://huggingface.co/datasets/igorholt/elf-judged-only-retrieval-results"
+abstract: "Judged-queries-only BEIR retrieval evaluation (SciFact 300 judged, NFCorpus 323, FiQA 648) of EmbeddingGemma-2, Qwen3-Embedding-0.6B, BGE-M3, BM25, and exact_embed under a disclosed max_seq_length=1024 truncated protocol (not default-length MTEB), top-1000 TREC, identical-id excluded, pytrec_eval ndcg_cut.10 with hand cross-check and determinism probes. Headline: EmbeddingGemma-2 SciFact nDCG@10 0.8520. EmbeddingGemma-2 is Google's model (Apache-2.0); this is the author's evaluation/protocol/determinism work, not model authorship."
+keywords:
+  - retrieval
+  - BEIR
+  - SciFact
+  - NFCorpus
+  - FiQA
+  - nDCG
+  - EmbeddingGemma
+  - deterministic embedding
+  - ELF
