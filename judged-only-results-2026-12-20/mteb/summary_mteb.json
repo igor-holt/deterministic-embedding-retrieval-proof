@@ -1,0 +1,68 @@
+{
+  "mode": "mteb_default_kwargs_rerun",
+  "model": "google/embeddinggemma-2",
+  "tasks": [
+    "SciFact",
+    "NFCorpus"
+  ],
+  "excluded_tasks": {
+    "FiQA2018": "already upstream ndcg_at_10 0.32334; not rerun"
+  },
+  "protocol": "mteb evaluate CLI, default model kwargs; no revision pin, no max_seq_length/prompt/batch overrides (mteb default batch_size=32); judged-only max_seq1024 scores are separate and not MTEB-submittable",
+  "deviations_from_default_kwargs": [],
+  "submission": "none: no submit-results, no PR, no public flip; Igor go-ahead required before any submission",
+  "versions": {
+    "mteb": "2.28.12",
+    "sentence_transformers": "6.3.0",
+    "transformers": "5.20.2",
+    "torch": "2.11.0+cu130",
+    "python": "3.13.16",
+    "cuda_available": true,
+    "gpu": "Tesla T4"
+  },
+  "results": [
+    {
+      "task": "SciFact",
+      "command": [
+        "/usr/local/bin/mteb",
+        "evaluate",
+        "-m",
+        "google/embeddinggemma-2",
+        "-t",
+        "SciFact",
+        "--output-folder",
+        "/kaggle/working/mteb_results"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 403.1,
+      "result_path": "mteb_results/results/google__embeddinggemma-2/914f7f89142e33e77833254d9c9b90c3cef7303b/SciFact.json",
+      "model_revision_folder": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "model_revision_field": null,
+      "ndcg_at_10": 0.85162,
+      "main_score": 0.85162,
+      "sha256": "d9567005ac3e242756fdf653f22eaab0a5c08af6d243cef54f21596a4a494ec5"
+    },
+    {
+      "task": "NFCorpus",
+      "command": [
+        "/usr/local/bin/mteb",
+        "evaluate",
+        "-m",
+        "google/embeddinggemma-2",
+        "-t",
+        "NFCorpus",
+        "--output-folder",
+        "/kaggle/working/mteb_results"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 316.4,
+      "result_path": "mteb_results/results/google__embeddinggemma-2/914f7f89142e33e77833254d9c9b90c3cef7303b/NFCorpus.json",
+      "model_revision_folder": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "model_revision_field": null,
+      "ndcg_at_10": 0.3682,
+      "main_score": 0.3682,
+      "sha256": "2b5904b583b40b33770498d4a575e9b0e8fe6cc55b3882b449b0b88aaeee9dd9"
+    }
+  ],
+  "elapsed_seconds_total": 781.0
+}
