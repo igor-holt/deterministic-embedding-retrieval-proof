@@ -1,0 +1,2 @@
+f371c7dd1a5ea56cee706f5a3df6f86877ea69704b0051afd69d0649b9906184  colab_cudaq_torx_unified.ipynb
+18b68ab9cdcf0fa5332e49d5b562eb4ff31b43089b94e695d7e9cc219f4518a3  RESULTS.md
