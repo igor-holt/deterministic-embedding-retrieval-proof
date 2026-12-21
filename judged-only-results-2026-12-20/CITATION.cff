@@ -7,8 +7,8 @@ authors:
     given-names: Igor Apollovich
     orcid: "https://orcid.org/0009-0008-8389-1297"
     affiliation: "Kovach Enterprises LLC"
-version: "2026-12-20-v2"
-doi: "10.5281/zenodo.25468410"
+version: "2026-12-21-v3"  # v2 published 2026-12-20; v3 archives under concept DOI 10.5281/zenodo.25460237
+doi: "10.5281/zenodo.25468410"  # v2 DOI; v3 archives under concept DOI 10.5281/zenodo.25460237
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25460237"

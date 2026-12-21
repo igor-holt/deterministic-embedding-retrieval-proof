@@ -1,0 +1,350 @@
+{
+ "seed": 20261220,
+ "bootstrap_B": 10000,
+ "permutation_P": 10000,
+ "method": "per-query nDCG@10 recomputed from top10 grades + test qrels ideal with LINEAR gain g/log2(rank+2) = headline pytrec_eval ndcg_cut.10 scoring; percentile bootstrap 95% CI; paired sign-flip permutation two-sided; Wilcoxon signed-rank scipy if available; Holm across family = all Gemma-vs-competitor paired tests (2 datasets x 4 = 8)",
+ "correction_note": "Gate 0 correction (#dwwl3w), Igor approved rerun route 2026-12-21: supersedes stats_bootstrap.json, which used exponential gain (2^g-1) inconsistent with headline linear scoring. NFCorpus Gemma-Qwen diff +0.00562 (exp) -> +0.006736 (linear; headline +0.006690, residual = known NFCorpus tie-boundary diffs). Old file retained untouched for provenance; cite this file.",
+ "sanity_gates": [
+  {
+   "dataset": "scifact",
+   "arm": "embeddinggemma-2",
+   "linear_mean": 0.8520202907411375,
+   "headline_pytrec": 0.8520202907411374,
+   "residual": 1.1102230246251565e-16,
+   "tolerance": 1e-09,
+   "pass": true
+  },
+  {
+   "dataset": "scifact",
+   "arm": "bm25",
+   "linear_mean": 0.5597016150134456,
+   "headline_pytrec": 0.5597016150134457,
+   "residual": -1.1102230246251565e-16,
+   "tolerance": 1e-09,
+   "pass": true
+  },
+  {
+   "dataset": "scifact",
+   "arm": "qwen3-0.6b",
+   "linear_mean": 0.7001880700202538,
+   "headline_pytrec": 0.7001880700202537,
+   "residual": 1.1102230246251565e-16,
+   "tolerance": 1e-09,
+   "pass": true
+  },
+  {
+   "dataset": "scifact",
+   "arm": "bge-m3",
+   "linear_mean": 0.6423228303527941,
+   "headline_pytrec": 0.6423228303527942,
+   "residual": -1.1102230246251565e-16,
+   "tolerance": 1e-09,
+   "pass": true
+  },
+  {
+   "dataset": "scifact",
+   "arm": "exact_embed",
+   "linear_mean": 0.6446369336924269,
+   "headline_pytrec": 0.6446369336924269,
+   "residual": 0.0,
+   "tolerance": 1e-09,
+   "pass": true
+  },
+  {
+   "dataset": "nfcorpus",
+   "arm": "embeddinggemma-2",
+   "linear_mean": 0.36918988147447007,
+   "headline_pytrec": 0.36840369715448695,
+   "residual": 0.0007861843199831187,
+   "tolerance": 0.0011,
+   "pass": true,
+   "hand_mean": 0.36918988147447007,
+   "hand_abs_diff": 0.0
+  },
+  {
+   "dataset": "nfcorpus",
+   "arm": "bm25",
+   "linear_mean": 0.26741976978582177,
+   "headline_pytrec": 0.26640357122946823,
+   "residual": 0.0010161985563535425,
+   "tolerance": 0.0011,
+   "pass": true,
+   "hand_mean": 0.26741976978582177,
+   "hand_abs_diff": 0.0
+  },
+  {
+   "dataset": "nfcorpus",
+   "arm": "qwen3-0.6b",
+   "linear_mean": 0.3624534730653733,
+   "headline_pytrec": 0.36171329646429556,
+   "residual": 0.0007401766010777244,
+   "tolerance": 0.0011,
+   "pass": true,
+   "hand_mean": 0.3624534730653733,
+   "hand_abs_diff": 0.0
+  },
+  {
+   "dataset": "nfcorpus",
+   "arm": "bge-m3",
+   "linear_mean": 0.31662027751774086,
+   "headline_pytrec": 0.3156955647404359,
+   "residual": 0.0009247127773049368,
+   "tolerance": 0.0011,
+   "pass": true,
+   "hand_mean": 0.31662027751774086,
+   "hand_abs_diff": 0.0
+  },
+  {
+   "dataset": "nfcorpus",
+   "arm": "exact_embed",
+   "linear_mean": 0.31695010447409866,
+   "headline_pytrec": 0.31621772617553945,
+   "residual": 0.0007323782985592109,
+   "tolerance": 0.0011,
+   "pass": true,
+   "hand_mean": 0.31695010447409866,
+   "hand_abs_diff": 0.0
+  },
+  {
+   "dataset": "fiqa",
+   "arm": "embeddinggemma-2",
+   "linear_mean": 0.31742125729077136,
+   "headline_pytrec": 0.31742125729077136,
+   "residual": 0.0,
+   "tolerance": 1e-09,
+   "pass": true
+  }
+ ],
+ "datasets": {
+  "scifact": {
+   "embeddinggemma-2": {
+    "n": 300,
+    "mean": 0.8520202907411375,
+    "ci95": [
+     0.8183754714364255,
+     0.8837600253135337
+    ],
+    "median": 1.0,
+    "sd": 0.2885106034780154
+   },
+   "bm25": {
+    "n": 300,
+    "mean": 0.5597016150134456,
+    "ci95": [
+     0.5109209128298444,
+     0.6076159417017377
+    ],
+    "median": 0.6309297535714575,
+    "sd": 0.4263440539544802
+   },
+   "qwen3-0.6b": {
+    "n": 300,
+    "mean": 0.7001880700202538,
+    "ci95": [
+     0.6572995475057385,
+     0.742596821160306
+    ],
+    "median": 1.0,
+    "sd": 0.3772202661941942
+   },
+   "bge-m3": {
+    "n": 300,
+    "mean": 0.6423228303527941,
+    "ci95": [
+     0.5962539316183928,
+     0.6862992600783395
+    ],
+    "median": 0.6408751360657834,
+    "sd": 0.3956392403872389
+   },
+   "exact_embed": {
+    "n": 300,
+    "mean": 0.6446369336924269,
+    "ci95": [
+     0.5991427892443272,
+     0.6884801278835633
+    ],
+    "median": 0.7622168172359529,
+    "sd": 0.39890483907378577
+   }
+  },
+  "nfcorpus": {
+   "embeddinggemma-2": {
+    "n": 323,
+    "mean": 0.36918988147447007,
+    "ci95": [
+     0.33451987432307223,
+     0.40482952971077163
+    ],
+    "median": 0.3340514446642156,
+    "sd": 0.32041689844910404
+   },
+   "bm25": {
+    "n": 323,
+    "mean": 0.26741976978582177,
+    "ci95": [
+     0.23434946780034255,
+     0.29996633904475845
+    ],
+    "median": 0.15850703974098102,
+    "sd": 0.2957225003456883
+   },
+   "qwen3-0.6b": {
+    "n": 323,
+    "mean": 0.3624534730653733,
+    "ci95": [
+     0.3270368804450307,
+     0.3977866956150918
+    ],
+    "median": 0.31546487678572877,
+    "sd": 0.32701093485526445
+   },
+   "bge-m3": {
+    "n": 323,
+    "mean": 0.31662027751774086,
+    "ci95": [
+     0.2839983032888279,
+     0.3504096499163175
+    ],
+    "median": 0.2555887020300086,
+    "sd": 0.3080986682629507
+   },
+   "exact_embed": {
+    "n": 323,
+    "mean": 0.31695010447409866,
+    "ci95": [
+     0.2841770555957411,
+     0.35125591520837196
+    ],
+    "median": 0.24008317999161827,
+    "sd": 0.31011532867627994
+   }
+  },
+  "fiqa": {
+   "embeddinggemma-2": {
+    "n": 648,
+    "mean": 0.31742125729077136,
+    "ci95": [
+     0.29038657263326617,
+     0.34418398966700126
+    ],
+    "median": 0.21840743681816419,
+    "sd": 0.34732609788371477
+   }
+  }
+ },
+ "paired_tests": [
+  {
+   "dataset": "scifact",
+   "a": "embeddinggemma-2",
+   "b": "bm25",
+   "n_paired": 300,
+   "mean_diff": 0.29231867572769177,
+   "diff_ci95": [
+    0.24449994804555658,
+    0.33914881113750595
+   ],
+   "perm_p": 9.999000099990002e-05,
+   "wilcoxon_p": 1.3226892595574886e-21,
+   "holm_p": 0.0007999200079992001
+  },
+  {
+   "dataset": "scifact",
+   "a": "embeddinggemma-2",
+   "b": "qwen3-0.6b",
+   "n_paired": 300,
+   "mean_diff": 0.15183222072088365,
+   "diff_ci95": [
+    0.1124516844798877,
+    0.192594747763367
+   ],
+   "perm_p": 9.999000099990002e-05,
+   "wilcoxon_p": 7.496711540992447e-12,
+   "holm_p": 0.0007999200079992001
+  },
+  {
+   "dataset": "scifact",
+   "a": "embeddinggemma-2",
+   "b": "bge-m3",
+   "n_paired": 300,
+   "mean_diff": 0.20969746038834317,
+   "diff_ci95": [
+    0.1706342204891986,
+    0.24992181236451771
+   ],
+   "perm_p": 9.999000099990002e-05,
+   "wilcoxon_p": 1.312412601302285e-18,
+   "holm_p": 0.0007999200079992001
+  },
+  {
+   "dataset": "scifact",
+   "a": "embeddinggemma-2",
+   "b": "exact_embed",
+   "n_paired": 300,
+   "mean_diff": 0.20738335704871053,
+   "diff_ci95": [
+    0.16617862107364167,
+    0.25003841563035284
+   ],
+   "perm_p": 9.999000099990002e-05,
+   "wilcoxon_p": 1.3352583363581683e-16,
+   "holm_p": 0.0007999200079992001
+  },
+  {
+   "dataset": "nfcorpus",
+   "a": "embeddinggemma-2",
+   "b": "bm25",
+   "n_paired": 323,
+   "mean_diff": 0.1017701116886483,
+   "diff_ci95": [
+    0.07843613100937745,
+    0.1265357640562544
+   ],
+   "perm_p": 9.999000099990002e-05,
+   "wilcoxon_p": 7.536639325255735e-15,
+   "holm_p": 0.0007999200079992001
+  },
+  {
+   "dataset": "nfcorpus",
+   "a": "embeddinggemma-2",
+   "b": "qwen3-0.6b",
+   "n_paired": 323,
+   "mean_diff": 0.006736408409096773,
+   "diff_ci95": [
+    -0.007365262750646476,
+    0.020926682338732638
+   ],
+   "perm_p": 0.35906409359064095,
+   "wilcoxon_p": 0.4172567276366429,
+   "holm_p": 0.35906409359064095
+  },
+  {
+   "dataset": "nfcorpus",
+   "a": "embeddinggemma-2",
+   "b": "bge-m3",
+   "n_paired": 323,
+   "mean_diff": 0.05256960395672922,
+   "diff_ci95": [
+    0.03699237825622677,
+    0.06892992141128092
+   ],
+   "perm_p": 9.999000099990002e-05,
+   "wilcoxon_p": 1.4794502530002893e-08,
+   "holm_p": 0.0007999200079992001
+  },
+  {
+   "dataset": "nfcorpus",
+   "a": "embeddinggemma-2",
+   "b": "exact_embed",
+   "n_paired": 323,
+   "mean_diff": 0.0522397770003714,
+   "diff_ci95": [
+    0.0348848879897585,
+    0.0706296274322516
+   ],
+   "perm_p": 9.999000099990002e-05,
+   "wilcoxon_p": 5.758334186557742e-09,
+   "holm_p": 0.0007999200079992001
+  }
+ ]
+}

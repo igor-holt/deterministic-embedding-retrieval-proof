@@ -348,7 +348,7 @@
     "zenodo_v2": "10.5281/zenodo.25468410",
     "huggingface_v2": "10.57967/hf/12629"
   },
-  "version": "v2 (published 2026-12-20)",
+  "version": "v3 2026-12-21 (v2 published 2026-12-20)",
   "not_run": [
     "qwen3-0.6b fiqa (never run in this protocol)",
     "bge-m3 fiqa",
@@ -381,39 +381,49 @@
     "submission_pr": "https://github.com/embeddings-benchmark/results/pull/943 (open, CI green at staging 2026-12-20; not yet merged, no leaderboard placement claimed)"
   },
   "bootstrap_stats": {
-    "file": "stats_bootstrap.json",
-    "sha256": "246d5aa9b220479472fdd6cf3272c317476c4b887d30a3447d68432b0098e9a3",
-    "method": "per-query nDCG@10 recomputed from top-10 grades + qrels ideal (hand scorer; NFCorpus means therefore differ from pytrec headline by the tie-boundary diffs); percentile bootstrap 95% CI B=10000; paired sign-flip permutation P=10000; Holm across 8 Gemma-vs-competitor tests; seed 20261220",
+    "file": "stats_bootstrap_linear.json",
+    "sha256": "4cd414280e3dfc92439358e0d68fa532c472ff775b5fdffc5e566300a0850aa7",
+    "script": "stats_bootstrap_linear.py",
+    "method": "per-query nDCG@10 recomputed from top10 grades + test qrels ideal with LINEAR gain g/log2(rank+2) = headline pytrec_eval ndcg_cut.10 scoring; percentile bootstrap 95% CI; paired sign-flip permutation two-sided; Wilcoxon signed-rank scipy if available; Holm across family = all Gemma-vs-competitor paired tests (2 datasets x 4 = 8)",
+    "correction_note": "Gate 0 correction (#dwwl3w), Igor approved rerun route 2026-12-21: supersedes stats_bootstrap.json, which used exponential gain (2^g-1) inconsistent with headline linear scoring. NFCorpus Gemma-Qwen diff +0.00562 (exp) -> +0.006736 (linear; headline +0.006690, residual = known NFCorpus tie-boundary diffs). Old file retained untouched for provenance; cite this file.",
+    "superseded_file": "stats_bootstrap.json (exponential gain, retained untouched; sha256 246d5aa9b220479472fdd6cf3272c317476c4b887d30a3447d68432b0098e9a3)",
     "scifact_embeddinggemma2": {
-      "mean": 0.8520202907411374,
+      "mean": 0.8520202907411375,
       "ci95": [
-        0.8187194121791083,
-        0.8836975570327213
+        0.8183754714364255,
+        0.8837600253135337
       ]
     },
     "scifact_gemma_vs_qwen3_0_6b": {
       "mean_diff": 0.15183222072088365,
       "diff_ci95": [
-        0.11152926342740732,
-        0.19186370195499083
+        0.1124516844798877,
+        0.192594747763367
       ],
       "holm_p": 0.0007999200079992001
     },
     "nfcorpus_gemma_vs_qwen3_0_6b": {
-      "mean_diff": 0.005622352078740112,
+      "mean_diff": 0.006736408409096773,
       "diff_ci95": [
-        -0.00893056305432533,
-        0.020152133304538952
+        -0.007365262750646476,
+        0.020926682338732638
       ],
-      "holm_p": 0.44785521447855214,
+      "holm_p": 0.35906409359064095,
       "note": "honest null: not significant"
     },
     "fiqa_embeddinggemma2": {
       "mean": 0.31742125729077136,
       "ci95": [
-        0.29113033390856047,
-        0.34394867456768796
+        0.29038657263326617,
+        0.34418398966700126
       ]
     }
+  },
+  "system_scores": {
+    "file": "results-system.json",
+    "label": "HYBRID/ENSEMBLE SYSTEM scores, not pure embedding / not MTEB model scores",
+    "fiqa_fusion_test_ndcg_at_10": 0.33835036184101647,
+    "nfcorpus_ensemble_test_ndcg_at_10": 0.38619641528750465,
+    "kblend": "negative result, see KBLEND-REFUTATION.md"
   }
 }

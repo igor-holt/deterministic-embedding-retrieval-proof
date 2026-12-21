@@ -1,0 +1,65 @@
+{
+  "protocol": "FIQA-FUSION-VALIDATION.md pre-registered 2026-12-20T18:18Z; linear-gain nDCG@10; judged-only; identical-id excluded; top-1000; weighted RRF k=60; BM25 rankbm25 k1=1.5 b=0.75 robertson_eps, punctuation-splitting tokenizer, title+text",
+  "gates": {
+    "gemma_test_reproduced": 0.31742125729077136,
+    "gemma_test_baseline": 0.31742125729077136,
+    "bm25_test_reproduced": 0.21750918169781622,
+    "bm25_test_baseline": 0.217509,
+    "dev_emb_sha256": "40665b443c4cdbe74e786d1ae817885af3dbc68927fb8e12554735f39626b845",
+    "dev_probe": {
+      "n": 8,
+      "bit_identical_repeat": true,
+      "max_abs_diff": 0.0,
+      "sha256_pass1": "56d1d25fe51536f55c4b64bbce7ef207d7df74e2dba6faed960564205c514d42",
+      "sha256_pass2": "56d1d25fe51536f55c4b64bbce7ef207d7df74e2dba6faed960564205c514d42"
+    }
+  },
+  "dev": {
+    "n_judged": 500,
+    "gemma_alone": 0.34871183835476977,
+    "bm25_alone": 0.2287661083523714,
+    "sweep_w_gemma": {
+      "0.50": 0.34155118584891747,
+      "0.55": 0.35296168651330034,
+      "0.60": 0.3602865178225125,
+      "0.65": 0.3634144078218656,
+      "0.70": 0.36989845818621025,
+      "0.75": 0.37315464875242516,
+      "0.80": 0.36989650118875905,
+      "0.85": 0.37215841708961084,
+      "0.90": 0.3704766913343437,
+      "0.95": 0.3606567338600226,
+      "1.00": 0.34871183835476977
+    },
+    "fused_at_w_star": 0.37315464875242516,
+    "bootstrap_diff": {
+      "mean_diff": 0.024442810397655328,
+      "ci95_low": 0.008923293605884338,
+      "ci95_high": 0.039560547883571356,
+      "frac_resamples_le_0": 0.0005,
+      "n_queries": 500,
+      "resamples": 10000,
+      "seed": 42
+    }
+  },
+  "w_star_locked": 0.75,
+  "test": {
+    "n_judged": 648,
+    "gemma_alone_baseline": 0.31742125729077136,
+    "gemma_alone_reproduced": 0.31742125729077136,
+    "bm25_alone": 0.21750918169781622,
+    "fused_at_w_star": 0.33835036184101647,
+    "diff_vs_baseline": 0.020929104550245103,
+    "bootstrap_diff_vs_gemma_reproduced": {
+      "mean_diff": 0.02092910455024514,
+      "ci95_low": 0.0075080975713038055,
+      "ci95_high": 0.034501545800890356,
+      "frac_resamples_le_0": 0.0007,
+      "n_queries": 648,
+      "resamples": 10000,
+      "seed": 42
+    }
+  },
+  "decision_rule": "success iff dev fused@w* > dev gemma-alone AND test fused@w* > 0.317421",
+  "validation_success": true
+}

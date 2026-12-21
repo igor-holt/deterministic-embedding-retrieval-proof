@@ -1,0 +1,203 @@
+{
+  "status": "v3 published to GitHub 2026-12-21; archives under concept DOI 10.5281/zenodo.25460237.",
+  "label": "HYBRID/ENSEMBLE SYSTEM scores \u2014 NOT pure embedding scores, NOT MTEB model scores. Dense-alone scores in results.json are unchanged from v2.",
+  "fiqa_hybrid_fusion": {
+    "system": "EmbeddingGemma-2 + BM25 (rankbm25 k1=1.5 b=0.75 Robertson-eps), weighted RRF k=60",
+    "protocol": "dev-locked weight (FiQA dev n=500), single test application (n=648 judged), linear-gain nDCG@10, judged-only, identical-id excluded, top-1000; pre-registered 2026-12-20T18:18Z",
+    "w_star_gemma_weight": 0.75,
+    "dev": {
+      "n_judged": 500,
+      "gemma_alone": 0.34871183835476977,
+      "bm25_alone": 0.2287661083523714,
+      "fused_at_w_star": 0.37315464875242516,
+      "bootstrap_diff": {
+        "mean_diff": 0.024442810397655328,
+        "ci95_low": 0.008923293605884338,
+        "ci95_high": 0.039560547883571356,
+        "frac_resamples_le_0": 0.0005,
+        "n_queries": 500,
+        "resamples": 10000,
+        "seed": 42
+      }
+    },
+    "test": {
+      "n_judged": 648,
+      "gemma_alone": 0.31742125729077136,
+      "bm25_alone": 0.21750918169781622,
+      "fused_at_w_star": 0.33835036184101647,
+      "diff_vs_gemma": 0.020929104550245103,
+      "bootstrap_diff": {
+        "mean_diff": 0.02092910455024514,
+        "ci95_low": 0.0075080975713038055,
+        "ci95_high": 0.034501545800890356,
+        "frac_resamples_le_0": 0.0007,
+        "n_queries": 648,
+        "resamples": 10000,
+        "seed": 42
+      }
+    },
+    "validation_success": true,
+    "decision_rule": "success iff dev fused@w* > dev gemma-alone AND test fused@w* > 0.317421",
+    "source_files": [
+      "FIQA-FUSION-VALIDATION.md",
+      "fiqa_fusion_validation.json",
+      "fiqa_fusion_validation.py",
+      "FUSION-CV.md (diagnostic CV, not headline)",
+      "OVERLAY-EXPERIMENTS.md (diagnostic background)"
+    ]
+  },
+  "nfcorpus_ensemble": {
+    "system": "EmbeddingGemma-2 + Qwen3-Embedding-0.6B, weighted RRF k=60",
+    "protocol": "dev-locked weight (NFCorpus dev n=324), single test application (n=323 judged), linear-gain nDCG@10, judged-only, identical-id excluded, top-1000; pre-registered 2026-12-21T08:12Z",
+    "w_star_gemma_weight": 0.575,
+    "dev": {
+      "n_judged": 324,
+      "gemma_alone": 0.3568177742349022,
+      "qwen_alone": 0.3443238892988591,
+      "fused_at_w_star": 0.36240113532974,
+      "bootstrap_diff_vs_gemma": {
+        "mean_diff": 0.005583361094837737,
+        "ci95_low": -0.0038499278715953345,
+        "ci95_high": 0.015238034819074918,
+        "frac_resamples_le_0": 0.1283,
+        "n_queries": 324,
+        "resamples": 10000,
+        "seed": 42
+      },
+      "disclosure": "Dev gain is WEAK: +0.005583 with bootstrap 95% CI [-0.003850, +0.015238] including 0 (frac resamples <=0: 0.1283). Dev was used only to lock w*; do not cite dev gain as significant."
+    },
+    "test": {
+      "n_judged": 323,
+      "gemma_alone_reconstructed": 0.36918988147447007,
+      "gemma_alone_pytrec_official": 0.36840369715448695,
+      "qwen_alone_reconstructed": 0.3624534730653733,
+      "qwen_alone_pytrec_official": 0.36171329646429556,
+      "fused_at_w_star": 0.38619641528750465,
+      "diff_vs_gemma_reconstructed": 0.017006533813034574,
+      "bootstrap_diff": {
+        "mean_diff": 0.01700653381303457,
+        "ci95_low": 0.007599116691863232,
+        "ci95_high": 0.02659810151208564,
+        "frac_resamples_le_0": 0.0002,
+        "n_queries": 323,
+        "resamples": 10000,
+        "seed": 42
+      },
+      "disclosure": "Fused score and diff use reconstructed linear-gain baseline 0.369190; pytrec official Gemma-alone is 0.368404 (tie residual). Dense-alone headline remains pytrec 0.3684."
+    },
+    "validation_success": true,
+    "decision_rule": "success iff dev fused@w* > dev gemma-alone AND test fused@w* > 0.369190",
+    "source_files": [
+      "NFCORPUS-ENSEMBLE-VALIDATION.md",
+      "nfcorpus_ensemble_validation.json",
+      "nfcorpus_ensemble_validation.py",
+      "ENSEMBLE-CV.md (diagnostic CV, not headline)"
+    ]
+  },
+  "kblend_negative_result": {
+    "label": "NEGATIVE RESULT / REFUTATION \u2014 K-blend (cosine-preserving logK blend, PCA-8) carries no usable ranking signal conditional on cosine in this geometry; operator family closed per pre-registration unless a future pre-registration specifies a mechanism the diagnostic supports.",
+    "prereg_sha256": "a40079d210ee86a11e71130d9319497097d41f1e749cf0c2c3aeeaaaf72d25a5",
+    "gain": "2^g-1",
+    "split_seed": 20261220,
+    "fiqa": {
+      "n_dev": 325,
+      "n_test": 323,
+      "B1_a_star_dev": 0.0,
+      "B1_test_delta_vs_B0": 0.0,
+      "logK_partial_corr_given_cos": -0.05156135689046216,
+      "logK_auc_relevant": 0.4942177461352544
+    },
+    "nfcorpus": {
+      "n_dev": 163,
+      "n_test": 160,
+      "B1_a_star_dev": 0.025,
+      "B1_test_delta_vs_B0": -0.0004925726247374852,
+      "B1_test_boot95": [
+        -0.0018674963065129463,
+        0.0005850445602242588
+      ],
+      "B1_shuffle_test_delta": -0.0005143198654963054,
+      "logK_partial_corr_given_cos": -0.010895926673809694,
+      "logK_auc_relevant": 0.5642390397787085
+    },
+    "holm_B1_perm_p": {
+      "nfcorpus": 1.0,
+      "fiqa": 1.0
+    },
+    "source_files": [
+      "KBLEND-REFUTATION.md",
+      "ELF6-KBLEND-PREREGISTRATION.md",
+      "elf6_kblend_results.json",
+      "elf6_kblend_run.py"
+    ],
+    "note": "K-blend used gain 2^g-1 and a 50/50 split of judged test queries \u2014 different protocol from the system scores above; do not compare numbers across protocols."
+  },
+  "provenance_source_sha256": {
+    "/home/hatch/workspace/judged-rerun-2026-12-20/FIQA-FUSION-VALIDATION.md": {
+      "sha256": "17f372e9e126a71b31ff07d252e69e2f216b7e69c95a1277de711d99d8175c94",
+      "copied_as": "FIQA-FUSION-VALIDATION.md",
+      "bytes": 8491
+    },
+    "/home/hatch/workspace/judged-rerun-2026-12-20/NFCORPUS-ENSEMBLE-VALIDATION.md": {
+      "sha256": "1476109ce7e340dd81b919eec16dfb7ae0fba0362a7acecbdd3717ecf63eee50",
+      "copied_as": "NFCORPUS-ENSEMBLE-VALIDATION.md",
+      "bytes": 4583
+    },
+    "/home/hatch/workspace/judged-rerun-2026-12-20/OVERLAY-EXPERIMENTS.md": {
+      "sha256": "cb7eb9af6792ef52598a211ca213877a9df0e0df077ff3abb39d48c28eda0a85",
+      "copied_as": "OVERLAY-EXPERIMENTS.md",
+      "bytes": 10209
+    },
+    "/home/hatch/workspace/judged-rerun-2026-12-20/ENSEMBLE-CV.md": {
+      "sha256": "567619da14bd059256a3a9f4f1d8360029fb4f619f197258f320bff88d5c3d8b",
+      "copied_as": "ENSEMBLE-CV.md",
+      "bytes": 2734
+    },
+    "/home/hatch/workspace/judged-rerun-2026-12-20/FUSION-CV.md": {
+      "sha256": "41bbe6d01b54570ba75869b52f3a98005c8580c774a1d152d6072d7a5d29c558",
+      "copied_as": "FUSION-CV.md",
+      "bytes": 1871
+    },
+    "/home/hatch/workspace/judged-rerun-2026-12-20/results/fiqa_fusion_validation.json": {
+      "sha256": "0b007cd0f53681cdcfee2b89e79dd8288511ad568d4391fd37fb7cf4e0f72764",
+      "copied_as": "fiqa_fusion_validation.json",
+      "bytes": 2341
+    },
+    "/home/hatch/workspace/judged-rerun-2026-12-20/results/nfcorpus_ensemble_validation.json": {
+      "sha256": "14b78faafa996f7318759ea434c320e1f1c49dbea6827b8b54e19e03c2736296",
+      "copied_as": "nfcorpus_ensemble_validation.json",
+      "bytes": 4017
+    },
+    "/home/hatch/workspace/judged-rerun-2026-12-20/fiqa_fusion_validation.py": {
+      "sha256": "ee8a08b0fea1260f9dbbe8da4fd37f488dc371465e1b910aa1f3a2b526371d8f",
+      "copied_as": "fiqa_fusion_validation.py",
+      "bytes": 13487
+    },
+    "/home/hatch/workspace/judged-rerun-2026-12-20/nfcorpus_ensemble_validation.py": {
+      "sha256": "e8e4dc70b684e8d002d869b2ab346264914561ae637f28ff001b5ab8b2aaf39a",
+      "copied_as": "nfcorpus_ensemble_validation.py",
+      "bytes": 10630
+    },
+    "/home/hatch/workspace/colab-cudaq-torx-2026-12-20/ELF6-KBLEND-PREREGISTRATION.md": {
+      "sha256": "a40079d210ee86a11e71130d9319497097d41f1e749cf0c2c3aeeaaaf72d25a5",
+      "copied_as": "ELF6-KBLEND-PREREGISTRATION.md",
+      "bytes": 5142
+    },
+    "/home/hatch/workspace/colab-cudaq-torx-2026-12-20/elf6-kblend-run/README.md": {
+      "sha256": "ab12452952becba949d05dfe7931213e55d132a3f935a7a8abd31bab94ad4753",
+      "copied_as": "KBLEND-REFUTATION.md",
+      "bytes": 3571
+    },
+    "/home/hatch/workspace/colab-cudaq-torx-2026-12-20/elf6-kblend-run/results.json": {
+      "sha256": "db71552caacbb2792db82cee8037f8afdac161ad4b4ddcb779e7c424c5c9b972",
+      "copied_as": "elf6_kblend_results.json",
+      "bytes": 14435
+    },
+    "/home/hatch/workspace/colab-cudaq-torx-2026-12-20/elf6-kblend-run/elf6_kblend_run.py": {
+      "sha256": "8eb7cb750e2f427eafcdac91a1f716c6d9eaa2ef6bc487467108cbb094956f48",
+      "copied_as": "elf6_kblend_run.py",
+      "bytes": 19534
+    }
+  },
+  "dense_alone_unchanged": "results.json result cells, results.csv, mteb/* byte-identical to publish-v2 except results.json version/pointer metadata and bootstrap_stats correction block (Gate 0 linear-gain rerun stats_bootstrap_linear.json supersedes exp-gain stats_bootstrap.json, retained untouched)."
+}

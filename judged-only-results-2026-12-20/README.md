@@ -2,10 +2,35 @@
 license: cc-by-4.0
 language: en
 tags: [retrieval, beir, scifact, nfcorpus, fiqa, ndcg, embeddinggemma, deterministic-embedding, elf]
-pretty_name: ELF Judged-Only Retrieval Results 2026-12-20 (v2)
+pretty_name: ELF Judged-Only Retrieval Results 2026-12-20 (v3, 2026-12-21)
 ---
 
-# ELF Judged-Only Retrieval Results (2026-12-20) — v2
+# ELF Judged-Only Retrieval Results (2026-12-20) — v3 (2026-12-21)
+
+> **v3 (2026-12-21):** adds two
+> dev-locked HYBRID/ENSEMBLE SYSTEM scores (FiQA fusion, NFCorpus ensemble —
+> not pure embedding / not MTEB model scores; dense-alone scores unchanged)
+> and the K-blend negative result. See `SYSTEM-SCORES.md`,
+> `results-system.json`, `CHANGELOG-v3.md`. DOIs below are v2;
+> v3 archives under concept DOI 10.5281/zenodo.25460237.
+
+## v3 additions
+
+- **FiQA hybrid system** (EmbeddingGemma-2 + BM25, weighted RRF k=60, dev-locked
+  w\*=0.75): test nDCG@10 **0.338350** vs Gemma-alone 0.317421 (+0.020929,
+  bootstrap 95% CI [+0.007508, +0.034502], n=648 judged). System score, not a
+  pure-embedding score. `FIQA-FUSION-VALIDATION.md`.
+- **NFCorpus ensemble system** (EmbeddingGemma-2 + Qwen3-Embedding-0.6B, weighted
+  RRF k=60, dev-locked w\*=0.575): test nDCG@10 **0.386196** vs Gemma-alone
+  reconstructed 0.369190 (pytrec official 0.368404), +0.017007, CI
+  [+0.007599, +0.026598], n=323 judged. Dev gain weak (CI includes 0) —
+  disclosed in `SYSTEM-SCORES.md`. `NFCORPUS-ENSEMBLE-VALIDATION.md`.
+- **K-blend negative result:** cosine-preserving logK blend (PCA-8) refuted —
+  FiQA dev a\*=0; NFCorpus test delta -0.000493 (CI includes 0), shuffle
+  indistinguishable; logK partial corr given cosine -0.011 / -0.052.
+  `KBLEND-REFUTATION.md`.
+
+## v2 (published) content below
 
 > **v2 (published 2026-12-20):** adds the two completed cells
 > (exact_embed NFCorpus, Qwen3-4B FiQA), the MTEB default-kwargs rerun, and bootstrap
@@ -86,20 +111,29 @@ sentence-transformers 6.3.0, Tesla T4; mteb-resolved revision folder
 - The judged-only numbers in the table above remain a non-default experiment and are
   not themselves MTEB-submittable. See `MTEB-ELIGIBILITY.md`.
 
-## Bootstrap statistics (v2 addition)
+## Bootstrap statistics (v2 addition; linear-gain correction in v3)
 
-`stats_bootstrap.json` (sha256 `246d5aa9…e9a3`): per-query nDCG@10 recomputed from
-top-10 grades + qrels ideal (hand scorer — NFCorpus means therefore differ from the
-pytrec headline by the tie-boundary diffs), percentile bootstrap 95% CI (B=10,000),
-paired sign-flip permutation (P=10,000), Holm across the 8 Gemma-vs-competitor tests,
-seed 20261220.
+`stats_bootstrap_linear.json` (sha256 `4cd41428…0aa7`, script
+`stats_bootstrap_linear.py`): per-query nDCG@10 recomputed from top-10 grades +
+qrels ideal with LINEAR gain g/log2(rank+2) — the headline pytrec_eval
+scoring — percentile bootstrap 95% CI (B=10,000), paired sign-flip permutation
+(P=10,000), Holm across the 8 Gemma-vs-competitor tests, seed 20261220.
+NFCorpus means differ from the pytrec headline only by the known tie-boundary
+residuals (<=0.001016; Gemma 0.369190 reconstructed vs 0.368404 pytrec).
 
-- SciFact EmbeddingGemma-2 mean 0.8520, CI95 [0.8187, 0.8837]; vs Qwen3-0.6B
-  diff +0.1518, CI95 [0.1115, 0.1919], Holm p=0.0008 — significant vs all SciFact
+Correction (#dwwl3w, Igor approved rerun route 2026-12-21): the v2 file
+`stats_bootstrap.json` (retained untouched for provenance) used exponential
+gain (2^g-1), inconsistent with headline linear scoring; its NFCorpus
+Gemma-vs-Qwen3-0.6B diff +0.0056, CI95 [-0.0089, 0.0202], Holm p=0.448
+belonged to that exp-gain estimate and are superseded by the linear rerun
+below. No conclusion changed.
+
+- SciFact EmbeddingGemma-2 mean 0.8520, CI95 [0.8184, 0.8838]; vs Qwen3-0.6B
+  diff +0.1518, CI95 [0.1125, 0.1926], Holm p=0.0008 — significant vs all SciFact
   competitors.
-- NFCorpus EmbeddingGemma-2 vs Qwen3-0.6B diff +0.0056, CI95 [-0.0089, 0.0202],
-  Holm p=0.448 — **not significant (honest null)**.
-- FiQA EmbeddingGemma-2 mean 0.3174, CI95 [0.2911, 0.3439].
+- NFCorpus EmbeddingGemma-2 vs Qwen3-0.6B diff +0.0067 (headline +0.00669),
+  CI95 [-0.0074, 0.0209], Holm p=0.359 — **not significant (honest null)**.
+- FiQA EmbeddingGemma-2 mean 0.3174, CI95 [0.2904, 0.3442].
 
 ## Correction (2026-12-20, flagged by Codex #non0by)
 
