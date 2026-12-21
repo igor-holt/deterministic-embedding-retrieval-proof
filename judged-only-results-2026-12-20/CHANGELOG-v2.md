@@ -1,7 +1,6 @@
-# CHANGELOG — v2 (staged locally 2026-12-20, unpublished)
+# CHANGELOG — v2 (published 2026-12-20)
 
-Staged for Igor's review. Nothing in this folder has been pushed to GitHub,
-Hugging Face, or Zenodo, and no v2 DOI has been minted.
+Published 2026-12-20 on Igor's approval. GitHub commit d133904528c2971b3aafd9b340631a48bff8f034, release v2026-12-20-results-v2, Zenodo v2 DOI 10.5281/zenodo.25468410 (concept 10.5281/zenodo.25460237). Hugging Face commit fa34e74860a2a6a4092079802aa0434dd8845d29; v2 HF version DOI pending minting in repo Settings (no public API endpoint). DOI backfill applied after minting.
 
 ## Completed cells added
 

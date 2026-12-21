@@ -10,7 +10,7 @@
     "top_k_trec": 1000,
     "identical_id_excluded": true,
     "scorer": "pytrec_eval ndcg_cut.10 + hand linear cross-check",
-    "disclosure": "Per-arm caps: max_seq_length=1024 applies only to the SentenceTransformer dense arms (EmbeddingGemma-2, Qwen3-Embedding-0.6B, Qwen3-Embedding-4B, BGE-M3); exact_embed uses its tokenizer max_len=256; BM25 has no token cap; NOT default-length MTEB. EmbeddingGemma-2 pytrec vs hand diff: SciFact 0.0, FiQA 0.0, NFCorpus 0.000786 (score ties at rank-10 boundary; pytrec headline). Correction 2026-12-20 (Codex #non0by); HF DOI 10.57967/hf/12616 snapshot predates this correction, new version DOI after completion.",
+    "disclosure": "Per-arm caps: max_seq_length=1024 applies only to the SentenceTransformer dense arms (EmbeddingGemma-2, Qwen3-Embedding-0.6B, Qwen3-Embedding-4B, BGE-M3); exact_embed uses its tokenizer max_len=256; BM25 has no token cap; NOT default-length MTEB. EmbeddingGemma-2 pytrec vs hand diff: SciFact 0.0, FiQA 0.0, NFCorpus 0.000786 (score ties at rank-10 boundary; pytrec headline). Correction 2026-12-20 (Codex #non0by); HF DOI 10.57967/hf/12616 snapshot predates this correction, v2 published 2026-12-20; new HF version DOI pending minting.",
     "truncation_caps": {
       "sentence_transformer_arms_max_seq_length": 1024,
       "arms_at_1024": [
@@ -345,9 +345,10 @@
     "zenodo_v1": "10.5281/zenodo.25460238",
     "zenodo_concept": "10.5281/zenodo.25460237",
     "huggingface_v1_snapshot": "10.57967/hf/12616",
-    "v2": "to be minted on publish (not yet minted)"
+    "zenodo_v2": "10.5281/zenodo.25468410",
+    "huggingface_v2": "pending minting in repo Settings (no public API endpoint)"
   },
-  "version": "v2 (staged locally 2026-12-20, unpublished)",
+  "version": "v2 (published 2026-12-20)",
   "not_run": [
     "qwen3-0.6b fiqa (never run in this protocol)",
     "bge-m3 fiqa",
