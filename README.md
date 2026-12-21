@@ -10,17 +10,7 @@ presented as the 10,000-run verdict.
 
 ## Where the files live
 
-This package is published in two places with identical text artifacts:
-
-- **Hugging Face dataset** — `igorholt/deterministic-embedding-retrieval-proof`
-  (https://huggingface.co/datasets/igorholt/deterministic-embedding-retrieval-proof):
-  the complete package, including the binary artifacts (embedding NPZs, similarity NPZ,
-  heatmap PNGs).
-- **GitHub repo** — `igor-holt/deterministic-embedding-retrieval-proof`
-  (https://github.com/igor-holt/deterministic-embedding-retrieval-proof): the text
-  artifacts and scripts only. The GitHub connector cannot push binary files, so the
-  binary artifacts (embeddings, similarity matrix NPZ, heatmap PNGs) live on the
-  Hugging Face dataset linked above.
+GitHub hosts the historical proof text and scripts. The [ELF technical preview](https://github.com/igor-holt/deterministic-embedding-retrieval-proof/tree/v0.1.0-preview.1) contains the verifier, documentation, tests and synthetic examples. Historical proof data and external binaries are excluded from the preview.
 
 ## License
 
@@ -28,7 +18,7 @@ The original embedding proof package retains its [CC BY 4.0](https://creativecom
 
 **ELF integration** — The project reserves rights in its original ELF software, scripts, workflows and documentation. Commercial use requires a separate written agreement. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for scope, existing rights and third-party references. The technical preview excludes corpus text, external model files and private captures.
 
-## ELF integration — summary, keywords, and commercial pilot
+## ELF integration and technical preview
 
 **Keywords:** ELF protocol, deterministic embeddings, deterministic JSONL manifest, manifest validation, reproducible plans, offline artifact verification, artifact receiver, canonicalization, Python CLI, Go conformance, embedding retrieval proof, permutation invariance.
 
@@ -36,14 +26,14 @@ The original embedding proof package retains its [CC BY 4.0](https://creativecom
 
 **License split:** the original embedding proof package remains under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original ELF integration material is **all rights reserved** — commercial use, embedding, redistribution or sublicensing requires a separate written agreement. See [LICENSE](LICENSE) and [NOTICE](NOTICE). Third-party material (speedrunpapi engine, all-MiniLM-L6-v2 model, proof data) retains its own terms; this repository grants no rights in those.
 
-**Commercial pilot (evaluation only):** ELF is offered for a limited technical-evaluation pilot — one pipeline, the bundled synthetic fixtures plus your own manifests, reproducible plan/verify runs and a written evidence report. Pricing is quoted per pilot (contact-for-pricing). To start a conversation, open a GitHub issue on this repository describing your pipeline and what you need to verify; commercial production use is covered only by a separate written agreement. No production certification, full-workspace coverage claim, or ROI guarantee is made or implied.
+The commercial pilot is on hold. This GitHub preview is for technical evaluation only. Commercial use requires a separate written agreement.
 
 ### FAQ
 
 - **Is ELF production-ready?** No. It is draft v0.1.0 for technical evaluation (see [COMMERCIAL_ADOPTION_STATUS.md](elf/docs/COMMERCIAL_ADOPTION_STATUS.md) and [RELEASE_GATES.md](elf/docs/RELEASE_GATES.md)).
 - **What are the license terms?** Proof package: CC BY 4.0. ELF integration: all rights reserved; commercial use needs a separate written agreement ([LICENSE](LICENSE), [NOTICE](NOTICE)).
 - **How do I run it?** Python 3.11+; `python3 elf/elfctl capabilities`, then validate/plan/verify the bundled fixture — see the [quickstart](elf/docs/AGENT_QUICKSTART.md).
-- **Where are the binary artifacts?** Embeddings/heatmaps (NPZ/PNG) are on the Hugging Face dataset linked in "Where the files live" below; this repo carries text artifacts and code.
+- **Are binary artifacts included?** The technical preview excludes model files, embeddings and heatmaps.
 
 ## What this is
 
