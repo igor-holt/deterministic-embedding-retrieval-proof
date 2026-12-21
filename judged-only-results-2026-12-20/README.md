@@ -11,8 +11,9 @@ pretty_name: ELF Judged-Only Retrieval Results 2026-12-20 (v3, 2026-12-21)
 > dev-locked HYBRID/ENSEMBLE SYSTEM scores (FiQA fusion, NFCorpus ensemble —
 > not pure embedding / not MTEB model scores; dense-alone scores unchanged)
 > and the K-blend negative result. See `SYSTEM-SCORES.md`,
-> `results-system.json`, `CHANGELOG-v3.md`. DOIs below are v2;
-> v3 archives under concept DOI 10.5281/zenodo.25460237.
+> `results-system.json`, `CHANGELOG-v3.md`. v3 Hugging Face DOI
+> 10.57967/hf/12655; v3 Zenodo DOI 10.5281/zenodo.25491174
+> (concept DOI 10.5281/zenodo.25460237).
 
 ## v3 additions
 
@@ -37,10 +38,10 @@ pretty_name: ELF Judged-Only Retrieval Results 2026-12-20 (v3, 2026-12-21)
 > statistics. See `CHANGELOG-v2.md`.
 
 **Author:** Igor Apollovich Holt (ORCID [0009-0008-8389-1297](https://orcid.org/0009-0008-8389-1297)), Kovach Enterprises LLC
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25468410.svg)](https://doi.org/10.5281/zenodo.25468410)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25491174.svg)](https://doi.org/10.5281/zenodo.25491174)
 
-**Zenodo DOI (v2):** [10.5281/zenodo.25468410](https://doi.org/10.5281/zenodo.25468410) (concept DOI [10.5281/zenodo.25460237](https://doi.org/10.5281/zenodo.25460237); v1 DOI 10.5281/zenodo.25460238; GitHub release [v2026-12-20-results-v2](https://github.com/igor-holt/deterministic-embedding-retrieval-proof/releases/tag/v2026-12-20-results-v2), published 2026-12-20)  
-**Hugging Face DOI (v2):** [10.57967/hf/12629](https://doi.org/10.57967/hf/12629) (v1 snapshot DOI 10.57967/hf/12616 predates the 2026-12-20 protocol-scope correction below; v2 adds the completed arms)
+**Zenodo DOI (v3):** [10.5281/zenodo.25491174](https://doi.org/10.5281/zenodo.25491174) (concept DOI [10.5281/zenodo.25460237](https://doi.org/10.5281/zenodo.25460237); v2 DOI 10.5281/zenodo.25468410; v1 DOI 10.5281/zenodo.25460238; GitHub release [v2026-12-21-results-v3](https://github.com/igor-holt/deterministic-embedding-retrieval-proof/releases/tag/v2026-12-21-results-v3), published 2026-12-21)  
+**Hugging Face DOI (v3):** [10.57967/hf/12655](https://doi.org/10.57967/hf/12655) (v2 DOI 10.57967/hf/12629; v1 snapshot DOI 10.57967/hf/12616 predates the 2026-12-20 protocol-scope correction below; v2 adds the completed arms)
 
 ## Headline result
 
@@ -147,4 +148,4 @@ No scores changed.
 ## Citation
 
 Holt, I. A. (2026). *ELF Judged-Only Retrieval Results (2026-12-20).* Kovach Enterprises LLC.
-ORCID 0009-0008-8389-1297. v2 Zenodo DOI: 10.5281/zenodo.25468410 (concept DOI: 10.5281/zenodo.25460237; v1: 10.5281/zenodo.25460238). v2 Hugging Face DOI: 10.57967/hf/12629 (v1: 10.57967/hf/12616).
+ORCID 0009-0008-8389-1297. v3 Zenodo DOI: 10.5281/zenodo.25491174 (concept DOI: 10.5281/zenodo.25460237; v2: 10.5281/zenodo.25468410; v1: 10.5281/zenodo.25460238). v3 Hugging Face DOI: 10.57967/hf/12655 (v2: 10.57967/hf/12629; v1: 10.57967/hf/12616).
