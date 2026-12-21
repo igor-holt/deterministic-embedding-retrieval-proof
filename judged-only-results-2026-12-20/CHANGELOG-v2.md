@@ -34,7 +34,7 @@ Published 2026-12-20 on Igor's approval. GitHub commit d133904528c2971b3aafd9b34
   zero deviations from default kwargs. FiQA2018 not rerun (already upstream
   0.32334).
 - PR https://github.com/embeddings-benchmark/results/pull/943 — open, CI green
-  at staging time, **not yet merged**; no leaderboard placement claimed.
+  at staging time; **merged 2026-12-21** (Samoed), results now upstream.
 - New files: `mteb/SciFact.json` (sha256 `d9567005…ec5`),
   `mteb/NFCorpus.json` (`2b5904b5…9dd9`), `mteb/summary_mteb.json`
   (`db2c8dcf…dd47`) — hashes verified against `summary_mteb.json` and recorded
@@ -109,6 +109,6 @@ Published 2026-12-20 on Igor's approval. GitHub commit d133904528c2971b3aafd9b34
 3. Backfill the minted v2 DOIs into README.md, CITATION.cff,
    zenodo-metadata.json/.zenodo.json, results.json; regenerate SHA256SUMS.txt;
    push the backfill to HF + GitHub.
-4. After PR #943 merges upstream (watch running), update the MTEB section from
-   "PR open" to merged/leaderboard placement — separate small update, not part
-   of v2 unless merge lands first.
+4. ~~After PR #943 merges upstream, update the MTEB section from "PR open" to
+   merged~~ — done 2026-12-21 (PR #943 merged that morning; wording updated
+   in place, no new DOI/release).

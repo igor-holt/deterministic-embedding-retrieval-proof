@@ -105,9 +105,10 @@ sentence-transformers 6.3.0, Tesla T4; mteb-resolved revision folder
 - SciFact nDCG@10 **0.85162**; NFCorpus nDCG@10 **0.3682** (files in `mteb/`, sha256 in
   `results.json`).
 - FiQA2018 was not rerun: it is already upstream at nDCG@10 0.32334.
-- Submitted as https://github.com/embeddings-benchmark/results/pull/943 — open with CI
-  green at staging time (2026-12-20), **not yet merged**; no leaderboard placement is
-  claimed until upstream merges it.
+- Submitted as https://github.com/embeddings-benchmark/results/pull/943 — approved and
+  **merged 2026-12-21** (Samoed, CI 4/4 green); SciFact 0.85162 / NFCorpus 0.3682 are
+  now upstream in `embeddings-benchmark/results` under
+  `results/google__embeddinggemma-2/914f7f89142e33e77833254d9c9b90c3cef7303b/`.
 - The judged-only numbers in the table above remain a non-default experiment and are
   not themselves MTEB-submittable. See `MTEB-ELIGIBILITY.md`.
 

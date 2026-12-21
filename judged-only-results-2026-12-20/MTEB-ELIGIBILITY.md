@@ -1,4 +1,4 @@
-# MTEB / BEIR submission eligibility (checked 2026-12-20; updated v2 staging)
+# MTEB / BEIR submission eligibility (checked 2026-12-20; PR merged 2026-12-21)
 
 - MTEB results repo (embeddings-benchmark/results): results must be produced with the `mteb`
   reference implementation (`mteb evaluate`) and submitted via `mteb submit-results` /
@@ -14,6 +14,8 @@
   (SciFact 0.85162, NFCorpus 0.3682; mteb 2.28.12; revision folder
   914f7f89142e33e77833254d9c9b90c3cef7303b). FiQA2018 already upstream (0.32334),
   not rerun. Result files in `mteb/` with sha256 in `results.json`.
-- Submission PR OPEN: https://github.com/embeddings-benchmark/results/pull/943
-  (CI green at staging 2026-12-20, not yet merged). No leaderboard placement is
-  claimed until upstream merges it.
+- Submission PR MERGED: https://github.com/embeddings-benchmark/results/pull/943
+  approved and merged 2026-12-21 (Samoed, CI 4/4 green). SciFact 0.85162 /
+  NFCorpus 0.3682 are now upstream under
+  `results/google__embeddinggemma-2/914f7f89142e33e77833254d9c9b90c3cef7303b/`.
+  No specific leaderboard rank is claimed here.

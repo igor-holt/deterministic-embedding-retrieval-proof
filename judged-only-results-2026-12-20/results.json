@@ -378,7 +378,7 @@
       "mteb/summary_mteb.json": "db2c8dcfae2bc378604f734665c8f3102430b52bc9667866f508de4505cddd47"
     },
     "fiqa2018": "not rerun; already upstream ndcg_at_10 0.32334",
-    "submission_pr": "https://github.com/embeddings-benchmark/results/pull/943 (open, CI green at staging 2026-12-20; not yet merged, no leaderboard placement claimed)"
+    "submission_pr": "https://github.com/embeddings-benchmark/results/pull/943 (approved and merged 2026-12-21 by Samoed, CI 4/4 green; SciFact 0.85162 / NFCorpus 0.3682 now upstream under results/google__embeddinggemma-2/914f7f89142e33e77833254d9c9b90c3cef7303b/; no specific leaderboard rank claimed)"
   },
   "bootstrap_stats": {
     "file": "stats_bootstrap_linear.json",
