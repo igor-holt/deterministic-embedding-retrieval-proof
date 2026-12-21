@@ -7,16 +7,15 @@ pretty_name: ELF Judged-Only Retrieval Results 2026-12-20 (v2)
 
 # ELF Judged-Only Retrieval Results (2026-12-20) — v2
 
-> **v2 staging note (2026-12-20):** this copy adds the two completed cells
+> **v2 (published 2026-12-20):** adds the two completed cells
 > (exact_embed NFCorpus, Qwen3-4B FiQA), the MTEB default-kwargs rerun, and bootstrap
-> statistics. It has NOT been published; v2 DOIs will be minted on publish. See
-> `CHANGELOG-v2.md`. The DOIs below are the v1 DOIs.
+> statistics. See `CHANGELOG-v2.md`.
 
 **Author:** Igor Apollovich Holt (ORCID [0009-0008-8389-1297](https://orcid.org/0009-0008-8389-1297)), Kovach Enterprises LLC
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25468410.svg)](https://doi.org/10.5281/zenodo.25468410)
 
 **Zenodo DOI (v2):** [10.5281/zenodo.25468410](https://doi.org/10.5281/zenodo.25468410) (concept DOI [10.5281/zenodo.25460237](https://doi.org/10.5281/zenodo.25460237); v1 DOI 10.5281/zenodo.25460238; GitHub release [v2026-12-20-results-v2](https://github.com/igor-holt/deterministic-embedding-retrieval-proof/releases/tag/v2026-12-20-results-v2), published 2026-12-20)  
-**Hugging Face DOI:** [10.57967/hf/12616](https://doi.org/10.57967/hf/12616) (Hugging Face dataset snapshot; that snapshot predates the 2026-12-20 protocol-scope correction below — v2 adds the completed arms; v2 is published on Hugging Face; a new HF version DOI is pending minting in repo Settings)
+**Hugging Face DOI (v2):** [10.57967/hf/12629](https://doi.org/10.57967/hf/12629) (v1 snapshot DOI 10.57967/hf/12616 predates the 2026-12-20 protocol-scope correction below; v2 adds the completed arms)
 
 ## Headline result
 
@@ -107,10 +106,10 @@ seed 20261220.
 An earlier version of this README claimed max_seq_length=1024 for all dense arms. That was
 false: max_seq_length=1024 applies only to the SentenceTransformer dense arms (EmbeddingGemma-2, Qwen3-Embedding-0.6B, Qwen3-Embedding-4B, BGE-M3); exact_embed uses its tokenizer max_len=256; BM25 has no token cap. It also implied a zero hand-check diff generally; the EmbeddingGemma-2
 NFCorpus hand diff is 0.000786 (SciFact and FiQA are 0.0). The HF DOI 10.57967/hf/12616 snapshot
-predates this correction; v2 adds the completed arms and is published; a new HF version DOI is pending minting in repo Settings.
+predates this correction; v2 (HF DOI 10.57967/hf/12629) adds the completed arms.
 No scores changed.
 
 ## Citation
 
 Holt, I. A. (2026). *ELF Judged-Only Retrieval Results (2026-12-20).* Kovach Enterprises LLC.
-ORCID 0009-0008-8389-1297. v2 Zenodo DOI: 10.5281/zenodo.25468410 (concept DOI: 10.5281/zenodo.25460237; v1: 10.5281/zenodo.25460238). v1 Hugging Face DOI: 10.57967/hf/12616; v2 HF version DOI pending minting.
+ORCID 0009-0008-8389-1297. v2 Zenodo DOI: 10.5281/zenodo.25468410 (concept DOI: 10.5281/zenodo.25460237; v1: 10.5281/zenodo.25460238). v2 Hugging Face DOI: 10.57967/hf/12629 (v1: 10.57967/hf/12616).

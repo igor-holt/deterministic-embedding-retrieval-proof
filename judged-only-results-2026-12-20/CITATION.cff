@@ -14,13 +14,16 @@ identifiers:
     value: "10.5281/zenodo.25460237"
     description: "Zenodo concept DOI (all versions)"
   - type: doi
+    value: "10.57967/hf/12629"
+    description: "Hugging Face dataset DOI (v2, current)"
+  - type: doi
     value: "10.57967/hf/12616"
-    description: "Hugging Face dataset snapshot DOI (predates 2026-12-20 protocol-scope correction; v2 HF version DOI pending minting)"
+    description: "Hugging Face dataset snapshot DOI (v1; predates 2026-12-20 protocol-scope correction)"
 date-released: 2026-12-20
 license: CC-BY-4.0
 repository-code: "https://github.com/igor-holt/deterministic-embedding-retrieval-proof"
 url: "https://huggingface.co/datasets/igorholt/elf-judged-only-retrieval-results"
-abstract: "Judged-queries-only BEIR retrieval evaluation (SciFact 300 judged, NFCorpus 323, FiQA 648) of EmbeddingGemma-2, Qwen3-Embedding-0.6B, Qwen3-Embedding-4B (FiQA, fp16 disclosed), BGE-M3, BM25, and exact_embed under disclosed per-arm truncation caps (max_seq_length=1024 applies only to the SentenceTransformer dense arms (EmbeddingGemma-2, Qwen3-Embedding-0.6B, Qwen3-Embedding-4B, BGE-M3); exact_embed uses its tokenizer max_len=256; BM25 has no token cap; not default-length MTEB), top-1000 TREC, identical-id excluded, pytrec_eval ndcg_cut.10 with hand cross-check and determinism probes. Headline: EmbeddingGemma-2 SciFact nDCG@10 0.8520. EmbeddingGemma-2 is Google's model (Apache-2.0); this is the author's evaluation/protocol/determinism work, not model authorship. EmbeddingGemma-2 hand-check diff: SciFact/FiQA 0.0, NFCorpus 0.000786. HF DOI snapshot predates the 2026-12-20 protocol-scope correction. v2 adds exact_embed NFCorpus 0.3162, Qwen3-4B FiQA 0.5902, MTEB default-kwargs SciFact 0.85162 / NFCorpus 0.3682 (PR embeddings-benchmark/results#943 open, not merged), and bootstrap statistics; v2 Zenodo DOI 10.5281/zenodo.25468410; v2 HF version DOI pending minting."
+abstract: "Judged-queries-only BEIR retrieval evaluation (SciFact 300 judged, NFCorpus 323, FiQA 648) of EmbeddingGemma-2, Qwen3-Embedding-0.6B, Qwen3-Embedding-4B (FiQA, fp16 disclosed), BGE-M3, BM25, and exact_embed under disclosed per-arm truncation caps (max_seq_length=1024 applies only to the SentenceTransformer dense arms (EmbeddingGemma-2, Qwen3-Embedding-0.6B, Qwen3-Embedding-4B, BGE-M3); exact_embed uses its tokenizer max_len=256; BM25 has no token cap; not default-length MTEB), top-1000 TREC, identical-id excluded, pytrec_eval ndcg_cut.10 with hand cross-check and determinism probes. Headline: EmbeddingGemma-2 SciFact nDCG@10 0.8520. EmbeddingGemma-2 is Google's model (Apache-2.0); this is the author's evaluation/protocol/determinism work, not model authorship. EmbeddingGemma-2 hand-check diff: SciFact/FiQA 0.0, NFCorpus 0.000786. HF DOI snapshot predates the 2026-12-20 protocol-scope correction. v2 adds exact_embed NFCorpus 0.3162, Qwen3-4B FiQA 0.5902, MTEB default-kwargs SciFact 0.85162 / NFCorpus 0.3682 (PR embeddings-benchmark/results#943 open, not merged), and bootstrap statistics; v2 Zenodo DOI 10.5281/zenodo.25468410; v2 HF DOI 10.57967/hf/12629 (v1 HF snapshot 10.57967/hf/12616)."
 keywords:
   - retrieval
   - BEIR

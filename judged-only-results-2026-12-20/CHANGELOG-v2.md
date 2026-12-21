@@ -1,6 +1,6 @@
 # CHANGELOG — v2 (published 2026-12-20)
 
-Published 2026-12-20 on Igor's approval. GitHub commit d133904528c2971b3aafd9b340631a48bff8f034, release v2026-12-20-results-v2, Zenodo v2 DOI 10.5281/zenodo.25468410 (concept 10.5281/zenodo.25460237). Hugging Face commit fa34e74860a2a6a4092079802aa0434dd8845d29; v2 HF version DOI pending minting in repo Settings (no public API endpoint). DOI backfill applied after minting.
+Published 2026-12-20 on Igor's approval. GitHub commit d133904528c2971b3aafd9b340631a48bff8f034, release v2026-12-20-results-v2, Zenodo v2 DOI 10.5281/zenodo.25468410 (concept 10.5281/zenodo.25460237). Hugging Face commit fa34e74860a2a6a4092079802aa0434dd8845d29; v2 HF DOI 10.57967/hf/12629 (minted in repo Settings; v1 was 10.57967/hf/12616). Final DOI backfill applied 2026-12-20 to README/CITATION/metadata/results/CHANGELOG on GitHub and Hugging Face; published record complete.
 
 ## Completed cells added
 
