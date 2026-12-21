@@ -1,3 +1,17 @@
+# CHANGELOG — v3.1 (2026-12-21)
+
+Metadata-correction release only; **no results changed**. Igor approved
+2026-12-21. The v3 Zenodo record (10.5281/zenodo.25491174) archived the
+pre-correction root `.zenodo.json`: its description said MTEB PR
+embeddings-benchmark/results#943 was still open (pre-merge wording) and its related
+Hugging Face DOI was v2 10.57967/hf/12629. v3.1 corrects the archived
+metadata: PR #943 approved and merged 2026-12-21 (SciFact 0.85162 /
+NFCorpus 0.3682 upstream), related HF DOI v3 10.57967/hf/12655, v3
+Zenodo DOI cited. Version bumped to `2026-12-21-v3.1` in root +
+package `.zenodo.json`/`CITATION.cff`/`zenodo-metadata.json`/README;
+SHA256SUMS regenerated. Dense-alone and hybrid/ensemble system scores
+unchanged from v3.
+
 # CHANGELOG — v3 (2026-12-21)
 
 Published to GitHub 2026-12-21 at the author's explicit go-ahead (Gate 1);

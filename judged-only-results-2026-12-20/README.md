@@ -2,10 +2,10 @@
 license: cc-by-4.0
 language: en
 tags: [retrieval, beir, scifact, nfcorpus, fiqa, ndcg, embeddinggemma, deterministic-embedding, elf]
-pretty_name: ELF Judged-Only Retrieval Results 2026-12-20 (v3, 2026-12-21)
+pretty_name: ELF Judged-Only Retrieval Results 2026-12-20 (v3.1, 2026-12-21)
 ---
 
-# ELF Judged-Only Retrieval Results (2026-12-20) — v3 (2026-12-21)
+# ELF Judged-Only Retrieval Results (2026-12-20) — v3.1 (2026-12-21)
 
 > **v3 (2026-12-21):** adds two
 > dev-locked HYBRID/ENSEMBLE SYSTEM scores (FiQA fusion, NFCorpus ensemble —
@@ -14,6 +14,10 @@ pretty_name: ELF Judged-Only Retrieval Results 2026-12-20 (v3, 2026-12-21)
 > `results-system.json`, `CHANGELOG-v3.md`. v3 Hugging Face DOI
 > 10.57967/hf/12655; v3 Zenodo DOI 10.5281/zenodo.25491174
 > (concept DOI 10.5281/zenodo.25460237).
+>
+> **v3.1 (2026-12-21):** metadata-correction release only — MTEB PR #943
+> approved and merged wording, related Hugging Face DOI v3 10.57967/hf/12655;
+> no results changed. See `CHANGELOG-v3.md`.
 
 ## v3 additions
 
