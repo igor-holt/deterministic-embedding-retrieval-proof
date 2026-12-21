@@ -1,0 +1,47 @@
+nfcorpus literal full test 0.3566 vsA0 0.0006 [-0.0025, 0.0038] eta/beta/kappa 0.1 0 0.0
+nfcorpus blend full test 0.356 vsA0 -0.0 [-0.0002, 0.0002] eta/beta/kappa 0 0.1 0.0
+fiqa literal full test 0.3515 vsA0 0.0199 [0.0025, 0.0371] eta/beta/kappa 1.0 0.1 0.0
+fiqa blend full test 0.3391 vsA0 0.0074 [-0.0038, 0.0182] eta/beta/kappa 0.01 0.1 1.0
+[
+  {
+    "corpus": "nfcorpus",
+    "variant": "literal",
+    "perm_p": 0.7010298970102989,
+    "holm_p": 1.0,
+    "boot95": [
+      -0.0024588689250498496,
+      0.0038207871733665754
+    ]
+  },
+  {
+    "corpus": "nfcorpus",
+    "variant": "blend",
+    "perm_p": 0.9896010398960104,
+    "holm_p": 1.0,
+    "boot95": [
+      -0.00017889772459744928,
+      0.00017129787353608434
+    ]
+  },
+  {
+    "corpus": "fiqa",
+    "variant": "literal",
+    "perm_p": 0.025597440255974404,
+    "holm_p": 0.10238976102389762,
+    "boot95": [
+      0.002501967070965636,
+      0.037133710157305856
+    ]
+  },
+  {
+    "corpus": "fiqa",
+    "variant": "blend",
+    "perm_p": 0.18988101189881013,
+    "holm_p": 0.5696430356964304,
+    "boot95": [
+      -0.003759255581452109,
+      0.018160957769121522
+    ]
+  }
+]
+runtime 102.35845756530762
