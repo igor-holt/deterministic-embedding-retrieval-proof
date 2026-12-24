@@ -1,0 +1,97 @@
+{
+  "native_rust_tests_executed": false,
+  "schema": "ELF-RETRIEVAL-SOURCE-BINDING-1",
+  "sources": [
+    {
+      "blob": "441650150e43b1d20777a98710daa096ae318e5b",
+      "bytes": 24308,
+      "commit": "de935fffd426578fd29700938721c747427bbe84",
+      "path": "crates/agent-graph-core/tests/search.rs",
+      "repository": "The-40-Thieves/agent-graph",
+      "sha256": "1e23e6cc35d5321ae3dd01b134e8013f3b3ffc38534acee12d77f3a739d0dd9b",
+      "url": "https://github.com/The-40-Thieves/agent-graph/blob/de935fffd426578fd29700938721c747427bbe84/crates/agent-graph-core/tests/search.rs"
+    },
+    {
+      "blob": "feec1fe2300a059516993efbdedf312d7b8b26c9",
+      "bytes": 121074,
+      "commit": "de935fffd426578fd29700938721c747427bbe84",
+      "path": "crates/agent-graph-core/src/search.rs",
+      "repository": "The-40-Thieves/agent-graph",
+      "sha256": "23318a035d60e4da30f39121ad411f3fa0887516a9f665964c4a80e9a079ce9b",
+      "url": "https://github.com/The-40-Thieves/agent-graph/blob/de935fffd426578fd29700938721c747427bbe84/crates/agent-graph-core/src/search.rs"
+    },
+    {
+      "blob": "f08f84ded187b59066f0c4a0c6da93f9a8e54c43",
+      "bytes": 75132,
+      "commit": "de935fffd426578fd29700938721c747427bbe84",
+      "path": "crates/agent-graph-core/src/host.rs",
+      "repository": "The-40-Thieves/agent-graph",
+      "sha256": "b438e03bfdcc580a15a84363cb32ae5ce58aa80e503571bcb782d880720f935c",
+      "url": "https://github.com/The-40-Thieves/agent-graph/blob/de935fffd426578fd29700938721c747427bbe84/crates/agent-graph-core/src/host.rs"
+    },
+    {
+      "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "bytes": 11357,
+      "commit": "de935fffd426578fd29700938721c747427bbe84",
+      "path": "LICENSE",
+      "repository": "The-40-Thieves/agent-graph",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "url": "https://github.com/The-40-Thieves/agent-graph/blob/de935fffd426578fd29700938721c747427bbe84/LICENSE"
+    },
+    {
+      "blob": "be7f1ca003e528af69bb919936332f403399754b",
+      "bytes": 152,
+      "commit": "de935fffd426578fd29700938721c747427bbe84",
+      "path": "NOTICE",
+      "repository": "The-40-Thieves/agent-graph",
+      "sha256": "f5c5feefdf1fbf0aa5dad86686841cc2bf1ed59067f37c7b47994b3a0ad31dda",
+      "url": "https://github.com/The-40-Thieves/agent-graph/blob/de935fffd426578fd29700938721c747427bbe84/NOTICE"
+    },
+    {
+      "blob": "7967bf1ad05ef53faff0040f40e894504a543c87",
+      "bytes": 11203,
+      "commit": "8ed0a29408f66c6f3c33a5d3c8df5fc31be33d2d",
+      "path": "README.md",
+      "repository": "igor-holt/deterministic-embedding-retrieval-proof",
+      "sha256": "b609b83a48e233d812f4635486eb66687ce463d401cfce9634acf9d450183995",
+      "url": "https://github.com/igor-holt/deterministic-embedding-retrieval-proof/blob/8ed0a29408f66c6f3c33a5d3c8df5fc31be33d2d/README.md"
+    },
+    {
+      "blob": "26540dfa1b261e9ef175c7d8e2d1339aeed6f65d",
+      "bytes": 2159,
+      "commit": "8ed0a29408f66c6f3c33a5d3c8df5fc31be33d2d",
+      "path": "elf/AGENTS.md",
+      "repository": "igor-holt/deterministic-embedding-retrieval-proof",
+      "sha256": "5e38d08554d405d0bd182e2181978645f2b589434213186bc45a158cb3ad5878",
+      "url": "https://github.com/igor-holt/deterministic-embedding-retrieval-proof/blob/8ed0a29408f66c6f3c33a5d3c8df5fc31be33d2d/elf/AGENTS.md"
+    },
+    {
+      "blob": "801b79182b7e489efad5683ff7b8657b4a195fc2",
+      "bytes": 14981,
+      "commit": "8ed0a29408f66c6f3c33a5d3c8df5fc31be33d2d",
+      "path": "elf/elf_protocol/core.py",
+      "repository": "igor-holt/deterministic-embedding-retrieval-proof",
+      "sha256": "48401bfdc08026cc9b9eb3bd79db7907c95a42b92ea3e4466d0c4941dd963b17",
+      "url": "https://github.com/igor-holt/deterministic-embedding-retrieval-proof/blob/8ed0a29408f66c6f3c33a5d3c8df5fc31be33d2d/elf/elf_protocol/core.py"
+    },
+    {
+      "blob": "4d00c84429c360cae1b9633f5eccedb87c23994c",
+      "bytes": 9889,
+      "commit": "8ed0a29408f66c6f3c33a5d3c8df5fc31be33d2d",
+      "path": "scripts/retrieve.py",
+      "repository": "igor-holt/deterministic-embedding-retrieval-proof",
+      "sha256": "90b055e1e69c620dbafde403c1e9e7852128e728d07aa261a07fa034aaaf6398",
+      "url": "https://github.com/igor-holt/deterministic-embedding-retrieval-proof/blob/8ed0a29408f66c6f3c33a5d3c8df5fc31be33d2d/scripts/retrieve.py"
+    },
+    {
+      "blob": "6b7020bf9a78a9db725a656f0ce1ef94ff09f9e5",
+      "bytes": 6453,
+      "commit": "8ed0a29408f66c6f3c33a5d3c8df5fc31be33d2d",
+      "path": "scripts/permutation_test.py",
+      "repository": "igor-holt/deterministic-embedding-retrieval-proof",
+      "sha256": "0cdaea25f3919252b6e8f318fa8a53e0c97657c61a3417913e55afecaa829619",
+      "url": "https://github.com/igor-holt/deterministic-embedding-retrieval-proof/blob/8ed0a29408f66c6f3c33a5d3c8df5fc31be33d2d/scripts/permutation_test.py"
+    }
+  ],
+  "verification": "Exact local bytes match fetched Git blob SHA-1; SHA-256 independently calculated."
+}
