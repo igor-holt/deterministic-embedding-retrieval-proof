@@ -3,7 +3,7 @@
  "bootstrap_B": 10000,
  "permutation_P": 10000,
  "method": "per-query nDCG@10 recomputed from top10 grades + test qrels ideal with LINEAR gain g/log2(rank+2) = headline pytrec_eval ndcg_cut.10 scoring; percentile bootstrap 95% CI; paired sign-flip permutation two-sided; Wilcoxon signed-rank scipy if available; Holm across family = all Gemma-vs-competitor paired tests (2 datasets x 4 = 8)",
- "correction_note": "Gate 0 correction (#dwwl3w), Igor approved rerun route 2026-12-21: supersedes stats_bootstrap.json, which used exponential gain (2^g-1) inconsistent with headline linear scoring. NFCorpus Gemma-Qwen diff +0.00562 (exp) -> +0.006736 (linear; headline +0.006690, residual = known NFCorpus tie-boundary diffs). Old file retained untouched for provenance; cite this file.",
+ "correction_note": "Gate 0 correction (#dwwl3w), Igor approved rerun route 2026-12-21: supersedes stats_bootstrap.json, which used exponential gain (2^g-1) inconsistent with headline linear scoring. NFCorpus Gemma-Qwen diff +0.00562 (exp) -> +0.006736 (linear; headline +0.006690, residual = known NFCorpus identical-text tie-ordering diffs). Old file retained untouched for provenance; cite this file.",
  "sanity_gates": [
   {
    "dataset": "scifact",

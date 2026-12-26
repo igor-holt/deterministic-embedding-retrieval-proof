@@ -41,7 +41,7 @@ HEADLINE = {
 }
 # Hand (linear, retained top10) means from the same summaries: reconstruction
 # must match these essentially exactly; gap to pytrec is the known NFCorpus
-# tie-boundary residual (max 0.001016, BM25).
+# identical-text tie-ordering residual (max 0.001016, BM25 zero-score fill).
 HAND = {
     ("nfcorpus", "embeddinggemma-2"): 0.36918988147447007,
     ("nfcorpus", "bm25"): 0.26741976978582177,
@@ -180,7 +180,7 @@ def main():
                             "exponential gain (2^g-1) inconsistent with headline linear "
                             "scoring. NFCorpus Gemma-Qwen diff +0.00562 (exp) -> "
                             f"{nfc['mean_diff']:+.6f} (linear; headline +{headline_diff:.6f}, "
-                            "residual = known NFCorpus tie-boundary diffs). Old file "
+                            "residual = known NFCorpus identical-text tie-ordering diffs). Old file "
                             "retained untouched for provenance; cite this file."),
         "sanity_gates": gates,
         "datasets": datasets,

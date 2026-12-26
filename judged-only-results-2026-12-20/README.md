@@ -77,16 +77,16 @@ Full precision, hashes, and per-arm metadata: `results.json` / `results.csv`.
 Qwen3-4B FiQA (0.5901752714973095, 648 judged, hand diff 0.0) ran fp16 (native T4;
 batch 32, max_seq_length=1024) — a disclosed protocol delta vs the primary bf16 arm,
 which is retained as reference; see `results.json`. exact_embed NFCorpus
-(0.31621772617553945, hand 0.31695010447409866, diff 0.000732, 6 tie-boundary queries).
+(0.31621772617553945, hand 0.31695010447409866, diff 0.000732; identical-text tie ordering, see Protocol disclosure).
 Cells marked "— (not run)" were never run in this protocol; they are not estimates.
 
 ## Protocol disclosure (mandatory reading)
 
 - Judged-queries-only scoring; top-1000 TREC runs retained; identical-id self-matches excluded.
 - Scorer: `pytrec_eval ndcg_cut.10` plus an independent hand linear cross-check.
-  EmbeddingGemma-2: SciFact diff 0.0, FiQA diff 0.0, NFCorpus diff 0.000786 (not zero;
-  score ties at the rank-10 boundary; pytrec value is the headline). Other NFCorpus arms
-  show similar tie diffs (~0.0007-0.001).
+  EmbeddingGemma-2: SciFact diff 0.0, FiQA diff 0.0, NFCorpus diff 0.000786 (not zero).
+  NFCorpus holds 40 pairs of documents with identical text, which get equal scores but usually different relevance grades. The hand scorer keeps tied documents in corpus order; pytrec_eval orders them by document ID, descending. The pytrec value is the headline. Other NFCorpus arms differ by 0.0007-0.0010 for the same reason, except BM25,
+  where two queries with too few matching documents (zero-score fill) make up most of the gap.
 - **Truncation caps are per-arm, not uniform:** max_seq_length=1024 applies only to the SentenceTransformer dense arms (EmbeddingGemma-2, Qwen3-Embedding-0.6B, Qwen3-Embedding-4B, BGE-M3); exact_embed uses its tokenizer max_len=256; BM25 has no token cap. NOT default-length MTEB.
   EmbeddingGemma-2 supports 8192; prompts: query `task: search result | query: {q}`,
   doc `title: {title|none} | text: {text}`, bf16, 768-dim, batch 64.
@@ -126,8 +126,8 @@ sentence-transformers 6.3.0, Tesla T4; mteb-resolved revision folder
 qrels ideal with LINEAR gain g/log2(rank+2) — the headline pytrec_eval
 scoring — percentile bootstrap 95% CI (B=10,000), paired sign-flip permutation
 (P=10,000), Holm across the 8 Gemma-vs-competitor tests, seed 20261220.
-NFCorpus means differ from the pytrec headline only by the known tie-boundary
-residuals (<=0.001016; Gemma 0.369190 reconstructed vs 0.368404 pytrec).
+NFCorpus means differ from the pytrec headline only by the identical-text
+tie-ordering residuals (<=0.001016; Gemma 0.369190 reconstructed vs 0.368404 pytrec).
 
 Correction (#dwwl3w, Igor approved rerun route 2026-12-21): the v2 file
 `stats_bootstrap.json` (retained untouched for provenance) used exponential

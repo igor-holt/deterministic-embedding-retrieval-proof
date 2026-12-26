@@ -10,7 +10,7 @@
     "top_k_trec": 1000,
     "identical_id_excluded": true,
     "scorer": "pytrec_eval ndcg_cut.10 + hand linear cross-check",
-    "disclosure": "Per-arm caps: max_seq_length=1024 applies only to the SentenceTransformer dense arms (EmbeddingGemma-2, Qwen3-Embedding-0.6B, Qwen3-Embedding-4B, BGE-M3); exact_embed uses its tokenizer max_len=256; BM25 has no token cap; NOT default-length MTEB. EmbeddingGemma-2 pytrec vs hand diff: SciFact 0.0, FiQA 0.0, NFCorpus 0.000786 (score ties at rank-10 boundary; pytrec headline). Correction 2026-12-20 (Codex #non0by); HF DOI 10.57967/hf/12616 snapshot predates this correction, v2 published 2026-12-20; v2 HF DOI 10.57967/hf/12629.",
+    "disclosure": "Per-arm caps: max_seq_length=1024 applies only to the SentenceTransformer dense arms (EmbeddingGemma-2, Qwen3-Embedding-0.6B, Qwen3-Embedding-4B, BGE-M3); exact_embed uses its tokenizer max_len=256; BM25 has no token cap; NOT default-length MTEB. EmbeddingGemma-2 pytrec vs hand diff: SciFact 0.0, FiQA 0.0, NFCorpus 0.000786 (identical-text document pairs: hand scorer keeps tied documents in corpus order, pytrec_eval orders by document ID descending; pytrec headline; wording corrected 2026-12-26, scores unchanged). Correction 2026-12-20 (Codex #non0by); HF DOI 10.57967/hf/12616 snapshot predates this correction, v2 published 2026-12-20; v2 HF DOI 10.57967/hf/12629.",
     "truncation_caps": {
       "sentence_transformer_arms_max_seq_length": 1024,
       "arms_at_1024": [
@@ -382,10 +382,10 @@
   },
   "bootstrap_stats": {
     "file": "stats_bootstrap_linear.json",
-    "sha256": "4cd414280e3dfc92439358e0d68fa532c472ff775b5fdffc5e566300a0850aa7",
+    "sha256": "dd7105208b099250b5791fc425f4e64dd805004cf0134fcc27d2b639597da01e",
     "script": "stats_bootstrap_linear.py",
     "method": "per-query nDCG@10 recomputed from top10 grades + test qrels ideal with LINEAR gain g/log2(rank+2) = headline pytrec_eval ndcg_cut.10 scoring; percentile bootstrap 95% CI; paired sign-flip permutation two-sided; Wilcoxon signed-rank scipy if available; Holm across family = all Gemma-vs-competitor paired tests (2 datasets x 4 = 8)",
-    "correction_note": "Gate 0 correction (#dwwl3w), Igor approved rerun route 2026-12-21: supersedes stats_bootstrap.json, which used exponential gain (2^g-1) inconsistent with headline linear scoring. NFCorpus Gemma-Qwen diff +0.00562 (exp) -> +0.006736 (linear; headline +0.006690, residual = known NFCorpus tie-boundary diffs). Old file retained untouched for provenance; cite this file.",
+    "correction_note": "Gate 0 correction (#dwwl3w), Igor approved rerun route 2026-12-21: supersedes stats_bootstrap.json, which used exponential gain (2^g-1) inconsistent with headline linear scoring. NFCorpus Gemma-Qwen diff +0.00562 (exp) -> +0.006736 (linear; headline +0.006690, residual = known NFCorpus identical-text tie-ordering diffs). Old file retained untouched for provenance; cite this file.",
     "superseded_file": "stats_bootstrap.json (exponential gain, retained untouched; sha256 246d5aa9b220479472fdd6cf3272c317476c4b887d30a3447d68432b0098e9a3)",
     "scifact_embeddinggemma2": {
       "mean": 0.8520202907411375,

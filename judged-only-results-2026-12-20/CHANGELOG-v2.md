@@ -61,8 +61,11 @@ Published 2026-12-20 on Igor's approval. GitHub commit d133904528c2971b3aafd9b34
   (now listing EmbeddingGemma-2, Qwen3-Embedding-0.6B, **Qwen3-Embedding-4B**,
   BGE-M3); exact_embed max_len=256; BM25 no cap. Updated in README,
   CITATION.cff, zenodo-metadata.json, .zenodo.json, results.json.
-- NFCorpus hand diffs explained as rank-10 tie-boundary (Gemma 0.000786;
-  exact_embed 0.000732/6 ties; others ~0.0007–0.001); pytrec is headline.
+- NFCorpus hand diffs explained as identical-text tie ordering (40 duplicate-text
+  pairs; hand corpus order vs pytrec_eval docid descending; Gemma 0.000786;
+  exact_embed 0.000732; others ~0.0007–0.001; BM25 mostly zero-score fill);
+  pytrec is headline. [Wording corrected 2026-12-26: earlier 'rank-10 tie-boundary'
+  explanation was wrong; headline scores unchanged.]
 - Withdrawn B1 v6 FiQA 0.0575 retained. Attribution retained (EmbeddingGemma-2
   is Google's model, Apache-2.0; this is evaluation/protocol work).
 - Nemotron-3-Embed-8B 0.8337 retained only as a published full-set reference
