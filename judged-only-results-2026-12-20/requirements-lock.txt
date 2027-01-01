@@ -1,7 +1,7 @@
 # Pinned from recorded run metadata; pytrec_eval version was 'unknown' in v3.1 — pin at v4 rerun and record exact version
 sentence-transformers==5.7.0
-transformers==5.20.2
-torch==2.11.0+cu130
+transformers==5.25.0
+torch==2.13.0
 rank_bm25==0.2.2
 mteb==2.28.12  # default-kwargs rerun only; note 2.28.16 cache-validity fixes
 # pytrec_eval: UNPINNED in source runs (recorded 'unknown') — v4 must pin + log version before scoring
