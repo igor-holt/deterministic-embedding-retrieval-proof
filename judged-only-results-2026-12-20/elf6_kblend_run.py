@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """ELF-6 K-blend experiment, exactly as pre-registered Dec 21, 2026
 (ELF6-KBLEND-PREREGISTRATION.md sha256 a40079d2...; Igor authorized run
@@ -23,9 +24,9 @@ TAU, LAM_ISO, LAM_E, TOPK = 0.05, 1.0, 0.01, 50
 SEEDS = [11, 23, 37, 53, 71]
 SPLIT_SEED, BOOT_SEED, PERM_SEED = 20261220, 20261221, 20261222
 HERE = os.path.dirname(os.path.abspath(__file__))
-EMB_DIR = "/home/hatch/workspace/judged-rerun-2026-12-20/results/gemma"
-CACHE = "/home/hatch/workspace/colab-cudaq-torx-2026-12-20/elf6-ab-run/cache"
-PREREG = "/home/hatch/workspace/colab-cudaq-torx-2026-12-20/ELF6-KBLEND-PREREGISTRATION.md"
+EMB_DIR = os.environ.get("ELF_GEMMA_RESULTS","results/gemma")
+CACHE = os.environ.get("ELF6_CACHE","cache")
+PREREG = os.environ.get("ELF6_PREREG","ELF6-KBLEND-PREREGISTRATION.md")
 PREREG_SHA = "a40079d210ee86a11e71130d9319497097d41f1e749cf0c2c3aeeaaaf72d25a5"
 
 def load(name):

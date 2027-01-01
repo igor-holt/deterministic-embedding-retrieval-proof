@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """FiQA dev-tuned fusion validation — executes the locked protocol in
 FIQA-FUSION-VALIDATION.md (pre-registered 2026-12-20T18:18Z).
@@ -21,7 +22,7 @@ import json, math, re, hashlib, sys, os
 from collections import Counter, defaultdict
 import numpy as np
 
-ROOT = "/home/hatch/workspace/judged-rerun-2026-12-20"
+ROOT = os.environ.get("ELF_JUDGED_RERUN_ROOT",".")
 GEMMA_TEST_BASELINE = 0.31742125729077136   # summary_gemma.json pytrec
 BM25_TEST_BASELINE = 0.217509               # overlay_experiments primary variant
 GATE_TOL = 0.001

@@ -1,0 +1,28 @@
+{
+ "generated": "2026-12-26 staging measured local",
+ "fiqa_hybrid_recomputed_mean": 0.3383503618410165,
+ "fiqa_hybrid_recorded": 0.33835036184101647,
+ "qwen3_4b_minus_hybrid": {
+  "n": 648,
+  "mean_diff": 0.25182490965629295,
+  "ci95": [
+   0.22911461473642553,
+   0.27448144463346025
+  ],
+  "frac_le_0": 0.0,
+  "seed": 42,
+  "resamples": 10000
+ },
+ "gemma_minus_fixed_bm25_fiqa": {
+  "n": 648,
+  "mean_diff": 0.09991207559295512,
+  "ci95": [
+   0.07582783567176295,
+   0.1242869670037465
+  ],
+  "frac_le_0": 0.0,
+  "seed": 42,
+  "resamples": 10000
+ },
+ "note": "SciFact/NFCorpus fixed-BM25 per-query not retained locally; aggregate 0.652285/0.306707 only, bootstrap blocked on rerun (P2/P3 plan). Partial coverage not aggregated."
+}
