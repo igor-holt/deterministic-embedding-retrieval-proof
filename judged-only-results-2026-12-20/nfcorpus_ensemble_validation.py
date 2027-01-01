@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """NFCorpus dev-tuned ensemble validation — executes the locked protocol in
 NFCORPUS-ENSEMBLE-VALIDATION.md (pre-registered 2026-12-21T08:12Z).
@@ -13,7 +14,7 @@ Sanity gates first; gate failure -> stop, no fusion numbers.
 import json, math, hashlib, os, sys
 import numpy as np
 
-ROOT = "/home/hatch/workspace/judged-rerun-2026-12-20"
+ROOT = os.environ.get("ELF_JUDGED_RERUN_ROOT",".")
 WS = [round(0.025 * i, 3) for i in range(41)]
 GEMMA_TEST_BASELINE = 0.369190   # reconstructed linear-gain (hand 0.36918988147447007)
 QWEN_TEST_RECON = 0.362453       # reconstructed linear-gain (hand 0.3624534730653733)

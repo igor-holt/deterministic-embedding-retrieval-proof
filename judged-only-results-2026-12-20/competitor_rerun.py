@@ -2,6 +2,12 @@ import os,sys,subprocess,json,hashlib,time,zipfile,io,urllib.request,math,platfo
 MODE="competitor"
 subprocess.run([sys.executable,"-m","pip","install","-q","pytrec_eval","rank_bm25"],check=True)
 import numpy as np, pytrec_eval
+from importlib.metadata import version as _pkg_version, PackageNotFoundError
+try: PYTREC_VERSION=_pkg_version("pytrec_eval")
+except PackageNotFoundError: PYTREC_VERSION=getattr(pytrec_eval,"__version__",None)
+if not PYTREC_VERSION or PYTREC_VERSION=="unknown":
+    raise SystemExit("pytrec_eval version unresolvable — refusing to score (v4 gate: pin + log exact version)")
+print("pytrec_eval_version",PYTREC_VERSION,flush=True)
 OUT="judged_results"; os.makedirs(OUT,exist_ok=True)
 def sha(b): return hashlib.sha256(b).hexdigest()
 def fsha(p): return sha(open(p,'rb').read())
@@ -69,7 +75,7 @@ def score_and_save(arm,task,corpus,qrels,judged,scores_fn,extra):
     agg=float(np.mean([vals[q] for q in judged])); handagg=float(np.mean([hand[q] for q in judged]))
     out={"arm":arm,"task":task,"ndcg_at_10_pytrec_eval":agg,"hand_ndcg_at_10":handagg,
       "abs_diff":abs(agg-handagg),"n_judged_queries":len(judged),"n_docs":len(corpus),
-      "scorer":"pytrec_eval ndcg_cut.10","pytrec_eval_version":getattr(pytrec_eval,"__version__","unknown"),
+      "scorer":"pytrec_eval ndcg_cut.10","pytrec_eval_version":PYTREC_VERSION,
       "identical_id_excluded":True,"self_match_top1000_queries":self1000,"self_match_top10_queries":self10,
       "tie_at_rank10_boundary_queries":ties10,"run_file":os.path.basename(trec_path),
       "run_sha256":fsha(trec_path),"seconds_scoring":round(time.time()-t0,1),**extra}

@@ -1,6 +1,12 @@
 import os, sys, subprocess, json, hashlib, time, zipfile, urllib.request, math, platform
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-U", "sentence-transformers>=6.1", "pytrec_eval"], check=True)
 import numpy as np, pytrec_eval, torch, sentence_transformers, transformers
+from importlib.metadata import version as _pkg_version, PackageNotFoundError
+try: PYTREC_VERSION = _pkg_version("pytrec_eval")
+except PackageNotFoundError: PYTREC_VERSION = getattr(pytrec_eval, "__version__", None)
+if not PYTREC_VERSION or PYTREC_VERSION == "unknown":
+    raise SystemExit("pytrec_eval version unresolvable — refusing to score (v4 gate: pin + log exact version)")
+print("pytrec_eval_version", PYTREC_VERSION, flush=True)
 from sentence_transformers import SentenceTransformer
 
 REPO = "google/embeddinggemma-2"
@@ -84,7 +90,8 @@ def score(task, corpus, qrels, judged, E, Q, extra):
     json.dump(per, open(f"{OUT}/{task}_{ARM}_per_query.json", "w"))
     out = {"arm": ARM, "task": task, "ndcg_at_10_pytrec_eval": agg, "hand_ndcg_at_10": handagg,
            "abs_diff": abs(agg - handagg), "n_judged_queries": len(judged), "n_docs": len(corpus),
-           "scorer": "pytrec_eval ndcg_cut.10", "identical_id_excluded": True,
+           "scorer": "pytrec_eval ndcg_cut.10", "pytrec_eval_version": PYTREC_VERSION,
+           "identical_id_excluded": True,
            "self_match_top1000_queries": int(self1000), "self_match_top10_queries": int(self10),
            "tie_at_rank10_boundary_queries": int(ties10),
            "run_file": os.path.basename(trec), "run_sha256": fsha(trec),

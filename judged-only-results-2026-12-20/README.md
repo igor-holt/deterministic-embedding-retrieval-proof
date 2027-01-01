@@ -70,7 +70,7 @@ all-MiniLM-L6-v2.
 | qwen3-0.6b | 0.7002 | 0.3617 | — (not run) |
 | exact_embed | 0.6446 | 0.3162 | — (not run) |
 | bge-m3 | 0.6423 | 0.3157 | — (not run) |
-| bm25 | 0.5597 | 0.2664 | — (not run) |
+| bm25 (whitespace tokenizer) | 0.5597 | 0.2664 | — (not run) |
 | qwen3-4b | — (not run) | — (not run) | **0.5902** |
 
 Full precision, hashes, and per-arm metadata: `results.json` / `results.csv`.
@@ -155,3 +155,12 @@ No scores changed.
 
 Holt, I. A. (2026). *ELF Judged-Only Retrieval Results (2026-12-20).* Kovach Enterprises LLC.
 ORCID 0009-0008-8389-1297. v3 Zenodo DOI: 10.5281/zenodo.25491174 (concept DOI: 10.5281/zenodo.25460237; v2: 10.5281/zenodo.25468410; v1: 10.5281/zenodo.25460238). v3 Hugging Face DOI: 10.57967/hf/12655 (v2: 10.57967/hf/12629; v1: 10.57967/hf/12616).
+
+
+## v4 staging notes (2026-12-26, unpublished)
+
+- Headline BM25 rows use lowercase **whitespace** tokenization. Fixed punctuation-splitting tokenizer BM25 (OVERLAY-EXPERIMENTS.md, measured): SciFact 0.652285, NFCorpus 0.306707, FiQA 0.217509. Gemma-vs-fixed-BM25 bootstrap: see `bootstrap_v4.json`.
+- FiQA side-by-side: Qwen3-4B fp16 alone **0.590175** vs Gemma+BM25 dev-locked hybrid system **0.338350** (different arms/protocol deltas disclosed above); paired bootstrap in `bootstrap_v4.json`.
+- Cache validity: cached scores reuse only under config-complete keys (model revision, dtype, batch, seq cap, top_k, tokenizer, scorer, judged set); partial coverage is never an aggregate (MTEB 2.28.16 top_k/group-coverage lesson).
+- Raw TREC/per-query/embedding artifacts: inventoried with SHA-256 in `RAW-ARTIFACT-MANIFEST.json` (local staging; publication pending owner approval).
+- Scorer version disclosure: v3/v3.1 runs recorded `pytrec_eval_version: "unknown"` (the module exposes no `__version__` and the distribution version was not captured); that historical version cannot be retroactively pinned. The hand linear-gain cross-check in `results.json` bounds scorer drift. v4 rerun gate (2027-01-01): `competitor_rerun.py` and `gemma_arm.py` now resolve the exact distribution version via `importlib.metadata`, log it, stamp it into every result row, and refuse to score if it is unresolvable.
